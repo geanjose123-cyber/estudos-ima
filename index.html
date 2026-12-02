@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudos IMA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Plano de Estudos – Eng. Agrônomo IMA/SC 2026</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:#f6f7f3; --card:#ffffff; --ink:#1d2a1f; --muted:#5d6b5f; --line:#dfe5dc;
+  --pri:#2f6b3a; --pri2:#e6f0e3; --acc:#b7791f; --ok:#2f855a; --bad:#c53030; --okbg:#e6f4ea; --badbg:#fde8e8; --hd:#2f6b3a;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#121613;--card:#1b211c;--ink:#e6ece5;--muted:#9aa89b;--line:#2c352d;--pri:#7cc48a;--pri2:#223326;--acc:#e0a84a;--ok:#68d391;--bad:#fc8181;--okbg:#1d3324;--badbg:#3b1f1f;--hd:#1f3a25}
+}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121613;--card:#1b211c;--ink:#e6ece5;--muted:#9aa89b;--line:#2c352d;--pri:#7cc48a;--pri2:#223326;--acc:#e0a84a;--ok:#68d391;--bad:#fc8181;--okbg:#1d3324;--badbg:#3b1f1f;--hd:#1f3a25}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f7f3;--card:#ffffff;--ink:#1d2a1f;--muted:#5d6b5f;--line:#dfe5dc;--pri:#2f6b3a;--pri2:#e6f0e3;--acc:#b7791f;--ok:#2f855a;--bad:#c53030;--okbg:#e6f4ea;--badbg:#fde8e8;--hd:#2f6b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
+header{background:var(--hd);color:#fff;padding:calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 14px calc(20px + env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header .tools{display:flex;gap:6px;flex-wrap:wrap}
+header .tools button,header .tools a{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:.95rem;cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;font-family:inherit}
+#app{zoom:var(--zoom,1)}
+header h1{margin:0;font-size:1.35rem;line-height:1.2}
+header p{margin:6px 0 0;opacity:.92;font-size:.92rem}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px 10px}
+nav button{border:0;background:transparent;color:var(--ink);padding:10px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;font-size:.92rem;min-height:40px;flex:none}
+nav button.on{background:var(--pri2);color:var(--pri);font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:18px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+h2{margin:.2em 0 .5em;font-size:1.25rem;line-height:1.25}
+h3{margin:1.1em 0 .4em;font-size:1.03rem}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stat{background:var(--pri2);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:1.6rem;color:var(--pri)}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin:8px 0}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+details table{display:block;overflow-x:auto;width:100%}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);width:0}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--pri2);color:var(--pri);margin:0 4px 2px 0}
+.tag.furb{background:#fff1d6;color:#7a4a00}
+@media (prefers-color-scheme: dark){.tag.furb{background:#3a2c10;color:#f3d29a}}
+.week{border-left:4px solid var(--pri)}
+.week.now{border-left-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.week label{display:flex;gap:10px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.week input{margin-top:6px;width:18px;height:18px;flex:none}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--card)}
+details summary{cursor:pointer;font-weight:600;padding:4px 0}
+details[open] summary{margin-bottom:8px}
+details.txt{background:var(--pri2);border-color:transparent}
+.links a{display:inline-block;margin:3px 6px 3px 0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--pri);font-size:.88rem}
+.links a.yt{border-color:#e53e3e55;color:#c53030}
+@media (prefers-color-scheme: dark){.links a.yt{color:#fc8181}}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .en{font-weight:500;margin-bottom:8px}
+.q button.op{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font-size:.93rem;min-height:44px;font-family:inherit}
+.q button.op:hover{background:var(--pri2)}
+.q button.op.right{background:var(--okbg);border-color:var(--ok)}
+.q button.op.wrong{background:var(--badbg);border-color:var(--bad)}
+.q button.op.sel{background:var(--pri2);border-color:var(--pri);font-weight:600}
+.q .exp{display:none;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--pri2);font-size:.92rem}
+.q.done .exp{display:block}
+.btn{border:0;background:var(--pri);color:#fff;padding:10px 14px;border-radius:8px;cursor:pointer;font-size:.93rem;min-height:44px;font-family:inherit;margin:3px 0}
+@media (prefers-color-scheme: dark){.btn{color:#10210f}}
+.btn.sec{background:var(--pri2);color:var(--pri)}
+.box{background:var(--pri2);border-radius:10px;padding:10px 14px;margin:10px 0}
+.warn{background:#fff6e5;border:1px solid #f0c36d;color:#5c3d00;border-radius:10px;padding:10px 14px;margin:10px 0}
+@media (prefers-color-scheme: dark){.warn{background:#33280f;border-color:#7a5b1d;color:#f3d9a4}}
+ul,ol{padding-left:1.25em}
+li{margin:3px 0}
+code{background:var(--pri2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:.85rem;min-height:36px}
+.filters button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+input[type=search]{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}header h1{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+  <h1>🌱 Plano de Estudos — Engenheiro Agrônomo · IMA/SC</h1>
+  <p>Edital n.º 001/2026 · Banca FURB · Prova objetiva em <b>14/02/2027 (domingo), 14h15</b> · <span id="countdown"></span></p>
+  </div>
+  <div class="tools"><button id="fsm" aria-label="Diminuir letra">A−</button><button id="fsp" aria-label="Aumentar letra">A+</button><a href="plano-estudos.pdf" target="_blank" rel="noopener">📄 PDF</a></div>
+</header>
+<nav id="nav"></nav>
+<main id="app"><div class="card">Carregando o material...</div></main>
+
+<script>
+/* ---------- base de dados e utilitários (os arquivos de data/ preenchem DB) ---------- */
+const DB = {areas:{}, ordem:[], textos:{},
+  add(a){this.areas[a.id]=a; this.ordem.push(a.id);},
+  extend(id,x){const a=this.areas[id]; (x.topicos||[]).forEach(t=>a.topicos.push(t)); (x.questoes||[]).forEach(q=>a.questoes.push(q));}};
+const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+const PL = p => 'https://www.planalto.gov.br/ccivil_03/' + p;
+const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
+</script>
+<script src="data/port.js"></script>
+<script src="data/rlm.js"></script>
+<script src="data/adm.js"></script>
+<script src="data/leg.js"></script>
+<script src="data/esp1.js"></script>
+<script src="data/esp2.js"></script>
+<script>
+{
+const PROVA = new Date('2027-02-14T14:15:00-03:00');
+const AREAS = DB.ordem.map(id=>DB.areas[id]);
+/* Embaralha, de forma determinística, as alternativas das questões autorais (as reais da FURB
+   ficam na ordem original e as que citam letras na explicação também), para o gabarito não se
+   concentrar numa mesma letra. A ordem é sempre a mesma em cada visita. */
+(function(){
+  const cita=/(^|[\s(])[A-E](\)|,| é | e [A-E]| mistura| define)/;
+  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+  AREAS.forEach(a=>a.questoes.forEach(q=>{
+    if(q.src||cita.test(q.e)) return;
+    let seed=hash(q.q); const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+    const idx=[0,1,2,3,4]; for(let i=4;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+    q.o=idx.map(i=>q.o[i]); q.a=idx.indexOf(q.a);
+  }));
+})();
+const L = 'ABCDE';
+
+/* ---------- Plano semanal ---------- */
+const PLANO = [
+ {ini:'2026-12-02', fim:'2026-12-09', foco:'Arrancada: inscrição, edital e Solos I', tarefas:[
+   '⚠️ Fazer a inscrição (até 14/12) e pagar o boleto (até 15/12)',
+   'Ler a aba "Raio-X da banca" e as regras de aprovação (50% em cada módulo)',
+   'Esp. 2: Gênese, fatores e processos pedogenéticos + questões',
+   'Leg. 1: CF art. 225 e competências',
+   'Leg. 2: LC 140/2011 (lei seca dos arts. 7º a 17)',
+   'Port. 0 e 1: formatos da FURB + interpretação e resumo',
+   'RLM 0 e 4: problemas FURB, frações, razão e proporção',
+   'Fazer todas as questões de Solos I e de Legislação (tópicos 1 e 2)']},
+ {ini:'2026-12-10', fim:'2026-12-16', foco:'SiBCS + Código Florestal', tarefas:[
+   'Esp. 3: SiBCS — horizontes, atributos e 13 ordens (montar um quadro-resumo à mão)',
+   'Leg. 6: Código Florestal — APP, RL, CAR, PRA, CRA, art. 61-A (ler lei seca)',
+   'Port. 2: Gêneros textuais',
+   'RLM 5: Porcentagem, descontos e lucro',
+   'Adm. 1 e 2: CF — princípios fundamentais e arts. 37 a 41',
+   '20 questões extras de Código Florestal (PCI/QConcursos)']},
+ {ini:'2026-12-17', fim:'2026-12-23', foco:'Fertilidade + PNMA + SNUC', tarefas:[
+   'Esp. 4: Mineralogia, física (cálculos de Ds e umidade) e fertilidade (CTC, V%, calagem × gesso, nutrientes)',
+   'Leg. 3: PNMA e SISNAMA',
+   'Leg. 7: SNUC (categorias, criação, compensação)',
+   'Port. 4: Coesão, referenciação e conectivos',
+   'RLM 1 e 2: Conectivos, negações e equivalências',
+   'Adm. 3 e 4: Regime jurídico, poderes e organização administrativa']},
+ {ini:'2026-12-24', fim:'2026-12-30', foco:'Semana leve (festas): revisão', tarefas:[
+   'Revisar os tópicos de Solos (30 min/dia)',
+   'Refazer as questões erradas (aba "Revisão de erros")',
+   'Port. 5: Porquês, acentuação, hífen, há/a',
+   'Assistir a 2 vídeos de Legislação Ambiental']},
+ {ini:'2026-12-31', fim:'2027-01-06', foco:'Conservação do solo + Licenciamento', tarefas:[
+   'Esp. 5 e 6: Aptidão, capacidade de uso, erosão, USLE, práticas, poluição difusa, bacias',
+   'Leg. 4: Lei 15.190/2025, CONAMA 01/1986 e CONSEMA 250/2024',
+   'Esp. 1: AIA, métodos, medidas, supressão e inventário florestal',
+   'Port. 8: Concordância',
+   'RLM 6: Médias (ponderada!)',
+   'Adm. 5: Atos administrativos']},
+ {ini:'2027-01-07', fim:'2027-01-13', foco:'Recuperação de áreas degradadas + Mata Atlântica', tarefas:[
+   'Esp. 7: Sucessão, fitogeografia de SC, técnicas de restauração, bioengenharia, nascentes, PRAD',
+   'Leg. 8: Lei da Mata Atlântica',
+   'Port. 9: Regência, crase e colocação pronominal',
+   'RLM 7: Conjuntos, contagem e probabilidade',
+   'Adm. 6: Lei 9.784/1999 (decorar a tabela de prazos)']},
+ {ini:'2027-01-14', fim:'2027-01-20', foco:'Agrotóxicos, toxicologia e MIP', tarefas:[
+   'Esp. 9: Comportamento ambiental (DT50, Koc, GUS), toxicologia, classificações, ecotoxicologia',
+   'Esp. 10: MIP/MID, controle biológico, plantas daninhas',
+   'Esp. 14: Lei 14.785/2023 (ler o texto compilado)',
+   'Leg. 5: Lei 9.605/1998 e Decreto 6.514/2008',
+   'Port. 7: Sintaxe e período composto',
+   'Adm. 8: LAI']},
+ {ini:'2027-01-21', fim:'2027-01-27', foco:'Geoprocessamento + Efluentes + Agroecologia', tarefas:[
+   'Esp. 8: Cartografia, UTM, SIRGAS, SIG, sensoriamento remoto, NDVI, PRODES/DETER/MapBiomas',
+   'Esp. 11: Efluentes rurais, dejetos suínos, CONAMA 430, eutrofização',
+   'Esp. 12: Agroecologia, orgânicos, SAF, ILPF, PSA',
+   'Leg. 9 e 10: PNRS e PNRH (outorga, comitês)',
+   'Port. 3 e 10: Funções/figuras de linguagem e pontuação',
+   'Adm. 9 e 10: Improbidade e LGPD']},
+ {ini:'2027-01-28', fim:'2027-02-03', foco:'Fiscalização + leis de SC + 1º simulado completo', tarefas:[
+   'Esp. 13: Laudos, perícias, viabilidade, autuação e condicionantes',
+   'Leg. 11: Código Ambiental de SC, Lei do IMA, Lei 9.748/1994 — ler os textos originais',
+   'Adm. 7, 11 e 12: Orçamento, IA/governo digital, ética e relações humanas',
+   'RLM 3 e 8: Argumentos, sequências e matrizes',
+   'Port. 6 e 11: Morfologia, semântica e reescrita',
+   '📝 Simulado completo (60 questões, 4 h) na aba Simulado']},
+ {ini:'2027-02-04', fim:'2027-02-10', foco:'Revisão geral + provas antigas da FURB', tarefas:[
+   'Conferir o local de prova (publicado em 04/02)',
+   'Resolver 2 provas completas de Eng. Agrônomo da FURB no PCI (FLORAM 2024 e Biguaçu 2025)',
+   'Revisar os quadros de Solos, APP, SNUC, prazos da 9.784 e da 9.605',
+   'Aba "Revisão de erros": zerar a lista',
+   '📝 2º simulado completo']},
+ {ini:'2027-02-11', fim:'2027-02-14', foco:'Reta final — PROVA NO DOMINGO 14/02', tarefas:[
+   'Revisão leve: tabelas e macetes (sem conteúdo novo)',
+   'Separar documento oficial com foto e caneta esferográfica preta de tubo transparente',
+   'Dormir bem; chegar cedo (portões abrem às 13h15 e fecham às 14h00)',
+   '🎯 Prova: 14/02, 14h15 — 4 horas para 60 questões (média de 4 min por questão)']},
+];
+
+/* ---------- armazenamento ---------- */
+const LS = {get(k,d){try{const v=localStorage.getItem('ima2_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+            set(k,v){try{localStorage.setItem('ima2_'+k,JSON.stringify(v))}catch(e){}}};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state = {tab:'inicio', filtro:'todas'};
+const app = document.getElementById('app');
+const areaOf = key => key.slice(0,key.lastIndexOf('_'));
+const findQ = key => {const a=DB.areas[areaOf(key)]; return a ? a.questoes[+key.slice(key.lastIndexOf('_')+1)] : undefined};
+const totalQ = () => AREAS.reduce((s,a)=>s+a.questoes.length,0);
+const realQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.src).length,0);
+
+function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function diasProva(){return Math.max(0,Math.ceil((PROVA-new Date())/86400000))}
+document.getElementById('countdown').textContent = diasProva()>0 ? 'faltam '+diasProva()+' dias' : 'boa prova!';
+
+function stats(areaId){const r=LS.get('resp',{});let tot=0,ac=0;
+  Object.entries(r).forEach(([k,v])=>{if(!areaId||areaOf(k)===areaId){tot++;if(v)ac++;}});return {tot,ac};}
+
+function tabs(){
+  const t=[['inicio','🏠 Início'],['banca','🔎 Raio-X da banca'],['plano','📅 Plano semanal'],
+    ...AREAS.map(a=>[a.id,a.icon+' '+a.nome.replace('Conhecimentos Específicos – ','')]),
+    ['simulado','⏱️ Simulado'],['erros','🔁 Revisão de erros']];
+  const nav=document.getElementById('nav');
+  nav.innerHTML=t.map(([id,n])=>`<button data-t="${id}" class="${state.tab===id?'on':''}">${n}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;state.filtro='todas';render();window.scrollTo(0,0)});
+}
+
+/* ---------- Início ---------- */
+function renderInicio(){
+  const done=LS.get('tasks',{}); const totT=PLANO.reduce((s,w)=>s+w.tarefas.length,0);
+  const feitas=PLANO.reduce((s,w,i)=>s+w.tarefas.filter((_,j)=>done[i+'_'+j]).length,0);
+  const st=stats();
+  app.innerHTML=`
+  <div class="card"><h2>Seu painel</h2>
+    <div class="grid">
+      <div class="stat"><b>${diasProva()}</b>dias até a prova</div>
+      <div class="stat"><b>${Math.round(feitas/totT*100)}%</b>do plano concluído (${feitas}/${totT})</div>
+      <div class="stat"><b>${st.tot}/${totalQ()}</b>questões respondidas (${realQ()} reais da FURB)</div>
+      <div class="stat"><b>${st.tot?Math.round(st.ac/st.tot*100):0}%</b>de acertos</div>
+    </div>
+    <h3>Desempenho por área</h3>
+    ${AREAS.map(a=>{const s=stats(a.id);const p=s.tot?Math.round(s.ac/s.tot*100):0;
+      return `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${a.icon} ${a.nome}</span><span class="muted">${s.ac}/${s.tot} · ${p}%</span></div><div class="bar"><i style="width:${p}%;background:${p>=70?'var(--ok)':p>=50?'var(--acc)':'var(--bad)'}"></i></div></div>`}).join('')}
+  </div>
+  <div class="card"><h2>Como é a prova (Analista — Engenheiro Agrônomo)</h2>
+    <div class="tw"><table>
+      <tr><th>Módulo</th><th>Disciplina</th><th>Questões</th><th>Tempo de estudo sugerido</th></tr>
+      <tr><td rowspan="3">Conhecimentos Gerais</td><td>Língua Portuguesa</td><td>6</td><td>12%</td></tr>
+      <tr><td>Raciocínio Lógico-Matemático</td><td>6</td><td>8%</td></tr>
+      <tr><td>Noções de Administração Pública</td><td>6</td><td>10%</td></tr>
+      <tr><td rowspan="2">Conhecimentos Específicos</td><td>Legislação Ambiental Aplicada</td><td>6</td><td>15%</td></tr>
+      <tr><td>Conhecimentos Específicos (Agronomia)</td><td>36</td><td><b>55%</b></td></tr>
+      <tr><th colspan="2">Total</th><th>60</th><th>4 horas de prova</th></tr></table></div>
+    <div class="box"><b>Aprovação:</b> mínimo de <b>50% em Conhecimentos Gerais</b> (9 de 18) <b>e</b> de <b>50% em Conhecimentos Específicos</b> (21 de 42). Depois soma-se a Prova de Títulos (até +6 pontos; entrega de 18 a 24/02/2027).<br>
+    <b>Desempate:</b> 1º Específicos → 2º Legislação → 3º Adm. Pública → 4º Português → 5º RLM.</div>
+    <p class="muted">Vagas: cadastro de reserva em <b>Concórdia</b> e <b>Florianópolis/São José</b>. Requisitos: Agronomia com registro no CREA-SC e CNH categoria B.</p>
+  </div>
+  <div class="card"><h2>Datas importantes</h2>
+    <div class="tw"><table>
+      <tr><td>Inscrições</td><td>13/11 a <b>14/12/2026</b></td></tr>
+      <tr><td>Pagamento da taxa</td><td>até <b>15/12/2026</b></td></tr>
+      <tr><td>Locais de prova</td><td>04/02/2027</td></tr>
+      <tr><td><b>Prova objetiva</b></td><td><b>14/02/2027 — portões fecham às 14h00, início às 14h15</b></td></tr>
+      <tr><td>Gabarito preliminar e caderno</td><td>15/02/2027 (recursos em 16 e 17/02)</td></tr>
+      <tr><td>Entrega de títulos</td><td>18 a 24/02/2027</td></tr>
+      <tr><td>Resultado final</td><td>26/03/2027</td></tr></table></div>
+    <p class="muted">Fontes oficiais: <a href="https://concursos.furb.br" target="_blank" rel="noopener">concursos.furb.br</a> e <a href="https://ima.sc.gov.br/concurso-publico" target="_blank" rel="noopener">ima.sc.gov.br/concurso-publico</a>. Confira sempre as erratas.</p>
+  </div>
+  <div class="card"><h2>Como usar este material</h2>
+    <ol><li>Siga o <b>Plano semanal</b> e marque as tarefas.</li>
+    <li>Em cada área, abra o tópico, leia o resumo, assista a um vídeo (botões vermelhos — buscas no YouTube já filtradas pelo assunto) e leia a lei ou o material indicado (botões verdes).</li>
+    <li>Faça as questões do tópico. As marcadas com <span class="tag furb">🏷️ FURB</span> caíram em provas reais da banca.</li>
+    <li>Revise os erros na aba <b>Revisão de erros</b> em 1, 7 e 30 dias.</li>
+    <li>A partir de janeiro, faça <b>simulados completos</b> cronometrados.</li></ol>
+    <p class="muted">Rotina sugerida: dias úteis ~3 h (1h30 de Específicos/Legislação, 45 min de uma matéria geral, 45 min de questões); sábado ~4 h; domingo revisão + simulado curto.</p>
+  </div>`;
+}
+
+/* ---------- Raio-X da banca ---------- */
+function renderBanca(){
+  app.innerHTML=`
+  <div class="card"><h2>🔎 Raio-X da FURB: o que e como ela cobra</h2>
+    <p>Para montar este material foram analisadas <b>cerca de 330 questões</b> de provas da FURB de 2019 a 2025, com foco nas de <b>Engenheiro Agrônomo</b> (FLORAM/Florianópolis 2024, Prefeitura de Biguaçu 2025, Prefeitura de Guabiruba 2019 e 2024) e de áreas ambientais (Engenheiro Ambiental, Florestal e Sanitarista, Fiscal do Meio Ambiente, Biólogo e Geólogo — Biguaçu 2025, Bombinhas 2024, FLORAM 2024).</p>
+    <div class="warn">As provas municipais da FURB tinham Português, Conhecimentos Gerais/Atualidades, legislação local e Informática. O edital do IMA <b>não cobra Atualidades nem Informática</b>; troca essas matérias por Raciocínio Lógico, Administração Pública e Legislação Ambiental, e o conteúdo específico do IMA é mais <b>ambiental</b> que o das prefeituras.</div>
+  </div>
+  <div class="card"><h2>Formatos de questão (decore e treine)</h2>
+    <div class="tw"><table><tr><th>Formato</th><th>Como aparece</th><th>Frequência</th><th>Como atacar</th></tr>
+    <tr><td><b>Itens I, II, III...</b></td><td>"Analise as afirmativas... É correto o que se afirma em: I e III, apenas"</td><td>★★★★★</td><td>Julgue o item de que tem mais certeza e elimine alternativas</td></tr>
+    <tr><td><b>V/F em sequência</b></td><td>"(__) ... Registre V, para verdadeiras, e F, para falsas"</td><td>★★★★★</td><td>Dois itens certos costumam bastar para achar a sequência</td></tr>
+    <tr><td><b>Associação de colunas</b></td><td>"Associe a segunda coluna de acordo com a primeira" (1 − 2 − 3)</td><td>★★★★</td><td>Comece pela associação mais óbvia</td></tr>
+    <tr><td><b>Asserções</b></td><td>I PORQUE / DESDE QUE / SENDO QUE / CONTUDO II</td><td>★★★</td><td>Julgue cada uma isolada; só analise a relação se ambas forem verdadeiras</td></tr>
+    <tr><td><b>Lacunas</b></td><td>"Preenche correta e respectivamente as lacunas"</td><td>★★★</td><td>Use a lacuna mais fácil para eliminar</td></tr>
+    <tr><td><b>Cálculo curto</b></td><td>Densidade do solo, umidade, nº de piquetes, média ponderada, custos</td><td>★★★</td><td>Confira substituindo o resultado no enunciado</td></tr>
+    <tr><td><b>Lei seca</b></td><td>Trecho literal com um detalhe trocado (número, órgão, "poderá" × "deverá")</td><td>★★★★</td><td>Ler o texto da lei; atenção a prazos e percentuais</td></tr></table></div>
+  </div>
+  <div class="card"><h2>Distribuição dos temas nas provas de Engenheiro Agrônomo</h2>
+    <p class="muted">Contagem aproximada das questões específicas extraídas das quatro provas.</p>
+    ${[['Solos: gênese, SiBCS, mineralogia, física e fertilidade',43],['Fitossanidade: MIP, controle biológico, doenças, plantas daninhas, toxicologia',18],['Produção vegetal e animal (fruticultura, café, pastagens, zootecnia, silvicultura) — pouco provável no IMA',16],['Agroecologia, orgânicos e sustentabilidade',12],['Conservação do solo e da água, drenagem e irrigação',11]].map(([n,p])=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${n}</span><span class="muted">${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`).join('')}
+    <div class="box"><b>Leitura para o IMA:</b> Solos é a aposta mais segura (está no edital e é o tema preferido da banca). Somam-se os temas que o edital do IMA destaca e que a FURB cobrou nas provas ambientais: licenciamento e AIA, Código Florestal (áreas consolidadas, CAR/PRA), SNUC, PNRH (outorga), CONAMA (430/2011 e 357/2005), EIA/RIMA, recuperação de áreas degradadas, perícia, laudos e viabilidade técnico-econômica.</div>
+  </div>
+  <div class="card"><h2>Português e RLM na FURB</h2>
+    <ul><li><b>Português</b>: sempre com texto-base de divulgação científica ou reportagem sobre energia, meio ambiente ou agricultura. Mais cobrados: resumo e interpretação; gênero textual; relações de sentido; pontuação alterada; crase com lacunas (há/a/à); colocação pronominal; sintaxe em V/F; denotação/conotação e sinonímia; funções da linguagem em asserções; figuras de linguagem; porquês; aposto; referentes anafóricos.</li>
+    <li><b>RLM</b>: problemas aritméticos contextualizados (média ponderada, razão com subgrupos, comparação de custos, lucro por unidade, porcentagem de desconto, desconto inverso, frações de um total, matriz aij). O edital do IMA também prevê lógica proposicional — não deixe de estudar.</li>
+    <li><b>Administração/Legislação</b>: transcrição literal de artigos (CF art. 37, §13 — readaptação; publicidade institucional; LGPD; estatutos), relações humanas no setor público e ética profissional.</li></ul>
+  </div>
+  <div class="card"><h2>Sobre os gabaritos</h2>
+    <p>As questões reais foram extraídas do acervo público do <a href="https://www.pciconcursos.com.br/provas/furb" target="_blank" rel="noopener">PCI Concursos</a>. Em várias provas, o gabarito exibido no PCI estava <b>desalinhado</b> em relação às questões (por exemplo: Luvissolo × Nitossolo, Fe móvel × imóvel, média propriedade de 15 × 25 módulos fiscais). Por isso, <b>cada gabarito usado aqui foi conferido tecnicamente</b> e a explicação traz o fundamento. Ao resolver provas antigas por conta própria, confira com o gabarito oficial publicado pela FURB.</p>
+    <div class="links"><a href="https://www.pciconcursos.com.br/provas/download/engenheiro-agronomo-floram-furb-2024" target="_blank" rel="noopener">🔗 Prova Eng. Agrônomo FLORAM 2024</a><a href="https://www.pciconcursos.com.br/provas/download/engenheiro-agronomo-prefeitura-biguacu-sc-furb-2025" target="_blank" rel="noopener">🔗 Prova Eng. Agrônomo Biguaçu 2025</a><a href="https://www.pciconcursos.com.br/provas/download/engenheiro-agronomo-prefeitura-guabiruba-sc-furb-2024" target="_blank" rel="noopener">🔗 Prova Eng. Agrônomo Guabiruba 2024</a><a href="https://www.pciconcursos.com.br/provas/download/engenheiro-ambiental-prefeitura-biguacu-sc-furb-2025" target="_blank" rel="noopener">🔗 Prova Eng. Ambiental Biguaçu 2025</a><a href="https://www.pciconcursos.com.br/provas/download/fiscal-de-meio-ambiente-floram-furb-2024" target="_blank" rel="noopener">🔗 Prova Fiscal de Meio Ambiente FLORAM 2024</a><a href="https://concursos.furb.br" target="_blank" rel="noopener">🔗 Portal da FURB (cadernos com gabarito oficial)</a></div>
+  </div>`;
+}
+
+/* ---------- Plano ---------- */
+function renderPlano(){
+  const done=LS.get('tasks',{}); const hoje=localISO(new Date()); const fmt=s=>s.slice(8,10)+'/'+s.slice(5,7);
+  app.innerHTML=`<div class="card"><h2>Plano semanal (02/12/2026 → 14/02/2027)</h2><p class="muted">Os números (ex.: "Esp. 3", "Leg. 6") remetem aos tópicos de cada aba. O progresso fica salvo neste navegador.</p></div>`+
+  PLANO.map((w,i)=>{const now=hoje>=w.ini&&hoje<=w.fim; const n=w.tarefas.filter((_,j)=>done[i+'_'+j]).length;
+    return `<div class="card week ${now?'now':''}" ${now?'id="semana-atual"':''}>
+      <h3>Semana ${i+1} · ${fmt(w.ini)} a ${fmt(w.fim)} ${now?'<span class="tag">ESTA SEMANA</span>':''}</h3>
+      <p><b>${w.foco}</b> <span class="muted">(${n}/${w.tarefas.length})</span></p>
+      <div class="bar"><i style="width:${n/w.tarefas.length*100}%"></i></div>
+      ${w.tarefas.map((t,j)=>`<label><input type="checkbox" data-k="${i}_${j}" ${done[i+'_'+j]?'checked':''}> <span>${t}</span></label>`).join('')}</div>`}).join('');
+  app.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const d=LS.get('tasks',{});d[c.dataset.k]=c.checked;LS.set('tasks',d);renderPlano()});
+  const s=document.getElementById('semana-atual'); if(s) s.scrollIntoView({block:'center'});
+}
+
+/* ---------- Questões ---------- */
+function qHTML(q,key,num){
+  const r=LS.get('resp',{}), sel=LS.get('sel',{}); const done=key in r;
+  return `<div class="q ${done?'done':''}" data-key="${key}">
+    <div class="en">${num?`<b>${num}.</b> `:''}${q.src?`<span class="tag furb">🏷️ ${esc(q.src)}</span><br>`:''}${q.q}</div>
+    ${q.o.map((o,i)=>{let c='';if(done){if(i===q.a)c='right';else if(sel[key]===i)c='wrong';}
+      return `<button class="op ${c}" data-i="${i}">${L[i]}) ${o}</button>`}).join('')}
+    <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div>`;
+}
+function bindQ(onAnswer){
+  app.querySelectorAll('.q[data-key]').forEach(div=>{
+    div.querySelectorAll('button.op').forEach(b=>b.onclick=()=>{
+      if(div.classList.contains('done'))return; const key=div.dataset.key; const q=findQ(key); const i=+b.dataset.i;
+      const r=LS.get('resp',{}); r[key]=(i===q.a); LS.set('resp',r);
+      const s=LS.get('sel',{}); s[key]=i; LS.set('sel',s);
+      const errs=LS.get('errs',{}); if(i!==q.a) errs[key]=1; LS.set('errs',errs);
+      div.classList.add('done'); div.querySelectorAll('button.op').forEach((x,j)=>{if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
+      if(onAnswer) onAnswer();
+    });
+  });
+}
+function textoBase(id){return DB.textos[id]?`<details class="txt"><summary>📄 Ler o texto-base</summary>${DB.textos[id]}</details>`:''}
+
+/* ---------- Área ---------- */
+function renderArea(a){
+  const reais=a.questoes.filter(q=>q.src).length;
+  const filtros=[['todas','Todas ('+a.questoes.length+')'],['furb','🏷️ Reais FURB ('+reais+')'],['nao','Não respondidas'],['erradas','Que errei']];
+  app.innerHTML=`
+   <div class="card"><span class="tag">${a.mod}</span><span class="tag">${a.qtd} questões na prova</span>
+     <h2>${a.icon} ${a.nome}</h2><p>${a.intro}</p></div>
+   <div class="card"><h2>Conteúdo (${a.topicos.length} tópicos)</h2>
+     <input type="search" id="busca" placeholder="Buscar no conteúdo desta área (ex.: crase, APP, Koc, outorga)">
+     <div id="topicos">${a.topicos.map((t,i)=>`<details data-i="${i}"><summary>${t.t}</summary>${t.html}
+       <div class="links"><b>Vídeos e links:</b><br>${t.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div></details>`).join('')}</div>
+     <div class="links" style="margin-top:12px"><b>Para ir além:</b><br>${a.extras.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div>
+   </div>
+   <div class="card"><h2>Questões de prática <span class="muted" id="placar" style="font-size:.9rem;font-weight:400"></span></h2>
+     <p class="muted">Estilo FURB: 5 alternativas e uma correta. Clique em uma alternativa para ver o gabarito comentado.</p>
+     <div class="filters">${filtros.map(([k,n])=>`<button data-f="${k}" class="${state.filtro===k?'on':''}">${n}</button>`).join('')}</div>
+     <div id="qs"></div>
+     <button class="btn sec" id="reset">Zerar as respostas desta área</button>
+   </div>`;
+  const placar=()=>{const s=stats(a.id);document.getElementById('placar').textContent=`— ${s.ac} acertos de ${s.tot} respondidas`};
+  const r=LS.get('resp',{}), errs=LS.get('errs',{});
+  const lista=a.questoes.map((q,i)=>({q,key:a.id+'_'+i})).filter(({q,key})=>
+    state.filtro==='todas'||(state.filtro==='furb'&&q.src)||(state.filtro==='nao'&&!(key in r))||(state.filtro==='erradas'&&errs[key]));
+  let lastBase=null;
+  document.getElementById('qs').innerHTML = lista.length ? lista.map(({q,key},n)=>{let pre='';if(q.base&&q.base!==lastBase){pre=textoBase(q.base);} lastBase=q.base||null; return pre+qHTML(q,key,n+1)}).join('') : '<p class="muted">Nenhuma questão neste filtro.</p>';
+  placar(); bindQ(placar);
+  app.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{state.filtro=b.dataset.f;renderArea(a)});
+  document.getElementById('reset').onclick=()=>{const rr=LS.get('resp',{});Object.keys(rr).forEach(k=>{if(areaOf(k)===a.id)delete rr[k]});LS.set('resp',rr);renderArea(a)};
+  const busca=document.getElementById('busca');
+  busca.oninput=()=>{const t=busca.value.trim().toLowerCase();
+    app.querySelectorAll('#topicos details').forEach(d=>{const hit=!t||d.textContent.toLowerCase().includes(t);d.style.display=hit?'':'none';d.open=!!t&&hit;});};
+}
+
+/* ---------- Revisão de erros ---------- */
+function renderErros(){
+  const errs=LS.get('errs',{}); const keys=Object.keys(errs).filter(k=>!!findQ(k));
+  app.innerHTML=`<div class="card"><h2>🔁 Revisão de erros</h2><p>Todas as questões que você já errou ao menos uma vez (${keys.length}). Refaça-as: ao acertar, clique em "Tirar da lista".</p>
+   ${keys.length?'':'<p class="muted">Nenhum erro registrado ainda. 🎉</p>'}</div>`+
+   keys.map((k,n)=>{const q=findQ(k);const a=DB.areas[areaOf(k)];
+     return `<div class="card"><span class="tag">${a.icon} ${a.nome}</span>${q.base?textoBase(q.base):''}
+     <div class="q" data-rev="${k}"><div class="en"><b>${n+1}.</b> ${q.src?`<span class="tag furb">🏷️ ${esc(q.src)}</span><br>`:''}${q.q}</div>
+     ${q.o.map((o,i)=>`<button class="op" data-i="${i}">${L[i]}) ${o}</button>`).join('')}
+     <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div>
+     <button class="btn sec" data-tira="${k}">Tirar da lista</button></div>`}).join('');
+  app.querySelectorAll('.q[data-rev]').forEach(div=>{const q=findQ(div.dataset.rev);
+    div.querySelectorAll('button.op').forEach(b=>b.onclick=()=>{if(div.classList.contains('done'))return;div.classList.add('done');const i=+b.dataset.i;
+      div.querySelectorAll('button.op').forEach((x,j)=>{if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong')});});});
+  app.querySelectorAll('[data-tira]').forEach(b=>b.onclick=()=>{const e=LS.get('errs',{});delete e[b.dataset.tira];LS.set('errs',e);renderErros()});
+}
+
+/* ---------- Simulado ---------- */
+let sim=null;
+const PROP={port:6,rlm:6,adm:6,leg:6,esp:36};
+function startSim(n){
+  const f=n/60; const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+  const qs=[]; AREAS.forEach(a=>{const k=Math.min(a.questoes.length,Math.max(1,Math.round(PROP[a.id]*f)));qs.push(...shuffle(a.questoes.map((_,i)=>a.id+'_'+i)).slice(0,k))});
+  sim={qs,resp:{},fim:false,t0:Date.now(),lim:qs.length*240}; renderSim(); window.scrollTo(0,0);
+}
+function fmtT(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+'h ':'')+m+'min '+String(s%60).padStart(2,'0')+'s'}
+function tick(){const el=document.getElementById('timer');if(!el||!sim||sim.fim)return;const r=sim.lim-(Date.now()-sim.t0)/1000;el.textContent=r>0?'⏱️ Tempo restante: '+fmtT(r):'⏰ Tempo esgotado!'}
+function renderSim(){
+  if(!sim){
+    app.innerHTML=`<div class="card"><h2>⏱️ Simulado</h2>
+      <p>Sorteia questões de todas as áreas na <b>mesma proporção da prova real</b> (6/6/6/6/36), com tempo de referência de <b>4 min por questão</b>. Banco atual: ${totalQ()} questões.</p>
+      <p><button class="btn" data-n="20">Curto — 20 questões (80 min)</button>
+      <button class="btn sec" data-n="30">Médio — 30 questões (2 h)</button>
+      <button class="btn sec" data-n="60">Completo — 60 questões (4 h)</button></p>
+      <p class="muted">No simulado, o gabarito só aparece ao finalizar, como na prova. As respostas não entram nas estatísticas das áreas, mas os erros vão para a aba "Revisão de erros".</p></div>`;
+    app.querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>startSim(+b.dataset.n)); return;
+  }
+  const fim=sim.fim; let ac=0; const pa={};
+  sim.qs.forEach((k,n)=>{const id=areaOf(k);pa[id]=pa[id]||[0,0];pa[id][1]++;if(fim&&sim.resp[n]===findQ(k).a){ac++;pa[id][0]++;}});
+  const soma=(ids,i)=>ids.reduce((s,id)=>s+(pa[id]?pa[id][i]:0),0);
+  const gA=soma(['port','rlm','adm'],0), gT=soma(['port','rlm','adm'],1), eA=soma(['leg','esp'],0), eT=soma(['leg','esp'],1);
+  let lastBase=null;
+  app.innerHTML=`<div class="card" style="position:sticky;top:56px;z-index:3"><h2 style="margin:0 0 4px">Simulado — ${sim.qs.length} questões</h2><span id="timer" class="tag" style="font-size:.95rem"></span> <span class="tag" id="cont"></span></div>`+
+   (fim?`<div class="card"><h2>Resultado: ${ac}/${sim.qs.length} (${Math.round(ac/sim.qs.length*100)}%)</h2>
+     <div class="tw"><table><tr><th>Área</th><th>Acertos</th></tr>${AREAS.filter(a=>pa[a.id]).map(a=>`<tr><td>${a.icon} ${a.nome}</td><td>${pa[a.id][0]}/${pa[a.id][1]}</td></tr>`).join('')}</table></div>
+     <p><b>Conhecimentos Gerais:</b> ${gA}/${gT} (${gT?Math.round(gA/gT*100):0}%) · <b>Conhecimentos Específicos:</b> ${eA}/${eT} (${eT?Math.round(eA/eT*100):0}%) — mínimo de 50% em cada.</p>
+     <p>${(gT&&eT&&gA/gT>=.5&&eA/eT>=.5)?'✅ Você passaria pela nota de corte nos dois módulos. Agora é subir a nota para classificar.':'⚠️ Abaixo de 50% em algum módulo: revise as áreas com mais erros.'}</p>
+     <button class="btn" id="novo">Novo simulado</button></div>`:'')+
+   sim.qs.map((k,n)=>{const q=findQ(k);const s=sim.resp[n];const a=DB.areas[areaOf(k)];
+     let pre=''; if(q.base&&q.base!==lastBase) pre=textoBase(q.base); lastBase=q.base||null;
+     return pre+`<div class="q ${fim?'done':''}"><div class="en"><span class="tag">${a.icon} ${a.nome}</span>${q.src?`<span class="tag furb">🏷️ FURB</span>`:''}<br><b>${n+1}.</b> ${q.q}</div>
+     ${q.o.map((o,i)=>{let c='';if(fim){if(i===q.a)c='right';else if(s===i)c='wrong';}else if(s===i)c='sel';
+       return `<button class="op ${c}" data-n="${n}" data-i="${i}">${L[i]}) ${o}</button>`}).join('')}
+     <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div>`}).join('')+
+   (fim?'':`<div class="card"><button class="btn" id="fin">Finalizar e corrigir</button></div>`);
+  const cont=()=>{const el=document.getElementById('cont');if(el)el.textContent=Object.keys(sim.resp).length+'/'+sim.qs.length+' respondidas'};cont();
+  if(!fim){
+    app.querySelectorAll('button.op').forEach(b=>b.onclick=()=>{sim.resp[+b.dataset.n]=+b.dataset.i;b.parentElement.querySelectorAll('button.op').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cont()});
+    document.getElementById('fin').onclick=()=>{const falt=sim.qs.length-Object.keys(sim.resp).length;
+      const btn=document.getElementById('fin'); if(falt>0&&!btn.dataset.ok){btn.dataset.ok=1;btn.textContent='Faltam '+falt+' questões — clique de novo para finalizar';return;}
+      sim.fim=true; sim.tempo=(Date.now()-sim.t0)/1000; const e=LS.get('errs',{}); sim.qs.forEach((k,n)=>{if(sim.resp[n]!==findQ(k).a)e[k]=1}); LS.set('errs',e); renderSim(); window.scrollTo(0,0)};
+    tick(); clearInterval(sim.iv); sim.iv=setInterval(tick,1000);
+  } else {
+    clearInterval(sim.iv); document.getElementById('timer').textContent='Tempo usado: '+fmtT(sim.tempo||0);
+    document.getElementById('novo').onclick=()=>{sim=null;renderSim()};
+  }
+}
+
+function render(){
+  tabs();
+  if(state.tab==='inicio')renderInicio(); else if(state.tab==='banca')renderBanca(); else if(state.tab==='plano')renderPlano();
+  else if(state.tab==='simulado')renderSim(); else if(state.tab==='erros')renderErros(); else renderArea(DB.areas[state.tab]);
+}
+render();
+
+/* ---------- recursos do aplicativo ---------- */
+const setZoom=z=>{z=Math.min(1.6,Math.max(.8,Math.round(z*10)/10));document.documentElement.style.setProperty('--zoom',z);LS.set('zoom',z);};
+setZoom(LS.get('zoom',1));
+document.getElementById('fsm').onclick=()=>setZoom(LS.get('zoom',1)-.1);
+document.getElementById('fsp').onclick=()=>setZoom(LS.get('zoom',1)+.1);
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+let instalar=null; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalar=e;if(state.tab==='inicio')render();});
+const _renderInicio=renderInicio;
+renderInicio=function(){
+  _renderInicio();
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const extra=document.createElement('div'); extra.className='card';
+  extra.innerHTML=`${standalone?'':`<h2>📲 Instalar no tablet</h2>
+    <p><b>Android (Chrome):</b> menu ⋮ → <b>Instalar app</b> (ou "Adicionar à tela inicial").${instalar?' Ou toque no botão abaixo.':''}<br>
+    <b>iPad (Safari):</b> botão Compartilhar (quadrado com seta) → <b>Adicionar à Tela de Início</b>.</p>
+    ${instalar?'<p><button class="btn" id="btnInst">Instalar agora</button></p>':''}
+    <p class="muted">Depois de instalado, o app funciona sem internet (exceto os vídeos e links externos).</p>`}
+    <h2>💾 Backup do progresso</h2>
+    <p>Seu progresso (tarefas, respostas e erros) fica salvo só neste aparelho. Faça um backup de vez em quando ou para levar a outro aparelho.</p>
+    <p><button class="btn sec" id="btnExp">Exportar progresso</button> <label class="btn sec" style="display:inline-flex;align-items:center;cursor:pointer">Importar progresso<input type="file" id="fileImp" accept=".json,application/json" style="display:none"></label></p>
+    <p class="muted" id="bkmsg"></p>`;
+  app.appendChild(extra);
+  const bi=document.getElementById('btnInst'); if(bi) bi.onclick=async()=>{instalar.prompt();await instalar.userChoice;instalar=null;render();};
+  document.getElementById('btnExp').onclick=()=>{
+    const dados={};['tasks','resp','sel','errs','zoom'].forEach(k=>dados[k]=LS.get(k,null));
+    const blob=new Blob([JSON.stringify({app:'estudos-ima',data:localISO(new Date()),dados})],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progresso-estudos-ima-'+localISO(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
+    document.getElementById('bkmsg').textContent='Arquivo de backup gerado. Guarde-o na pasta de downloads ou na nuvem.';};
+  document.getElementById('fileImp').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='estudos-ima')throw 0;Object.entries(j.dados).forEach(([k,v])=>{if(v!==null)LS.set(k,v)});
+      document.getElementById('bkmsg').textContent='Progresso importado com sucesso.';setTimeout(render,600);}catch(e){document.getElementById('bkmsg').textContent='Arquivo inválido.';}};r.readAsText(f);};
+};
+if(state.tab==='inicio') render();
+}
+</script>
+</body>
+</html>
