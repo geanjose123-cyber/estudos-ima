@@ -1,7 +1,7 @@
 /* Service worker: guarda todos os arquivos para uso sem internet */
-const CACHE = 'estudos-ima-v1';
+const CACHE = 'estudos-ima-v2';
 const FILES = ['./','./index.html','./manifest.webmanifest','./plano-estudos.pdf',
-  './data/port.js','./data/rlm.js','./data/adm.js','./data/leg.js','./data/esp1.js','./data/esp2.js',
+  './data/port.js','./data/rlm.js','./data/adm.js','./data/leg.js','./data/esp1.js','./data/esp2.js','./data/banco.js',
   './icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });

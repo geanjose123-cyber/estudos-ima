@@ -83,6 +83,7 @@ code{background:var(--pri2);padding:1px 5px;border-radius:4px;overflow-wrap:anyw
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .filters button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:.85rem;min-height:36px}
 .filters button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+#tema{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin:4px 0}
 input[type=search]{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){table{font-size:13px}header h1{font-size:1.15rem}}
@@ -114,6 +115,7 @@ const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 <script src="data/leg.js"></script>
 <script src="data/esp1.js"></script>
 <script src="data/esp2.js"></script>
+<script src="data/banco.js"></script>
 <script>
 {
 const PROVA = new Date('2027-02-14T14:15:00-03:00');
@@ -125,7 +127,7 @@ const AREAS = DB.ordem.map(id=>DB.areas[id]);
   const cita=/(^|[\s(])[A-E](\)|,| é | e [A-E]| mistura| define)/;
   const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
   AREAS.forEach(a=>a.questoes.forEach(q=>{
-    if(q.src||cita.test(q.e)) return;
+    if(q.src||q.fix||q.o.length!==5||cita.test(q.e)) return;
     let seed=hash(q.q); const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
     const idx=[0,1,2,3,4]; for(let i=4;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
     q.o=idx.map(i=>q.o[i]); q.a=idx.indexOf(q.a);
@@ -214,12 +216,15 @@ const PLANO = [
 const LS = {get(k,d){try{const v=localStorage.getItem('ima2_'+k);return v?JSON.parse(v):d}catch(e){return d}},
             set(k,v){try{localStorage.setItem('ima2_'+k,JSON.stringify(v))}catch(e){}}};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state = {tab:'inicio', filtro:'todas'};
+let state = {tab:'inicio', filtro:'todas', tema:'', pag:1};
+const PAG = 30;
 const app = document.getElementById('app');
 const areaOf = key => key.slice(0,key.lastIndexOf('_'));
 const findQ = key => {const a=DB.areas[areaOf(key)]; return a ? a.questoes[+key.slice(key.lastIndexOf('_')+1)] : undefined};
 const totalQ = () => AREAS.reduce((s,a)=>s+a.questoes.length,0);
-const realQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.src).length,0);
+const realQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.src&&!q.outra).length,0);
+const outrasQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.outra).length,0);
+const novasQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.nova).length,0);
 
 function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function diasProva(){return Math.max(0,Math.ceil((PROVA-new Date())/86400000))}
@@ -234,7 +239,7 @@ function tabs(){
     ['simulado','⏱️ Simulado'],['erros','🔁 Revisão de erros']];
   const nav=document.getElementById('nav');
   nav.innerHTML=t.map(([id,n])=>`<button data-t="${id}" class="${state.tab===id?'on':''}">${n}</button>`).join('');
-  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;state.filtro='todas';render();window.scrollTo(0,0)});
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;state.filtro='todas';state.tema='';state.pag=1;render();window.scrollTo(0,0)});
 }
 
 /* ---------- Início ---------- */
@@ -247,7 +252,7 @@ function renderInicio(){
     <div class="grid">
       <div class="stat"><b>${diasProva()}</b>dias até a prova</div>
       <div class="stat"><b>${Math.round(feitas/totT*100)}%</b>do plano concluído (${feitas}/${totT})</div>
-      <div class="stat"><b>${st.tot}/${totalQ()}</b>questões respondidas (${realQ()} reais da FURB)</div>
+      <div class="stat"><b>${st.tot}/${totalQ()}</b>questões respondidas (${realQ()} reais da FURB, ${outrasQ()} de outras bancas e ${novasQ()} inéditas)</div>
       <div class="stat"><b>${st.tot?Math.round(st.ac/st.tot*100):0}%</b>de acertos</div>
     </div>
     <h3>Desempenho por área</h3>
@@ -360,8 +365,9 @@ function textoBase(id){return DB.textos[id]?`<details class="txt"><summary>📄 
 
 /* ---------- Área ---------- */
 function renderArea(a){
-  const reais=a.questoes.filter(q=>q.src).length;
-  const filtros=[['todas','Todas ('+a.questoes.length+')'],['furb','🏷️ Reais FURB ('+reais+')'],['nao','Não respondidas'],['erradas','Que errei']];
+  const reais=a.questoes.filter(q=>q.src&&!q.outra).length, outras=a.questoes.filter(q=>q.outra).length, novas=a.questoes.filter(q=>q.nova).length;
+  const filtros=[['todas','Todas ('+a.questoes.length+')'],['furb','🏷️ Reais FURB ('+reais+')']].concat(outras?[['outras','📋 Outras bancas ('+outras+')']]:[],novas?[['novas','🆕 Inéditas ('+novas+')']]:[],[['nao','Não respondidas'],['erradas','Que errei']]);
+  const temas=[...new Set(a.questoes.map(q=>q.tema).filter(Boolean))];
   app.innerHTML=`
    <div class="card"><span class="tag">${a.mod}</span><span class="tag">${a.qtd} questões na prova</span>
      <h2>${a.icon} ${a.nome}</h2><p>${a.intro}</p></div>
@@ -372,19 +378,26 @@ function renderArea(a){
      <div class="links" style="margin-top:12px"><b>Para ir além:</b><br>${a.extras.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div>
    </div>
    <div class="card"><h2>Questões de prática <span class="muted" id="placar" style="font-size:.9rem;font-weight:400"></span></h2>
-     <p class="muted">Estilo FURB: 5 alternativas e uma correta. Clique em uma alternativa para ver o gabarito comentado.</p>
+     <p class="muted">Estilo FURB: 5 alternativas e uma correta (algumas provas reais de outras bancas têm 4). Clique em uma alternativa para ver o gabarito comentado.</p>
      <div class="filters">${filtros.map(([k,n])=>`<button data-f="${k}" class="${state.filtro===k?'on':''}">${n}</button>`).join('')}</div>
+     ${temas.length?`<select id="tema" aria-label="Filtrar por tema"><option value="">Todos os temas</option>${temas.map(t=>`<option ${state.tema===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
+     <p class="muted" id="qinfo"></p>
      <div id="qs"></div>
      <button class="btn sec" id="reset">Zerar as respostas desta área</button>
    </div>`;
   const placar=()=>{const s=stats(a.id);document.getElementById('placar').textContent=`— ${s.ac} acertos de ${s.tot} respondidas`};
   const r=LS.get('resp',{}), errs=LS.get('errs',{});
   const lista=a.questoes.map((q,i)=>({q,key:a.id+'_'+i})).filter(({q,key})=>
-    state.filtro==='todas'||(state.filtro==='furb'&&q.src)||(state.filtro==='nao'&&!(key in r))||(state.filtro==='erradas'&&errs[key]));
-  let lastBase=null;
-  document.getElementById('qs').innerHTML = lista.length ? lista.map(({q,key},n)=>{let pre='';if(q.base&&q.base!==lastBase){pre=textoBase(q.base);} lastBase=q.base||null; return pre+qHTML(q,key,n+1)}).join('') : '<p class="muted">Nenhuma questão neste filtro.</p>';
-  placar(); bindQ(placar);
-  app.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{state.filtro=b.dataset.f;renderArea(a)});
+    (state.filtro==='todas'||(state.filtro==='furb'&&q.src&&!q.outra)||(state.filtro==='outras'&&q.outra)||(state.filtro==='novas'&&q.nova)||(state.filtro==='nao'&&!(key in r))||(state.filtro==='erradas'&&errs[key]))
+    &&(!state.tema||q.tema===state.tema));
+  const mostra=()=>{const vis=lista.slice(0,state.pag*PAG); let lastBase=null;
+    document.getElementById('qs').innerHTML = lista.length ? vis.map(({q,key},n)=>{let pre='';if(q.base&&q.base!==lastBase){pre=textoBase(q.base);} lastBase=q.base||null; return pre+qHTML(q,key,n+1)}).join('')
+      + (lista.length>vis.length?`<button class="btn" id="mais">Mostrar mais ${Math.min(PAG,lista.length-vis.length)} (faltam ${lista.length-vis.length})</button>`:'') : '<p class="muted">Nenhuma questão neste filtro.</p>';
+    document.getElementById('qinfo').textContent=lista.length+' questões neste filtro'+(lista.length>vis.length?' — mostrando '+vis.length:'');
+    bindQ(placar); const m=document.getElementById('mais'); if(m) m.onclick=()=>{state.pag++;mostra()};};
+  placar(); mostra();
+  app.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{state.filtro=b.dataset.f;state.pag=1;renderArea(a)});
+  const st=document.getElementById('tema'); if(st) st.onchange=()=>{state.tema=st.value;state.pag=1;renderArea(a)};
   document.getElementById('reset').onclick=()=>{const rr=LS.get('resp',{});Object.keys(rr).forEach(k=>{if(areaOf(k)===a.id)delete rr[k]});LS.set('resp',rr);renderArea(a)};
   const busca=document.getElementById('busca');
   busca.oninput=()=>{const t=busca.value.trim().toLowerCase();
@@ -441,7 +454,7 @@ function renderSim(){
      <button class="btn" id="novo">Novo simulado</button></div>`:'')+
    sim.qs.map((k,n)=>{const q=findQ(k);const s=sim.resp[n];const a=DB.areas[areaOf(k)];
      let pre=''; if(q.base&&q.base!==lastBase) pre=textoBase(q.base); lastBase=q.base||null;
-     return pre+`<div class="q ${fim?'done':''}"><div class="en"><span class="tag">${a.icon} ${a.nome}</span>${q.src?`<span class="tag furb">🏷️ FURB</span>`:''}<br><b>${n+1}.</b> ${q.q}</div>
+     return pre+`<div class="q ${fim?'done':''}"><div class="en"><span class="tag">${a.icon} ${a.nome}</span>${q.src?`<span class="tag furb">🏷️ ${q.outra?'Prova real':'FURB'}</span>`:''}<br><b>${n+1}.</b> ${q.q}</div>
      ${q.o.map((o,i)=>{let c='';if(fim){if(i===q.a)c='right';else if(s===i)c='wrong';}else if(s===i)c='sel';
        return `<button class="op ${c}" data-n="${n}" data-i="${i}">${L[i]}) ${o}</button>`}).join('')}
      <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div>`}).join('')+
