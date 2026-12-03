@@ -436,6 +436,116 @@ button.tile:hover{border-color:var(--line2)}
 .spass{padding-left:1.2em;font-size:.92rem}
 .spass li{margin:6px 0}
 .sbad{color:var(--bad);font-size:.88rem}
+/* ---------- Flashcards ---------- */
+.fcc{display:inline-block;font-size:.7rem;font-weight:800;border-radius:99px;padding:2px 8px;margin:2px 4px 0 0;white-space:nowrap;vertical-align:1px}
+.fcc.dev{background:var(--acc2);color:var(--accink)}
+.fcc.nov{background:var(--pri2);color:var(--pri)}
+.fcc.dom{background:var(--okbg);color:var(--ok)}
+.fc-bts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.fc-bts .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0}
+.fc-bts .btn .ic,.fcdeck .sbtn .ic,.fcdisc .sbtn .ic,#fcMeus .sbtn .ic{width:15px;height:15px}
+.fc-nov{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.fc-nov select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:.88rem}
+details.fcdisc{padding:0;overflow:hidden;margin:10px 0 0}
+details.fcdisc>summary{display:flex;align-items:center;gap:12px;padding:11px 14px;list-style:none;margin:0}
+details.fcdisc>summary::-webkit-details-marker{display:none}
+details.fcdisc>summary::after{content:'';width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 3px 4px;transition:transform .2s;flex:none}
+details.fcdisc[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}
+details.fcdisc[open]>summary{margin:0;border-bottom:1px solid var(--line)}
+.fcdisc .ib,.fch .ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--pri2);color:var(--pri);flex:none}
+.fcdisc .ib .ic,.fch .ib .ic{width:18px;height:18px}
+.fcdisc summary .nm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.fcdisc summary .nm small{font-weight:600;color:var(--muted);font-size:.76rem}
+.fcdisc .chs{display:flex;flex-wrap:wrap;justify-content:flex-end}
+.fcdisc .in{padding:2px 14px 10px}
+.fcdeck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.fcdeck .nm{font-size:.93rem;line-height:1.35}
+.fcdeck .m{font-size:.76rem;color:var(--muted);margin-top:3px}
+.fcdeck .bar{margin-top:7px;max-width:280px;height:4px}
+.fcdeck .bs{display:flex;gap:6px;flex-wrap:wrap}
+.fcdeck.cad{background:var(--acc2);border:0;border-radius:14px;padding:12px 14px;margin:6px 0 0}
+.fcdeck.cad .sbtn{background:var(--card)}
+@media (max-width:620px){.fcdeck{grid-template-columns:minmax(0,1fr)}.fcdisc .chs{display:none}}
+/* estudo */
+.fcs{max-width:760px;margin:0 auto}
+.fc-top{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.fc-ti{flex:1;min-width:0}
+.fc-ti b{display:block;font-size:1rem;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-cnt{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.fc-cnt .num{font-size:1.5rem;color:var(--ink)}
+.fcs>.bar{margin:0 0 16px}
+.fc-wrap{perspective:1800px}
+.fc-card{display:grid;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.25,.8,.25,1);cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;position:relative}
+.fc-card.vir{transform:rotateY(180deg)}
+.fc-face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 2px 4px rgba(30,50,40,.05),0 14px 34px rgba(30,50,40,.09);padding:18px 24px 16px;display:flex;flex-direction:column;min-height:300px;min-width:0}
+.fc-back{transform:rotateY(180deg)}
+.fc-card:not(.vir) .fc-back,.fc-card.vir .fc-front{pointer-events:none}
+.fc-card:focus-visible .fc-face{outline:3px solid var(--pri);outline-offset:2px}
+.fc-tags{display:flex;flex-wrap:wrap;gap:4px}
+.fc-tags .tag{margin:0}
+.tag.cad{background:var(--acc2);color:var(--accink)}
+.tag.meu{background:var(--okbg);color:var(--ok)}
+.tag.nv{background:transparent;box-shadow:inset 0 0 0 1px var(--pri);color:var(--pri)}
+.fc-q{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:800;line-height:1.35;letter-spacing:-.01em;padding:22px 4px}
+.fc-q p{margin:.15em 0}
+.fc-hint{text-align:center;font-size:.78rem;color:var(--muted)}
+.fc-q2{font-size:.86rem;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);padding:10px 0 8px;margin:0 0 8px}
+.fc-q2 p{margin:0}
+.fc-a{font-size:1rem;line-height:1.55;flex:1}
+.fc-a p{margin:.35em 0}
+.fc-a ul{margin:.35em 0;padding-left:1.25em}
+.fc-a li{margin:.2em 0}
+.fc-a .tw{margin:.5em 0}
+.fc-a table{font-size:.86rem;min-width:100%}
+.fc-lk{margin-top:6px;display:flex;justify-content:flex-end}
+.fc-act{margin:14px 0 0;min-height:64px}
+.fc-show{width:100%;min-height:54px;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
+.fcs kbd{font:inherit;font-size:.66rem;font-weight:800;border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.55;line-height:1.5}
+.fc-rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fc-rate.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fc-rate button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:62px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;padding:6px 4px}
+.fc-rate button small{font-size:.72rem;font-weight:600;color:var(--muted)}
+.fc-rate button kbd{position:absolute;top:5px;right:6px}
+.fc-rate .r1{border-color:color-mix(in srgb,var(--bad) 55%,var(--line));color:var(--bad)}
+.fc-rate .r2{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));color:var(--accink)}
+.fc-rate .r3{border-color:color-mix(in srgb,var(--ok) 60%,var(--line));color:var(--ok)}
+.fc-rate .r4{border-color:color-mix(in srgb,var(--pri) 60%,var(--line));color:var(--pri)}
+.fc-rate button:hover{background:var(--pri2)}
+.fc-dica,.fc-rest{font-size:.76rem;color:var(--muted);text-align:center;margin:.7em 0 0}
+@media (hover:none),(pointer:coarse){.fcs kbd{display:none}}
+@media (max-width:560px){.fc-face{padding:14px 16px 12px;min-height:260px;border-radius:18px}.fc-rate{gap:6px}.fc-rate button{font-size:.88rem;min-height:58px}}
+@media (prefers-reduced-motion:reduce){.fc-card{transition:none}}
+.fc-fim{text-align:center;padding:28px 22px}
+.fc-fim .vi{font-size:2.4rem;line-height:1.2}
+.fc-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px auto;max-width:460px}
+.fc-res.dois{grid-template-columns:repeat(2,minmax(0,1fr));max-width:240px}
+.fc-res div{background:var(--pri2);border-radius:12px;padding:8px 4px}
+.fc-res b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2}
+.fc-res span{font-size:.74rem;color:var(--muted);font-weight:700}
+.fc-res .r1 b{color:var(--bad)}.fc-res .r3 b{color:var(--ok)}
+.fc-fim .fc-bts{justify-content:center}
+/* lista de cartões */
+.fcl{margin-top:6px}
+.fcli{border-top:1px solid var(--line);padding:12px 0}
+.fcli .f{font-weight:800;margin-bottom:4px}
+.fcli .f p,.fcli .v p{margin:.2em 0}
+.fcli .v{font-size:.94rem}
+.fcli .v ul{margin:.2em 0;padding-left:1.2em}
+.fcli .v table{font-size:.86rem}
+.fcli .st{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:6px;font-size:.76rem;color:var(--muted)}
+.fcli .st .lnkb{min-height:28px;font-size:.78rem}
+.fcli .st .tag{margin:0}
+.fcl.oculta .v{filter:blur(6px);cursor:pointer;user-select:none;-webkit-user-select:none;transition:filter .2s}
+.fcl.oculta .v.vis{filter:none}
+/* cartões próprios */
+.fcform{display:grid;gap:10px;margin:10px 0 8px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--pri2) 55%,var(--card))}
+.fcform .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+@media (max-width:560px){.fcform .row{grid-template-columns:minmax(0,1fr)}}
+.fcform label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:800;color:var(--muted)}
+.fcform select,.fcform textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:400;box-sizing:border-box}
+.fcform textarea{resize:vertical;min-height:56px}
+.fch .btn{width:100%;margin:0}
+.tqs{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
@@ -467,6 +577,7 @@ const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 <script src="data/esp1.js"></script>
 <script src="data/esp2.js"></script>
 <script src="data/banco.js"></script>
+<script src="data/flash.js"></script>
 <script>
 {
 const PROVA = new Date('2027-02-14T14:15:00-03:00');
@@ -670,8 +781,8 @@ function renderPlano(){
 }
 function botaoVolta(){
   if(state.volta==null) return;
-  const d=document.createElement('div'); d.className='voltar'; d.innerHTML='<button class="btn">← Voltar '+(state.volta==='notas'?'às anotações':state.volta==='inicio'?'ao painel Hoje':'ao plano semanal')+'</button>';
-  d.querySelector('button').onclick=()=>{const sem=state.volta;if(sem==='notas'){state.volta=null;state.tab='notas';state.pag=1;render();window.scrollTo(0,Anot.y||0);return;}if(sem==='inicio'){state.volta=null;state.tab='inicio';render();window.scrollTo(0,Vis.y||0);return;}state.tab='plano';state.filtro='todas';state.tema='';state.pag=1;render();
+  const d=document.createElement('div'); d.className='voltar'; d.innerHTML='<button class="btn">← Voltar '+(state.volta==='notas'?'às anotações':state.volta==='inicio'?'ao painel Hoje':state.volta==='flash'?'aos flashcards':'ao plano semanal')+'</button>';
+  d.querySelector('button').onclick=()=>{const sem=state.volta;if(sem==='flash'){state.volta=null;state.tab='flash';render();window.scrollTo(0,0);return;}if(sem==='notas'){state.volta=null;state.tab='notas';state.pag=1;render();window.scrollTo(0,Anot.y||0);return;}if(sem==='inicio'){state.volta=null;state.tab='inicio';render();window.scrollTo(0,Vis.y||0);return;}state.tab='plano';state.filtro='todas';state.tema='';state.pag=1;render();
     const c=document.getElementById('sem-'+sem); if(c){c.scrollIntoView({block:'start'});window.scrollBy(0,-70);} state.volta=null;};
   app.prepend(d);
 }
@@ -710,7 +821,7 @@ function renderArea(a){
    ${Vis.cabArea(a)}
    <div class="card"><h2>Conteúdo (${a.topicos.length} tópicos)</h2>
      <input type="search" id="busca" placeholder="Buscar no conteúdo desta área (ex.: crase, APP, Koc, outorga)">
-     <div id="topicos">${a.topicos.map((t,i)=>`<details data-i="${i}"><summary>${t.t}</summary><div class="ink-host" data-ink="t:${a.id}:${i}"><div class="ink-in"><div data-hl="t:${a.id}:${i}">${t.html}</div></div></div>${Anot.barTop('t:'+a.id+':'+i)}<div class="tqs"><button class="mini" data-sort="${parseInt(t.t)}">🎲 10 questões deste tópico</button></div>
+     <div id="topicos">${a.topicos.map((t,i)=>`<details data-i="${i}"><summary>${t.t}</summary><div class="ink-host" data-ink="t:${a.id}:${i}"><div class="ink-in"><div data-hl="t:${a.id}:${i}">${t.html}</div></div></div>${Anot.barTop('t:'+a.id+':'+i)}<div class="tqs"><button class="mini" data-sort="${parseInt(t.t)}">🎲 10 questões deste tópico</button>${Flash.botao(a.id,parseInt(t.t))}</div>
        <div class="links"><b>Vídeos e links:</b><br>${t.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div></details>`).join('')}</div>
      <div class="links" style="margin-top:12px"><b>Para ir além:</b><br>${a.extras.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div>
    </div>
@@ -734,6 +845,7 @@ function renderArea(a){
     bindQ(placar); const m=document.getElementById('mais'); if(m) m.onclick=()=>{state.pag++;mostra()};};
   placar(); mostra(); Prog.info(); botaoVolta();
   app.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>Prog.abre(a.id,[+b.dataset.sort],a.topicos[+b.closest('details').dataset.i].t,null,null));
+  app.querySelectorAll('[data-fct]').forEach(b=>b.onclick=()=>Flash.estuda('t:'+a.id+':'+b.dataset.fct,{ar:a.id,i:+b.closest('details').dataset.i}));
   app.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{state.filtro=b.dataset.f;state.pag=1;renderArea(a)});
   const st=document.getElementById('tema'); if(st) st.onchange=()=>{state.tema=st.value;state.pag=1;renderArea(a)};
   document.getElementById('reset').onclick=()=>{const rr=LS.get('resp',{});Object.keys(rr).forEach(k=>{if(areaOf(k)===a.id)delete rr[k]});LS.set('resp',rr);renderArea(a)};
@@ -1301,12 +1413,13 @@ const Vis = (() => {
     auto: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>',
     lado: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>',
     pdf: '<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h4"/>',
-    folha: '<path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-14 14z"/><path d="M5 19l8-8"/>'
+    folha: '<path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-14 14z"/><path d="M5 19l8-8"/>',
+    flash: '<rect x="3.5" y="7.5" width="12.5" height="13" rx="2.2"/><path d="M8 7.5V5.7a2.2 2.2 0 0 1 2.2-2.2h8.1a2.2 2.2 0 0 1 2.2 2.2v8.6a2.2 2.2 0 0 1-2.2 2.2H16"/><path d="M7 14h5.5"/>'
   };
   const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.folha}</svg>`;
   const CURTO = { port: 'Português', rlm: 'Raciocínio Lógico', adm: 'Administração Pública', leg: 'Legislação Ambiental', esp: 'Agronomia' };
   const curto = a => CURTO[a.id] || a.nome;
-  const NOMES = { inicio: 'Hoje', plano: 'Plano semanal', banca: 'Raio-X da banca', simulado: 'Simulado', erros: 'Revisão de erros', notas: 'Anotações' };
+  const NOMES = { inicio: 'Hoje', plano: 'Plano semanal', banca: 'Raio-X da banca', simulado: 'Simulado', erros: 'Revisão de erros', notas: 'Anotações', flash: 'Flashcards' };
   const nomeTab = t => NOMES[t] || (DB.areas[t] ? curto(DB.areas[t]) : t);
   const hojeISO = () => localISO(new Date());
   const el = id => document.getElementById(id);
@@ -1341,7 +1454,7 @@ const Vis = (() => {
   const dt = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); el('tbDate').textContent = dt.charAt(0).toUpperCase() + dt.slice(1);
 
   function crumb() {
-    const t = state.tab, g = DB.areas[t] ? 'Conteúdo' : ['simulado', 'erros', 'notas'].includes(t) ? 'Prática' : 'Meu espaço';
+    const t = state.tab, g = DB.areas[t] ? 'Conteúdo' : ['simulado', 'flash', 'erros', 'notas'].includes(t) ? 'Prática' : 'Meu espaço';
     el('crumb').innerHTML = `<span class="c1">${g}</span><span class="sep">›</span><b>${esc(nomeTab(t))}</b>`;
     document.title = nomeTab(t) + ' · Estudos IMA/SC';
   }
@@ -1349,7 +1462,7 @@ const Vis = (() => {
     const errs = Object.keys(LS.get('errs', {})).filter(k => findQ(k)).length;
     const G = [['Espaço de estudo', [['inicio', 'Hoje', 'hoje'], ['plano', 'Plano semanal', 'plano'], ['banca', 'Raio-X da banca', 'banca']]],
       ['Conteúdo', AREAS.map(a => [a.id, curto(a), a.id])],
-      ['Prática', [['simulado', 'Simulado', 'simulado'], ['erros', 'Revisão de erros', 'erros', errs], ['notas', 'Anotações', 'notas']]]];
+      ['Prática', [['simulado', 'Simulado', 'simulado'], ['flash', 'Flashcards', 'flash', Flash.devidos()], ['erros', 'Revisão de erros', 'erros', errs], ['notas', 'Anotações', 'notas']]]];
     return G.map(([g, it]) => `<div class="sgrp">${g}</div>` + it.map(([id, n, i, c]) =>
       `<button data-t="${id}" class="${state.tab === id ? 'on' : ''}" title="${esc(n)}">${ic(i)}<span class="lb">${esc(n)}</span>${c ? `<span class="cnt">${c}</span>` : ''}</button>`).join('')).join('');
   }
@@ -1357,7 +1470,7 @@ const Vis = (() => {
   /* ----- atividade diária, sequência e sessões ----- */
   function dia(campo, n) { const d = LS.get('dia', {}), h = hojeISO(); d[h] = d[h] || {}; d[h][campo] = (d[h][campo] || 0) + (n == null ? 1 : n); LS.set('dia', d); }
   function conta(acertou, n) { dia('q', n || 1); if (acertou) dia('ac', typeof acertou === 'number' ? acertou : 1); }
-  const ativo = x => !!x && ((x.q || 0) + (x.min || 0) + (x.t || 0) + (x.tp || 0) > 0);
+  const ativo = x => !!x && ((x.q || 0) + (x.min || 0) + (x.t || 0) + (x.tp || 0) + (x.fc || 0) > 0);
   function sequencia() {
     const d = LS.get('dia', {}); const iso = dd => localISO(dd);
     const c = new Date(); if (!ativo(d[iso(c)])) c.setDate(c.getDate() - 1);
@@ -1540,6 +1653,7 @@ const Vis = (() => {
       <div class="card mapa">${mapaHTML()}</div>
     </div><div>
       <div class="card">${seqHTML()}</div>
+      ${Flash.hojeHTML()}
       <div class="card foco"></div>
       <div class="card">${sessHTML()}</div>
     </div></div>
@@ -1575,7 +1689,7 @@ const Vis = (() => {
     <li>A partir de janeiro, faça <b>simulados completos</b> cronometrados.</li></ol>
     <p class="muted">Rotina sugerida: dias úteis ~3 h (1h30 de Específicos/Legislação, 45 min de uma matéria geral, 45 min de questões); sábado ~4 h; domingo revisão + simulado curto.</p>
   </div></div>`;
-    pintaFoco();
+    pintaFoco(); Flash.ligaHoje(app);
     app.querySelectorAll('[data-ir]').forEach(b => { b.onclick = () => { state.tab = b.dataset.ir; state.filtro = 'todas'; state.tema = ''; state.pag = 1; state.volta = null; render(); if (state.tab !== 'plano') scrollTo(0, 0); }; });
     app.querySelectorAll('[data-at]').forEach(b => { b.onclick = () => { const [i, j] = b.dataset.at.split('_').map(Number); o.y = scrollY; irPara(atalhos(PLANO[i].tarefas[j])[0], 'inicio'); }; });
     app.querySelectorAll('[data-feito]').forEach(b => { b.onclick = () => { const n = Prog.tarefa(b.dataset.feito, true); const y = scrollY; render(); scrollTo(0, y); if (!n) toast('Tarefa marcada como feita.'); }; });
@@ -1779,7 +1893,7 @@ const Prog = (() => {
 
 /* ---------- Sincronização entre aparelhos (gist secreto na conta do GitHub do usuário) ---------- */
 const Sync = (() => {
-  const OBJ = ['tasks', 'resp', 'sel', 'errs', 'notas', 'marc', 'hl', 'topok'];
+  const OBJ = ['tasks', 'resp', 'sel', 'errs', 'notas', 'marc', 'hl', 'topok', 'fc', 'fcmeus'];
   const ARQ = 'estudos-ima-progresso.json', API = 'https://api.github.com';
   let cfg = LS.get('sync', null), mesclando = false, rodando = null, timer = 0, sujo = false, estado = cfg ? 'ok' : 'off', msg = '';
   const salvaCfg = () => LS.set('sync', cfg);
@@ -1842,7 +1956,7 @@ const Sync = (() => {
   }
   let adiado = false;
   function redesenha() {
-    const ocupado = document.body.classList.contains('inkmode') || (document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName) && !document.getElementById('syncp').contains(document.activeElement)) || state.tab === 'simulado';
+    const ocupado = document.body.classList.contains('inkmode') || (document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName) && !document.getElementById('syncp').contains(document.activeElement)) || state.tab === 'simulado' || Flash.estudando();
     if (ocupado) { adiado = true; return; }
     adiado = false; const y = scrollY, abertos = [...document.querySelectorAll('#topicos details[open]')].map(d => d.dataset.i);
     render(); abertos.forEach(i => { const d = document.querySelector(`#topicos details[data-i="${i}"]`); if (d) d.open = true; }); scrollTo(0, y);
@@ -1903,7 +2017,7 @@ const Sync = (() => {
         <p class="muted" style="font-size:.86rem">Conta do GitHub: <b>${esc(cfg.login || '')}</b> · Este aparelho: <b>${esc(aparelho())}</b></p>
         <button class="btn go" id="syAgora" ${estado === 'rodando' ? 'disabled' : ''}>🔄 Sincronizar agora</button>
         <label class="sauto"><input type="checkbox" id="syAuto" ${cfg.auto !== false ? 'checked' : ''}> Sincronizar sozinho (ao abrir o app, depois de cada mudança e ao voltar para ele)</label>
-        <p class="muted" style="font-size:.8rem">Vai junto: tarefas do plano, tópicos concluídos, respostas, erros, ⭐, anotações, marca-texto, desenhos e sessões de foco. Fica só neste aparelho: tamanho da letra, tema e a chave.</p>
+        <p class="muted" style="font-size:.8rem">Vai junto: tarefas do plano, tópicos concluídos, respostas, erros, ⭐, anotações, marca-texto, desenhos, flashcards (revisões e cartões criados) e sessões de foco. Fica só neste aparelho: tamanho da letra, tema e a chave.</p>
         <p style="display:flex;gap:8px;flex-wrap:wrap">${cfg.id ? `<a class="sbtn" href="https://gist.github.com/${esc(cfg.login || '')}/${esc(cfg.id)}" target="_blank" rel="noopener">Ver no GitHub</a>` : ''}<button class="sbtn" id="sySai">Desconectar este aparelho</button></p>`
       : `<p>Deixe o progresso igual no tablet, no celular e no computador, sem exportar arquivo. Os dados ficam num <b>gist secreto</b> da sua conta do GitHub.</p>
         <ol class="spass"><li>Abra <a href="https://github.com/settings/tokens/new?scopes=gist&description=Estudos%20IMA%20-%20sincronizar" target="_blank" rel="noopener"><b>este link</b></a> (já vem com a permissão certa: só <b>gist</b>). Em <i>Expiration</i>, escolha <b>No expiration</b> ou uma data depois da prova, e toque em <b>Generate token</b>.</li>
@@ -1935,10 +2049,316 @@ const Sync = (() => {
 })();
 Object.assign(window, { QTOP, Prog, Sync });
 
+
+/* ---------- Flashcards: baralhos por tópico, repetição espaçada e cartões próprios ---------- */
+const Flash = (() => {
+  const MIN = 6e4, ORDEM = ['esp', 'leg', 'adm', 'port', 'rlm'].filter(id => DB.areas[id]);
+  const ic = n => Vis.ic(n), toast = (m, ms) => Anot.toast(m, ms), $ = id => document.getElementById(id);
+  const hash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); };
+  const titulo = s => String(s).replace(/^\d+\.\s*/, '');
+  const emb = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+
+  /* ----- marcação simples: "- " vira lista, "|" vira tabela, **negrito**, *itálico* ----- */
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*(?=\S)(.+?)\*(?!\*)/g, '$1<i>$2</i>');
+  function fmt(s) {
+    const L = String(s || '').split('\n').map(x => x.trim()), out = []; let i = 0;
+    while (i < L.length) {
+      const x = L[i];
+      if (!x) { i++; continue; }
+      if (/^[-•] /.test(x)) { const it = []; while (i < L.length && /^[-•] /.test(L[i])) it.push(L[i++].slice(2)); out.push('<ul>' + it.map(t => '<li>' + inl(t) + '</li>').join('') + '</ul>'); continue; }
+      if (x[0] === '|') {
+        const rows = []; while (i < L.length && L[i][0] === '|') rows.push(L[i++]);
+        const cel = r => { const c = r.split('|').slice(1).map(t => t.trim()); if (c.length > 1 && !c[c.length - 1]) c.pop(); return c; };
+        const [h, ...b] = rows.map(cel);
+        out.push('<div class="tw"><table><tr>' + h.map(t => '<th>' + inl(t) + '</th>').join('') + '</tr>' + b.map(r => '<tr>' + r.map(t => '<td>' + inl(t) + '</td>').join('') + '</tr>').join('') + '</table></div>');
+        continue;
+      }
+      out.push('<p>' + inl(x) + '</p>'); i++;
+    }
+    return out.join('');
+  }
+
+  /* ----- cartões: os do material (data/flash.js) + os criados pelo usuário ----- */
+  const BASE = (DB.flash || []).map((c, i) => ({ ar: c.ar, t: c.t, f: String(c.f).trim(), v: c.v, ex: c.ex, i }));
+  { const vis = {}; BASE.forEach(c => { let k = c.ar + ':' + c.t + ':' + hash(c.f); while (vis[k]) k += '_'; vis[k] = 1; c.k = k; }); }
+  let CARDS = BASE, POR = {};
+  function monta() {
+    const m = LS.get('fcmeus', {}) || {};
+    const M = Object.keys(m).filter(id => m[id] && m[id].f && DB.areas[m[id].ar]).sort((a, b) => (m[a].em || 0) - (m[b].em || 0))
+      .map((id, j) => ({ k: 'm:' + id, id, ar: m[id].ar, t: +m[id].t || 0, f: m[id].f, v: m[id].v || '', meu: 1, i: 1e5 + j }));
+    CARDS = BASE.concat(M); POR = {};
+    CARDS.forEach(c => (POR[c.ar + ':' + c.t] = POR[c.ar + ':' + c.t] || []).push(c));
+  }
+  monta();
+  /* cartões novos entram na ordem do plano semanal (cartões próprios primeiro) */
+  const ORD = {}; let n0 = 0;
+  Object.values(Prog.TT).forEach(x => x.nums.forEach(n => { const k = x.id + ':' + n; if (!(k in ORD)) ORD[k] = n0++; }));
+  const ordem = c => c.meu ? -1 : (c.ar + ':' + c.t) in ORD ? ORD[c.ar + ':' + c.t] : 500 + ORDEM.indexOf(c.ar) * 50 + c.t;
+
+  /* ----- repetição espaçada (parecida com a do Anki, mais simples) ----- */
+  const est = () => LS.get('fc', {}) || {};
+  const meiaNoite = d => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + d); return x.getTime(); };
+  const NOVOS = () => LS.get('fcnov', 20);
+  const novosHoje = () => (LS.get('dia', {})[localISO(new Date())] || {}).fcn || 0;
+  const restam = () => Math.max(0, NOVOS() - novosHoje());
+  function opcoes(s) {
+    const r = s ? s.r : 0, iv = s ? s.iv : 0, ef = s ? s.ef : 2.5;
+    const bom = Math.min(30, r === 0 ? 1 : r === 1 ? 3 : Math.max(iv + 1, Math.round(iv * ef)));
+    const dif = Math.min(30, r === 0 ? 1 : Math.max(1, Math.min(bom - 1, Math.round(iv * 1.2))));
+    const fac = Math.min(30, Math.max(bom + 1, r === 0 ? 4 : Math.round(Math.max(iv, 1) * ef * 1.3)));
+    return { 2: dif, 3: bom, 4: fac };
+  }
+  const quando = d => d === 1 ? 'amanhã' : d < 14 ? d + ' dias' : d < 30 ? Math.round(d / 7) + ' semanas' : '1 mês';
+  function grava(c, f) {
+    const all = est(), s0 = all[c.k], s = Object.assign({ r: 0, iv: 0, ef: 2.5, l: 0 }, s0 || {});
+    f(s, s0); s.u = Date.now(); all[c.k] = s; LS.set('fc', all);
+    if (!s0) Vis.dia('fcn'); Vis.dia('fc');
+  }
+  const errou = s => { s.l++; s.r = 0; s.iv = 0; s.ef = Math.max(1.3, +(s.ef - .2).toFixed(2)); s.d = Date.now() + 10 * MIN; };
+  function avalia(c, n) {
+    grava(c, (s, s0) => {
+      if (n === 1) return errou(s);
+      const iv = opcoes(s0)[n]; s.iv = iv; s.r++; s.d = meiaNoite(iv);
+      if (n === 2) s.ef = Math.max(1.3, +(s.ef - .15).toFixed(2));
+      if (n === 4) s.ef = Math.min(3, +(s.ef + .15).toFixed(2));
+    });
+  }
+  function conta(lista) {
+    const e = est(), now = Date.now(); let dev = 0, nov = 0, dom = 0, vis = 0;
+    lista.forEach(c => { const s = e[c.k]; if (!s) nov++; else { vis++; if (s.d <= now) dev++; if (s.iv >= 14) dom++; } });
+    return { tot: lista.length, dev, nov, dom, vis };
+  }
+  const chips = k => (k.dev ? `<span class="fcc dev">${k.dev} p/ revisar</span>` : '') + (k.nov ? `<span class="fcc nov">${k.nov} ${k.nov === 1 ? 'novo' : 'novos'}</span>` : '') + (k.dom ? `<span class="fcc dom">${k.dom} ${k.dom === 1 ? 'dominado' : 'dominados'}</span>` : '');
+  function situacao(s) {
+    if (!s) return 'Novo';
+    const now = Date.now(); if (s.d <= now) return 'Para revisar agora';
+    const t = s.d < meiaNoite(1) ? 'hoje, daqui a pouco' : s.d <= meiaNoite(1) ? 'amanhã' : new Date(s.d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+    return 'Volta ' + t + (s.iv >= 14 ? ' · dominado' : '');
+  }
+
+  /* ----- baralhos ----- */
+  function baralho(k) {
+    monta();
+    if (k === 'all') return { nome: 'Todos os baralhos', sub: 'Sessão do dia', cards: CARDS, lim: restam() };
+    if (k === 'cad') return { nome: 'Do seu caderno', sub: 'Agronomia · Solos I', cards: CARDS.filter(c => c.ex), lim: Infinity };
+    if (k === 'meus') return { nome: 'Meus cartões', sub: 'Criados por você', cards: CARDS.filter(c => c.meu), lim: Infinity };
+    const p = k.split(':'), a = DB.areas[p[1]];
+    if (p[0] === 'a') return { nome: Vis.curto(a), sub: 'Disciplina inteira', cards: CARDS.filter(c => c.ar === p[1]), lim: Math.max(restam(), 10) };
+    const n = +p[2], ix = topIdx(p[1], n);
+    return { nome: ix >= 0 ? titulo(a.topicos[ix].t) : 'Tópico ' + n, sub: Vis.curto(a) + ' · Tópico ' + n, cards: POR[p[1] + ':' + n] || [], lim: Infinity };
+  }
+
+  /* ----- sessão de estudo ----- */
+  let S = null;
+  const V = { ver: null, oculta: false, edit: null, ar: 'esp', t: null, abertos: new Set() };
+  function inicia(b, livre) {
+    const e = est(), now = Date.now();
+    let q;
+    if (!livre) {
+      const dev = b.cards.filter(c => e[c.k] && e[c.k].d <= now).sort((x, y) => e[x.k].d - e[y.k].d);
+      const nov = b.cards.filter(c => !e[c.k]).sort((x, y) => ordem(x) - ordem(y) || x.i - y.i).slice(0, b.lim);
+      q = dev.concat(nov);
+    } else { const vistos = b.cards.filter(c => e[c.k]); q = emb(vistos.length ? vistos : b.cards.slice()).slice(0, 20); }
+    if (!q.length) return false;
+    S = { nome: b.nome, sub: b.sub, chave: b.chave, de: b.de || null, livre: !!livre, q, tot: q.length, feitos: 0, virado: false, fim: false, n: { 1: 0, 2: 0, 3: 0, 4: 0 }, erros: [], t0: now };
+    state.tab = 'flash'; state.volta = null; render(); scrollTo(0, 0); return true;
+  }
+  function estuda(k, de) {
+    const b = baralho(k); b.chave = k; b.de = de || null;
+    if (!b.cards.length) { toast('Este baralho ainda não tem cartões.'); return; }
+    if (inicia(b)) return;
+    if (inicia(b, true)) toast('Nada para revisar aqui hoje. Revisão livre: só os cartões que você errar mudam de data.', 6500);
+  }
+  function revErros() { const ks = S.erros, b = { nome: 'Os que errei', sub: S.nome, chave: S.chave, de: S.de, cards: CARDS.filter(c => ks.includes(c.k)) }; inicia(b, true); }
+  function sai(ir) {
+    const de = S && S.de; S = null;
+    if (de && ir !== 'lista') {
+      state.tab = de.ar; state.filtro = 'todas'; state.tema = ''; state.pag = 1; state.volta = null; render();
+      const d = app.querySelector(`#topicos details[data-i="${de.i}"]`); if (d) { d.open = true; setTimeout(() => { d.scrollIntoView({ block: 'start' }); scrollBy(0, -76); }, 40); }
+    } else { state.tab = 'flash'; render(); scrollTo(0, 0); }
+    Sync.depois();
+  }
+  function nota(n) {
+    if (!S || S.fim || !S.virado) return;
+    const c = S.q.shift();
+    if (S.livre) { if (n > 1) { Vis.dia('fc'); S.n[3]++; } else { grava(c, errou); S.n[1]++; } }
+    else { avalia(c, n); S.n[n]++; }
+    if (n === 1) { S.q.splice(Math.min(S.q.length, 3), 0, c); if (!S.erros.includes(c.k)) S.erros.push(c.k); } else S.feitos++;
+    S.virado = false; if (!S.q.length) S.fim = true;
+    render(); const t = app.querySelector('.fcs'); if (t && t.getBoundingClientRect().top < 0) scrollTo(0, 0);
+    if (S && S.fim) Sync.depois();
+  }
+  function vira() {
+    if (!S || S.fim) return; const el = $('fcCard'); if (!el) return;
+    if (!S.virado) { S.virado = true; el.classList.add('vir'); acoes(); } else el.classList.toggle('vir');
+  }
+  function acoes() {
+    const ac = $('fcAct'); if (!ac || !S) return;
+    if (!S.virado) { ac.innerHTML = `<button class="btn fc-show" id="fcShow">Mostrar resposta <kbd>Espaço</kbd></button>`; $('fcShow').onclick = vira; return; }
+    const op = opcoes(est()[S.q[0].k]);
+    const B = S.livre ? [[1, 'Errei', 'volta para revisar', 1], [3, 'Acertei', '', 2]]
+      : [[1, 'Errei', 'em 10 min', 1], [2, 'Difícil', quando(op[2]), 2], [3, 'Bom', quando(op[3]), 3], [4, 'Fácil', quando(op[4]), 4]];
+    ac.innerHTML = `<div class="fc-rate${S.livre ? ' dois' : ''}">${B.map(([n, l, t, k]) => `<button class="r${n}" data-n="${n}"><span>${l}</span>${t ? `<small>${t}</small>` : ''}<kbd>${k}</kbd></button>`).join('')}</div>
+      <p class="fc-dica">${S.livre ? 'Revisão livre: as datas dos cartões não mudam, só os que você errar voltam para a fila.' : 'Quanto você lembrou? O tempo embaixo de cada botão é quando o cartão volta.'}</p>`;
+    ac.querySelectorAll('[data-n]').forEach(b => b.onclick = () => nota(+b.dataset.n));
+  }
+  const tags = (c, s) => `<div class="fc-tags"><span class="tag">${esc(Vis.curto(DB.areas[c.ar]))} · Tópico ${c.t}</span>${c.ex ? '<span class="tag cad">✍️ Do seu caderno</span>' : ''}${c.meu ? '<span class="tag meu">Meu cartão</span>' : ''}${!s ? '<span class="tag nv">Novo</span>' : ''}</div>`;
+  function telaEstudo() {
+    const c = S.q[0], s = est()[c.k];
+    app.innerHTML = `<div class="fcs">
+      <div class="fc-top"><button class="sbtn" id="fcSai">← ${S.de ? 'Voltar ao tópico' : 'Baralhos'}</button>
+        <div class="fc-ti"><div class="kick">${S.livre ? 'Revisão livre' : 'Flashcards'} · ${esc(S.sub)}</div><b>${esc(S.nome)}</b></div>
+        <div class="fc-cnt" title="Cartões concluídos nesta sessão"><b class="num">${S.feitos}</b>/${S.tot}</div></div>
+      <div class="bar"><i style="width:${S.feitos / S.tot * 100}%"></i></div>
+      <div class="fc-wrap"><div class="fc-card" id="fcCard" tabindex="0" role="button" aria-label="Cartão: toque para virar">
+        <div class="fc-face fc-front">${tags(c, s)}<div class="fc-q">${fmt(c.f)}</div><div class="fc-hint">Tente lembrar e toque no cartão para ver a resposta</div></div>
+        <div class="fc-face fc-back">${tags(c, s)}<div class="fc-q2">${fmt(c.f)}</div><div class="fc-a">${fmt(c.v)}</div>
+          <div class="fc-lk"><button class="lnkb" id="fcRes">📖 Ver no resumo do tópico</button></div></div>
+      </div></div>
+      <div class="fc-act" id="fcAct"></div>
+      <p class="fc-rest">${S.q.length === 1 ? 'Último cartão' : 'Faltam ' + S.q.length + ' cartões'}${S.erros.length ? ' · o que você errar volta daqui a pouco' : ''}</p>
+    </div>`;
+    if (S.virado) $('fcCard').classList.add('vir');
+    $('fcCard').onclick = vira;
+    $('fcSai').onclick = () => sai();
+    $('fcRes').onclick = e => {
+      e.stopPropagation(); const i = topIdx(c.ar, c.t); if (i < 0) return;
+      state.tab = c.ar; state.filtro = 'todas'; state.tema = ''; state.pag = 1; state.volta = 'flash'; render();
+      const d = app.querySelector(`#topicos details[data-i="${i}"]`); if (d) { d.open = true; setTimeout(() => { d.scrollIntoView({ block: 'start' }); scrollBy(0, -120); }, 40); }
+    };
+    acoes();
+  }
+  function telaFim() {
+    const e = est(), amanha = CARDS.filter(c => e[c.k] && e[c.k].d > Date.now() && e[c.k].d <= meiaNoite(1)).length;
+    const min = Math.max(1, Math.round((Date.now() - S.t0) / 6e4)), R = S.livre ? [[1, 'Errei'], [3, 'Acertei']] : [[1, 'Errei'], [2, 'Difícil'], [3, 'Bom'], [4, 'Fácil']];
+    app.innerHTML = `<div class="fcs"><div class="card fc-fim"><div class="vi">🎉</div><div class="kick">${S.livre ? 'Revisão livre' : 'Sessão'} concluída · ${min} min</div>
+      <h2>${S.tot} ${S.tot === 1 ? 'cartão' : 'cartões'} — ${esc(S.nome)}</h2>
+      <div class="fc-res${S.livre ? ' dois' : ''}">${R.map(([n, l]) => `<div class="r${n}"><b>${S.n[n]}</b><span>${l}</span></div>`).join('')}</div>
+      <p class="muted">${S.livre ? 'Os cartões que você errou voltam para a fila de revisão.' : 'Cada cartão volta no dia certo: os difíceis logo, os fáceis daqui a mais tempo.'} ${amanha ? `Para amanhã: <b>${amanha}</b> ${amanha === 1 ? 'cartão' : 'cartões'}.` : ''}</p>
+      <div class="fc-bts"><button class="btn" id="fcOk">${S.de ? '← Voltar ao tópico' : 'Voltar aos baralhos'}</button>
+        ${S.erros.length ? `<button class="btn sec" id="fcErr">${S.erros.length === 1 ? 'Rever o que errei' : 'Rever os ' + S.erros.length + ' que errei'}</button>` : ''}
+        ${S.chave && S.chave !== 'all' ? `<button class="btn sec" id="fcLiv">Revisão livre deste baralho</button>` : ''}</div></div></div>`;
+    $('fcOk').onclick = () => sai();
+    if ($('fcErr')) $('fcErr').onclick = revErros;
+    if ($('fcLiv')) $('fcLiv').onclick = () => { const b = baralho(S.chave); b.chave = S.chave; b.de = S.de; inicia(b, true); };
+  }
+
+  /* ----- ver os cartões de um baralho ----- */
+  function telaVer() {
+    const b = baralho(V.ver), e = est(), k = conta(b.cards), p = V.ver.split(':'), ix = p[0] === 't' ? topIdx(p[1], +p[2]) : -1;
+    app.innerHTML = `<div class="fc-top"><button class="sbtn" id="fcVolta">← Baralhos</button><div class="fc-ti"><div class="kick">${esc(b.sub)}</div><b>${esc(b.nome)}</b></div></div>
+    <div class="card"><div class="chd"><div><h2>${b.cards.length} ${b.cards.length === 1 ? 'cartão' : 'cartões'}</h2><div>${chips(k)}</div></div>
+      <div class="fc-bts" style="margin:0"><button class="sbtn" id="fcOc">${V.oculta ? 'Mostrar respostas' : 'Esconder respostas'}</button><button class="btn" id="fcEst">${ic('play')} Estudar</button></div></div>
+      ${ix >= 0 ? `<p class="muted" style="font-size:.84rem">Os cartões resumem o <button class="lnkb" id="fcTop" style="min-height:0">tópico ${p[2]} do conteúdo</button>. ${V.oculta ? 'Toque numa resposta borrada para ver.' : ''}</p>` : ''}
+      <div class="fcl${V.oculta ? ' oculta' : ''}">${b.cards.map(c => `<div class="fcli"><div class="f">${fmt(c.f)}</div><div class="v">${fmt(c.v)}</div>
+        <div class="st"><span>${situacao(e[c.k])}</span>${c.ex ? '<span class="tag cad">✍️ Do seu caderno</span>' : ''}${c.meu ? `<span class="tag meu">Meu cartão</span><button class="lnkb" data-ed="${c.id}">Editar</button><button class="lnkb" data-del="${c.id}">Apagar</button>` : ''}</div></div>`).join('')}</div></div>`;
+    $('fcVolta').onclick = () => { V.ver = null; render(); scrollTo(0, V.y || 0); };
+    $('fcEst').onclick = () => estuda(V.ver);
+    $('fcOc').onclick = () => { V.oculta = !V.oculta; const y = scrollY; render(); scrollTo(0, y); };
+    if ($('fcTop')) $('fcTop').onclick = () => { state.tab = p[1]; state.filtro = 'todas'; state.tema = ''; state.pag = 1; state.volta = 'flash'; render(); const d = app.querySelector(`#topicos details[data-i="${ix}"]`); if (d) { d.open = true; setTimeout(() => { d.scrollIntoView({ block: 'start' }); scrollBy(0, -120); }, 40); } };
+    app.querySelectorAll('.fcl.oculta .v').forEach(v => v.onclick = () => v.classList.toggle('vis'));
+    ligaMeus();
+  }
+
+  /* ----- cartões próprios ----- */
+  const opT = ar => DB.areas[ar].topicos.map(t => { const n = parseInt(t.t); return isNaN(n) ? '' : `<option value="${n}"${n === V.t ? ' selected' : ''}>Tópico ${n} — ${esc(titulo(t.t)).slice(0, 70)}</option>`; }).join('');
+  function formHTML() {
+    const m = V.edit ? (LS.get('fcmeus', {}) || {})[V.edit] : null;
+    if (m) { V.ar = m.ar; V.t = +m.t; }
+    return `<div class="fcform" id="fcForm">${V.edit ? '<div class="kick" style="color:var(--pri)">Editando cartão</div>' : ''}
+      <div class="row"><label>Disciplina<select id="fcAr">${ORDEM.map(id => `<option value="${id}"${id === V.ar ? ' selected' : ''}>${esc(Vis.curto(DB.areas[id]))}</option>`).join('')}</select></label>
+        <label>Tópico<select id="fcT">${opT(V.ar)}</select></label></div>
+      <label>Frente (a pergunta)<textarea id="fcF" rows="2" maxlength="600" placeholder="Ex.: Prazo de validade da LAO em SC?">${m ? esc(m.f) : ''}</textarea></label>
+      <label>Verso (a resposta)<textarea id="fcV" rows="4" maxlength="4000" placeholder="Ex.: **4 a 10 anos**&#10;- linha começando com hífen vira lista">${m ? esc(m.v) : ''}</textarea></label>
+      <div class="fc-bts" style="margin:0"><button class="btn" id="fcSalva">${V.edit ? 'Salvar alterações' : '＋ Criar cartão'}</button>${V.edit ? '<button class="btn sec" id="fcCanc">Cancelar</button>' : ''}</div></div>`;
+  }
+  function ligaMeus() {
+    app.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { V.edit = b.dataset.ed; V.ver = null; render(); const f = $('fcForm'); if (f) { f.scrollIntoView({ block: 'center' }); $('fcF').focus({ preventScroll: true }); } });
+    app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      if (!confirm('Apagar este cartão? Isso não pode ser desfeito.')) return;
+      const id = b.dataset.del, m = LS.get('fcmeus', {}) || {}, e = est(); delete m[id]; delete e['m:' + id]; LS.set('fcmeus', m); LS.set('fc', e);
+      if (V.edit === id) V.edit = null; monta(); const y = scrollY; render(); scrollTo(0, y); toast('Cartão apagado.');
+    });
+    const ar = $('fcAr'); if (!ar) return;
+    ar.onchange = () => { V.ar = ar.value; V.t = null; $('fcT').innerHTML = opT(V.ar); };
+    $('fcT').onchange = () => { V.t = +$('fcT').value; };
+    $('fcSalva').onclick = () => {
+      const f = $('fcF').value.trim(), v = $('fcV').value.trim(); V.ar = ar.value; V.t = +$('fcT').value;
+      if (!f || !v) { toast('Escreva a frente e o verso do cartão.'); (f ? $('fcV') : $('fcF')).focus(); return; }
+      const m = LS.get('fcmeus', {}) || {}, ed = V.edit, id = ed || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+      m[id] = { f, v, ar: V.ar, t: V.t, em: (m[id] && m[id].em) || Date.now() }; LS.set('fcmeus', m);
+      V.edit = null; monta(); const y = scrollY; render(); scrollTo(0, y);
+      toast(ed ? 'Cartão atualizado.' : 'Cartão criado: ele entra como novo no baralho do Tópico ' + V.t + '.');
+    };
+    if ($('fcCanc')) $('fcCanc').onclick = () => { V.edit = null; const y = scrollY; render(); scrollTo(0, y); };
+  }
+
+  /* ----- tela principal ----- */
+  function telaLista() {
+    const G = conta(CARDS), rs = restam(), nv = Math.min(rs, G.nov), cad = CARDS.filter(c => c.ex), meus = CARDS.filter(c => c.meu), nh = novosHoje();
+    const linha = (k, nome, sub, cs, extra) => { const q = conta(cs); return `<div class="fcdeck${extra || ''}"><div class="nm">${nome}<div class="m">${cs.length} ${cs.length === 1 ? 'cartão' : 'cartões'}${sub ? ' · ' + sub : ''} ${chips(q)}</div><div class="bar"><i style="width:${q.vis / q.tot * 100}%"></i></div></div>
+      <div class="bs"><button class="sbtn" data-est="${k}">${ic('play')}Estudar</button><button class="sbtn" data-ver="${k}">Ver cartões</button></div></div>`; };
+    app.innerHTML = `
+    <div class="pghead"><div class="kick">Prática · repetição espaçada</div><h1 class="h1">Flashcards</h1>
+      <p class="muted">${CARDS.length} cartões de todos os tópicos do edital${cad.length ? `, ${cad.length} deles tirados do seu caderno` : ''}. Leia a pergunta, tente lembrar, vire o cartão e diga quanto lembrou: o app calcula quando cada cartão volta (o que você erra volta logo; o que sabe bem, só daqui a dias).</p></div>
+    <div class="tiles">
+      <div class="tile"><div class="k"><span class="kick">Para revisar</span>${ic('erros')}</div><div class="v">${G.dev}</div><div class="s">${G.dev === 1 ? 'cartão vencido' : 'cartões vencidos'} hoje</div></div>
+      <div class="tile"><div class="k"><span class="kick">Novos hoje</span>${ic('flash')}</div><div class="v">${nh}<small>/${NOVOS()}</small></div><div class="s">limite de novos por dia</div><div class="bar"><i style="width:${Math.min(100, nh / NOVOS() * 100)}%"></i></div></div>
+      <div class="tile"><div class="k"><span class="kick">Estudados</span>${ic('alvo')}</div><div class="v">${G.vis}<small>/${G.tot}</small></div><div class="s">cartões já vistos</div><div class="bar"><i style="width:${G.vis / G.tot * 100}%"></i></div></div>
+      <div class="tile"><div class="k"><span class="kick">Dominados</span>${ic('check')}</div><div class="v">${G.dom}</div><div class="s">voltam só daqui a 2+ semanas</div><div class="bar"><i style="width:${G.dom / G.tot * 100}%;background:var(--ok)"></i></div></div>
+    </div>
+    <div class="card fc-go"><div class="chd"><div><div class="kick">Sessão de hoje</div><h2>${G.dev + nv ? `${G.dev} ${G.dev === 1 ? 'revisão' : 'revisões'} + ${nv} ${nv === 1 ? 'cartão novo' : 'cartões novos'}` : 'Tudo em dia ✓'}</h2></div>
+        <label class="fc-nov">Novos por dia <select id="fcNov">${[10, 20, 40].map(n => `<option${n === NOVOS() ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
+      <p class="muted" style="font-size:.88rem;margin:.2em 0 0">${G.dev + nv ? 'Primeiro as revisões vencidas, depois os cartões novos na ordem do plano semanal.' : G.nov ? 'Você já viu os cartões novos de hoje. Pode adiantar mais 10 ou fazer uma revisão livre.' : 'Você já viu todos os cartões. Volte amanhã para as próximas revisões.'}</p>
+      <div class="fc-bts">${G.dev + nv ? `<button class="btn" data-est="all">${ic('play')}Estudar agora</button>` : ''}${!nv && G.nov ? '<button class="btn sec" id="fcMais">+10 cartões novos</button>' : ''}${G.vis ? '<button class="btn sec" id="fcLivre">Revisão livre (20 sorteados)</button>' : ''}</div></div>
+    ${cad.length ? `<div class="card"><div class="kick">Seu material</div><h2>Do seu caderno</h2>${linha('cad', '<b>✍️ Solos I</b> — fatores, processos e feições', 'transcritos das suas anotações', cad, ' cad')}</div>` : ''}
+    <div class="card"><div class="kick">Baralhos</div><h2>Por disciplina e tópico</h2>
+      ${ORDEM.map(id => { const a = DB.areas[id], cs = CARDS.filter(c => c.ar === id), q = conta(cs);
+        return `<details class="fcdisc" data-ar="${id}"${V.abertos.has(id) ? ' open' : ''}><summary><span class="ib">${ic(id)}</span><span class="nm">${esc(Vis.curto(a))}<small>${cs.length} cartões · ${q.vis} estudados</small></span><span class="chs">${chips(q)}</span></summary>
+          <div class="in"><div class="fc-bts" style="margin:6px 0 4px"><button class="sbtn" data-est="a:${id}">${ic('play')}Estudar ${esc(Vis.curto(a))}</button></div>
+          ${a.topicos.map(t => { const n = parseInt(t.t), c2 = POR[id + ':' + n] || []; return c2.length ? linha('t:' + id + ':' + n, `<b class="tnum">Tópico ${n}</b> ${titulo(t.t)}`, '', c2) : ''; }).join('')}</div></details>`; }).join('')}
+    </div>
+    <div class="card" id="fcMeus"><div class="chd"><div><div class="kick">Do seu jeito</div><h2>Meus cartões${meus.length ? ` <small class="muted" style="font-weight:600">(${meus.length})</small>` : ''}</h2></div>${meus.length ? `<button class="sbtn" data-est="meus">${ic('play')}Estudar os meus</button>` : ''}</div>
+      <p class="muted" style="font-size:.86rem">Crie cartões com o que você mais erra. Eles entram no baralho do tópico escolhido e seguem a mesma repetição. No verso, comece a linha com <b>- </b> para fazer lista e use <b>**asteriscos duplos**</b> para negrito.</p>
+      ${formHTML()}
+      ${meus.length ? `<div class="fcl">${meus.slice().reverse().map(c => `<div class="fcli"><div class="f">${fmt(c.f)}</div><div class="st"><span class="tag">${esc(Vis.curto(DB.areas[c.ar]))} · Tópico ${c.t}</span><span>${situacao(est()[c.k])}</span><button class="lnkb" data-ed="${c.id}">Editar</button><button class="lnkb" data-del="${c.id}">Apagar</button></div></div>`).join('')}</div>` : ''}
+    </div>`;
+    app.querySelectorAll('[data-est]').forEach(b => b.onclick = () => estuda(b.dataset.est));
+    app.querySelectorAll('[data-ver]').forEach(b => b.onclick = () => { V.y = scrollY; V.ver = b.dataset.ver; render(); scrollTo(0, 0); });
+    app.querySelectorAll('details.fcdisc').forEach(d => d.ontoggle = () => { if (d.open) V.abertos.add(d.dataset.ar); else V.abertos.delete(d.dataset.ar); });
+    $('fcNov').onchange = e => { LS.set('fcnov', +e.target.value); const y = scrollY; render(); scrollTo(0, y); };
+    if ($('fcMais')) $('fcMais').onclick = () => { const b = baralho('all'); b.chave = 'all'; b.cards = CARDS.filter(c => !est()[c.k]); b.lim = 10; b.nome = '10 cartões novos'; inicia(b); };
+    if ($('fcLivre')) $('fcLivre').onclick = () => { const b = baralho('all'); b.chave = 'all'; inicia(b, true); };
+    ligaMeus();
+  }
+  function render_() { monta(); if (S) return S.fim ? telaFim() : telaEstudo(); if (V.ver) return telaVer(); telaLista(); }
+
+  /* ----- teclado: Espaço/Enter vira; 1 a 4 respondem ----- */
+  addEventListener('keydown', e => {
+    if (state.tab !== 'flash' || !S || S.fim || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (document.body.classList.contains('inkmode') || !$('fcCard')) return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); vira(); return; }
+    if (S.virado && /^[1-4]$/.test(e.key)) { e.preventDefault(); nota(S.livre ? (e.key === '1' ? 1 : 3) : +e.key); }
+  });
+
+  /* ----- painel Hoje e botões nos tópicos ----- */
+  function hojeHTML() {
+    monta(); const G = conta(CARDS), nv = Math.min(restam(), G.nov), tot = G.dev + nv;
+    return `<div class="card fch"><div class="chd"><div><div class="kick">Flashcards</div><h2>${G.dev ? G.dev + (G.dev === 1 ? ' cartão para revisar' : ' cartões para revisar') : nv ? nv + ' cartões novos para hoje' : 'Revisão em dia ✓'}</h2></div><span class="ib">${ic('flash')}</span></div>
+      <p class="muted" style="font-size:.84rem;margin:.1em 0 .8em">${G.dev && nv ? `E mais ${nv} ${nv === 1 ? 'cartão novo' : 'cartões novos'} para conhecer.` : tot ? 'Leva poucos minutos e fixa o conteúdo.' : `${G.vis} de ${G.tot} cartões já estudados. Próxima leva amanhã.`}</p>
+      <button class="btn${tot ? '' : ' sec'}" data-fc="${tot ? 'go' : 'ver'}">${tot ? 'Revisar agora' : 'Abrir flashcards'}</button></div>`;
+  }
+  function ligaHoje(r) { r.querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { Vis.y = scrollY; if (b.dataset.fc === 'go') estuda('all'); else { S = null; V.ver = null; state.tab = 'flash'; render(); scrollTo(0, 0); } }); }
+  function botao(ar, n) { const c = POR[ar + ':' + n]; return c && c.length ? `<button class="mini" data-fct="${n}">🃏 ${c.length} flashcards deste tópico</button>` : ''; }
+  return { render: render_, estuda, hojeHTML, ligaHoje, botao, fmt, devidos: () => { monta(); return conta(CARDS).dev; }, estudando: () => !!S && !S.fim && state.tab === 'flash', total: () => CARDS.length };
+})();
+window.Flash = Flash;
+
 function render(){
   tabs(); Vis.crumb(); Vis.fecha();
   if(state.tab==='inicio')renderInicio(); else if(state.tab==='banca')renderBanca(); else if(state.tab==='plano')renderPlano();
-  else if(state.tab==='simulado')renderSim(); else if(state.tab==='erros')renderErros(); else if(state.tab==='notas')renderNotas(); else renderArea(DB.areas[state.tab]);
+  else if(state.tab==='simulado')renderSim(); else if(state.tab==='erros')renderErros(); else if(state.tab==='notas')renderNotas(); else if(state.tab==='flash')Flash.render(); else renderArea(DB.areas[state.tab]);
   if(['banca','erros','simulado'].includes(state.tab)) botaoVolta();
   Anot.decorate(app);
 }
@@ -1962,13 +2382,13 @@ renderInicio=function(){
     ${instalar?'<p><button class="btn" id="btnInst">Instalar agora</button></p>':''}
     <p class="muted">Depois de instalado, o app funciona sem internet (exceto os vídeos e links externos).</p>`}
     <h2>💾 Backup do progresso</h2>
-    <p>Seu progresso (tarefas, tópicos concluídos, respostas, erros, sessões de foco, anotações, marcações e desenhos) fica salvo só neste aparelho. Faça um backup de vez em quando. Para deixar o progresso igual em todos os aparelhos automaticamente, use <b>☁️ Sincronizar</b> no menu lateral.</p>
+    <p>Seu progresso (tarefas, tópicos concluídos, respostas, erros, flashcards, sessões de foco, anotações, marcações e desenhos) fica salvo só neste aparelho. Faça um backup de vez em quando. Para deixar o progresso igual em todos os aparelhos automaticamente, use <b>☁️ Sincronizar</b> no menu lateral.</p>
     <p><button class="btn sec" id="btnExp">Exportar progresso</button> <label class="btn sec" style="display:inline-flex;align-items:center;cursor:pointer">Importar progresso<input type="file" id="fileImp" accept=".json,application/json" style="display:none"></label></p>
     <p class="muted" id="bkmsg"></p>`;
   app.appendChild(extra);
   const bi=document.getElementById('btnInst'); if(bi) bi.onclick=async()=>{instalar.prompt();await instalar.userChoice;instalar=null;render();};
   document.getElementById('btnExp').onclick=()=>{
-    const dados={};['tasks','resp','sel','errs','zoom','notas','marc','hl','penSeen','dedo','ferr','cores','topok','sess','dia','aparencia','vol'].forEach(k=>dados[k]=LS.get(k,null));dados.ink=Anot.inkAll();
+    const dados={};['tasks','resp','sel','errs','zoom','notas','marc','hl','penSeen','dedo','ferr','cores','topok','sess','dia','aparencia','vol','fc','fcmeus','fcnov'].forEach(k=>dados[k]=LS.get(k,null));dados.ink=Anot.inkAll();
     const blob=new Blob([JSON.stringify({app:'estudos-ima',data:localISO(new Date()),dados})],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progresso-estudos-ima-'+localISO(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
     document.getElementById('bkmsg').textContent='Arquivo de backup gerado. Guarde-o na pasta de downloads ou na nuvem.';};
