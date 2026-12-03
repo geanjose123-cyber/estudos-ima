@@ -1,5 +1,5 @@
 /* Service worker: guarda todos os arquivos para uso sem internet */
-const CACHE = 'estudos-ima-v4';
+const CACHE = 'estudos-ima-v5';
 const FILES = ['./','./index.html','./manifest.webmanifest','./plano-estudos.pdf',
   './data/port.js','./data/rlm.js','./data/adm.js','./data/leg.js','./data/esp1.js','./data/esp2.js','./data/banco.js',
   './icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
