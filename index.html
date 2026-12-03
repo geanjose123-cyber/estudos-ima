@@ -93,6 +93,56 @@ code{background:var(--pri2);padding:1px 5px;border-radius:4px;overflow-wrap:anyw
 input[type=search]{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){table{font-size:13px}header h1{font-size:1.15rem}}
+/* ---------- anotações: marca-texto, notas, caneta e rascunho ---------- */
+main{padding-bottom:96px}
+.ink-host{position:relative}
+.ink-in{position:relative;display:flow-root}
+.ink-in>[data-hl]>:first-child{margin-top:0}
+svg.ink{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+svg.ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.ink .m{opacity:.4;mix-blend-mode:multiply}
+body.inkmode svg.ink{pointer-events:auto;touch-action:none;cursor:crosshair}
+body.inkmode .ink-in{touch-action:none;-webkit-user-select:none;user-select:none}
+body.inkmode .ink-host{outline:1px dashed color-mix(in srgb,var(--pri) 40%,transparent);outline-offset:3px;border-radius:4px}
+.c-k{stroke:var(--ink)} .c-b{stroke:#1a5fd0} .c-r{stroke:#d42a2a} .c-g{stroke:#1d8a3a}
+svg.ink .m.c-y{stroke:#ffd400} svg.ink .m.c-g{stroke:#5fe05f} svg.ink .m.c-b{stroke:#56c8ff} svg.ink .m.c-p{stroke:#ff6fbf}
+mark.hl{color:inherit;border-radius:2px;cursor:pointer}
+.hl-y{background:#fff066;--c:#fff066} .hl-g{background:#b9f2b0;--c:#b9f2b0} .hl-b{background:#bfe6ff;--c:#bfe6ff} .hl-p{background:#ffc9e8;--c:#ffc9e8}
+.pc-k{--c:var(--ink)} .pc-b{--c:#1a5fd0} .pc-r{--c:#d42a2a} .pc-g{--c:#1d8a3a}
+@media (prefers-color-scheme: dark){
+  .c-b{stroke:#7fb0ff} .c-r{stroke:#ff7b7b} .c-g{stroke:#6fdc8c}
+  .pc-b{--c:#7fb0ff} .pc-r{--c:#ff7b7b} .pc-g{--c:#6fdc8c}
+  svg.ink .m{opacity:.32;mix-blend-mode:normal}
+  .hl-y{background:#6b5d00;--c:#6b5d00} .hl-g{background:#1f5a2a;--c:#1f5a2a} .hl-b{background:#174a6b;--c:#174a6b} .hl-p{background:#6b2350;--c:#6b2350}
+}
+.qtools,.anbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.anbar{margin:10px 0 4px}
+.mini{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:4px 12px;font-size:.82rem;min-height:34px;cursor:pointer;font-family:inherit}
+.mini:hover{background:var(--pri2)}
+.mini.on{color:var(--acc);border-color:var(--acc);font-weight:600}
+textarea.nota{width:100%;min-height:84px;padding:10px 12px;font:inherit;font-size:.95rem;line-height:1.5;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;background:var(--card);color:var(--ink);resize:vertical}
+summary .anb{font-size:.85rem;margin-left:6px;font-weight:400}
+#inkfab{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;width:58px;height:58px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:1.55rem;box-shadow:0 3px 12px rgba(0,0,0,.28);cursor:pointer}
+#inkbar,#selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 16px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:0 4px 18px rgba(0,0,0,.25);font-size:.9rem}
+#inkbar button,#selbar button{min-width:44px;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;font-size:1.15rem;cursor:pointer;font-family:inherit;padding:0 8px}
+#inkbar button.on{background:var(--pri2);border-color:var(--pri)}
+#inkbar button:disabled{opacity:.35}
+#inkbar .sw,#selbar .sw{width:36px;min-width:36px;height:36px;min-height:36px;border-radius:50%;border:2px solid var(--line);padding:0;background:var(--c)}
+#inkbar .sw.on{background:var(--c);border-color:var(--ink);box-shadow:0 0 0 3px var(--card) inset}
+#inkbar .txt,#selbar .txt{font-size:.85rem}
+#inkbar .sair{background:var(--pri);color:#fff;border-color:var(--pri)}
+@media (prefers-color-scheme: dark){#inkbar .sair{color:#10210f}}
+#inkbar .sep{width:1px;height:30px;background:var(--line)}
+#rasc{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+#rasc .rhead{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:var(--card);border-bottom:1px solid var(--line)}
+#rasc .ink-host{max-width:1000px;margin:0 auto}
+#rasc .ink-in{background-color:var(--card);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:40;width:max-content;max-width:min(560px,calc(100vw - 24px));background:#1d2a1f;color:#fff;padding:10px 14px;border-radius:10px;font-size:.9rem;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#inkfab[hidden],#inkbar[hidden],#selbar[hidden],#rasc[hidden],#toast[hidden]{display:none}
+.nt{border-top:1px solid var(--line);padding:12px 0}
+.nt:first-of-type{border-top:0}
+.ntx{white-space:pre-wrap;border-left:4px solid var(--acc);padding:6px 10px;margin:8px 0;background:var(--pri2);border-radius:6px;font-size:.95rem}
+.nhl{margin:8px 0;font-size:.92rem;line-height:1.9}
 </style>
 </head>
 <body>
@@ -242,7 +292,7 @@ function stats(areaId){const r=LS.get('resp',{});let tot=0,ac=0;
 function tabs(){
   const t=[['inicio','🏠 Início'],['banca','🔎 Raio-X da banca'],['plano','📅 Plano semanal'],
     ...AREAS.map(a=>[a.id,a.icon+' '+a.nome.replace('Conhecimentos Específicos – ','')]),
-    ['simulado','⏱️ Simulado'],['erros','🔁 Revisão de erros']];
+    ['simulado','⏱️ Simulado'],['erros','🔁 Revisão de erros'],['notas','📝 Anotações']];
   const nav=document.getElementById('nav');
   nav.innerHTML=t.map(([id,n])=>`<button data-t="${id}" class="${state.tab===id?'on':''}">${n}</button>`).join('');
   nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;state.filtro='todas';state.tema='';state.pag=1;state.volta=null;render();window.scrollTo(0,0)});
@@ -376,8 +426,8 @@ function renderPlano(){
 }
 function botaoVolta(){
   if(state.volta==null) return;
-  const d=document.createElement('div'); d.className='voltar'; d.innerHTML='<button class="btn">← Voltar ao plano semanal</button>';
-  d.querySelector('button').onclick=()=>{const sem=state.volta;state.tab='plano';state.filtro='todas';state.tema='';state.pag=1;render();
+  const d=document.createElement('div'); d.className='voltar'; d.innerHTML='<button class="btn">← Voltar '+(state.volta==='notas'?'às anotações':'ao plano semanal')+'</button>';
+  d.querySelector('button').onclick=()=>{const sem=state.volta;if(sem==='notas'){state.volta=null;state.tab='notas';state.pag=1;render();window.scrollTo(0,Anot.y||0);return;}state.tab='plano';state.filtro='todas';state.tema='';state.pag=1;render();
     const c=document.getElementById('sem-'+sem); if(c){c.scrollIntoView({block:'start'});window.scrollBy(0,-70);} state.volta=null;};
   app.prepend(d);
 }
@@ -385,11 +435,11 @@ function botaoVolta(){
 /* ---------- Questões ---------- */
 function qHTML(q,key,num){
   const r=LS.get('resp',{}), sel=LS.get('sel',{}); const done=key in r;
-  return `<div class="q ${done?'done':''}" data-key="${key}">
-    <div class="en">${num?`<b>${num}.</b> `:''}${q.src?`<span class="tag furb">🏷️ ${esc(q.src)}</span><br>`:''}${q.q}</div>
+  return `<div class="q ${done?'done':''}" data-key="${key}"><div class="ink-host" data-ink="q:${key}"><div class="ink-in">
+    <div class="en">${num?`<b>${num}.</b> `:''}${q.src?`<span class="tag furb">🏷️ ${esc(q.src)}</span><br>`:''}<span data-hl="q:${key}">${q.q}</span></div>
     ${q.o.map((o,i)=>{let c='';if(done){if(i===q.a)c='right';else if(sel[key]===i)c='wrong';}
       return `<button class="op ${c}" data-i="${i}">${L[i]}) ${o}</button>`}).join('')}
-    <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div>`;
+    <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div></div>${Anot.qtools(key)}</div>`;
 }
 function bindQ(onAnswer){
   app.querySelectorAll('.q[data-key]').forEach(div=>{
@@ -403,19 +453,20 @@ function bindQ(onAnswer){
     });
   });
 }
-function textoBase(id){return DB.textos[id]?`<details class="txt"><summary>📄 Ler o texto-base</summary>${DB.textos[id]}</details>`:''}
+function textoBase(id,sim){const k=(sim?'s:b:':'b:')+id;return DB.textos[id]?`<details class="txt"><summary>📄 Ler o texto-base</summary><div class="ink-host" data-ink="${k}"${sim?' data-tmp':''}><div class="ink-in"><div${sim?'':` data-hl="${k}"`}>${DB.textos[id]}</div></div></div></details>`:''}
 
 /* ---------- Área ---------- */
 function renderArea(a){
   const reais=a.questoes.filter(q=>q.src&&!q.outra).length, outras=a.questoes.filter(q=>q.outra).length, novas=a.questoes.filter(q=>q.nova).length;
   const filtros=[['todas','Todas ('+a.questoes.length+')'],['furb','🏷️ Reais FURB ('+reais+')']].concat(outras?[['outras','📋 Outras bancas ('+outras+')']]:[],novas?[['novas','🆕 Inéditas ('+novas+')']]:[],[['nao','Não respondidas'],['erradas','Que errei']]);
   const temas=[...new Set(a.questoes.map(q=>q.tema).filter(Boolean))];
+  const an=Anot.conta(a.id); if(an.marc) filtros.push(['marc','⭐ Marcadas ('+an.marc+')']); if(an.anot) filtros.push(['anot','📝 Anotadas ('+an.anot+')']);
   app.innerHTML=`
    <div class="card"><span class="tag">${a.mod}</span><span class="tag">${a.qtd} questões na prova</span>
      <h2>${a.icon} ${a.nome}</h2><p>${a.intro}</p></div>
    <div class="card"><h2>Conteúdo (${a.topicos.length} tópicos)</h2>
      <input type="search" id="busca" placeholder="Buscar no conteúdo desta área (ex.: crase, APP, Koc, outorga)">
-     <div id="topicos">${a.topicos.map((t,i)=>`<details data-i="${i}"><summary>${t.t}</summary>${t.html}
+     <div id="topicos">${a.topicos.map((t,i)=>`<details data-i="${i}"><summary>${t.t}</summary><div class="ink-host" data-ink="t:${a.id}:${i}"><div class="ink-in"><div data-hl="t:${a.id}:${i}">${t.html}</div></div></div>${Anot.barTop('t:'+a.id+':'+i)}
        <div class="links"><b>Vídeos e links:</b><br>${t.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div></details>`).join('')}</div>
      <div class="links" style="margin-top:12px"><b>Para ir além:</b><br>${a.extras.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div>
    </div>
@@ -430,7 +481,7 @@ function renderArea(a){
   const placar=()=>{const s=stats(a.id);document.getElementById('placar').textContent=`— ${s.ac} acertos de ${s.tot} respondidas`};
   const r=LS.get('resp',{}), errs=LS.get('errs',{});
   const lista=a.questoes.map((q,i)=>({q,key:a.id+'_'+i})).filter(({q,key})=>
-    (state.filtro==='todas'||(state.filtro==='furb'&&q.src&&!q.outra)||(state.filtro==='outras'&&q.outra)||(state.filtro==='novas'&&q.nova)||(state.filtro==='nao'&&!(key in r))||(state.filtro==='erradas'&&errs[key]))
+    (state.filtro==='todas'||(state.filtro==='furb'&&q.src&&!q.outra)||(state.filtro==='outras'&&q.outra)||(state.filtro==='novas'&&q.nova)||(state.filtro==='nao'&&!(key in r))||(state.filtro==='erradas'&&errs[key])||(state.filtro==='marc'&&Anot.marcada(key))||(state.filtro==='anot'&&Anot.anotada(key)))
     &&(!state.tema||q.tema===state.tema));
   const mostra=()=>{const vis=lista.slice(0,state.pag*PAG); let lastBase=null;
     document.getElementById('qs').innerHTML = lista.length ? vis.map(({q,key},n)=>{let pre='';if(q.base&&q.base!==lastBase){pre=textoBase(q.base);} lastBase=q.base||null; return pre+qHTML(q,key,n+1)}).join('')
@@ -443,7 +494,7 @@ function renderArea(a){
   document.getElementById('reset').onclick=()=>{const rr=LS.get('resp',{});Object.keys(rr).forEach(k=>{if(areaOf(k)===a.id)delete rr[k]});LS.set('resp',rr);renderArea(a)};
   const busca=document.getElementById('busca');
   busca.oninput=()=>{const t=busca.value.trim().toLowerCase();
-    app.querySelectorAll('#topicos details').forEach(d=>{const hit=!t||d.textContent.toLowerCase().includes(t);d.style.display=hit?'':'none';d.open=!!t&&hit;});};
+    app.querySelectorAll('#topicos details').forEach(d=>{const hit=!t||Anot.busca(d).toLowerCase().includes(t);d.style.display=hit?'':'none';d.open=!!t&&hit;});};
 }
 
 /* ---------- Revisão de erros ---------- */
@@ -453,9 +504,9 @@ function renderErros(){
    ${keys.length?'':'<p class="muted">Nenhum erro registrado ainda. 🎉</p>'}</div>`+
    keys.map((k,n)=>{const q=findQ(k);const a=DB.areas[areaOf(k)];
      return `<div class="card"><span class="tag">${a.icon} ${a.nome}</span>${q.base?textoBase(q.base):''}
-     <div class="q" data-rev="${k}"><div class="en"><b>${n+1}.</b> ${q.src?`<span class="tag furb">🏷️ ${esc(q.src)}</span><br>`:''}${q.q}</div>
+     <div class="q" data-rev="${k}"><div class="ink-host" data-ink="q:${k}"><div class="ink-in"><div class="en"><b>${n+1}.</b> ${q.src?`<span class="tag furb">🏷️ ${esc(q.src)}</span><br>`:''}<span data-hl="q:${k}">${q.q}</span></div>
      ${q.o.map((o,i)=>`<button class="op" data-i="${i}">${L[i]}) ${o}</button>`).join('')}
-     <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div>
+     <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div></div>${Anot.qtools(k)}</div>
      <button class="btn sec" data-tira="${k}">Tirar da lista</button></div>`}).join('');
   app.querySelectorAll('.q[data-rev]').forEach(div=>{const q=findQ(div.dataset.rev);
     div.querySelectorAll('button.op').forEach(b=>b.onclick=()=>{if(div.classList.contains('done'))return;div.classList.add('done');const i=+b.dataset.i;
@@ -469,7 +520,7 @@ const PROP={port:6,rlm:6,adm:6,leg:6,esp:36};
 function startSim(n){
   const f=n/60; const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
   const qs=[]; AREAS.forEach(a=>{const k=Math.min(a.questoes.length,Math.max(1,Math.round(PROP[a.id]*f)));qs.push(...shuffle(a.questoes.map((_,i)=>a.id+'_'+i)).slice(0,k))});
-  sim={qs,resp:{},fim:false,t0:Date.now(),lim:qs.length*240}; renderSim(); window.scrollTo(0,0);
+  Anot.limpaTmp();sim={qs,resp:{},fim:false,t0:Date.now(),lim:qs.length*240}; renderSim(); window.scrollTo(0,0);
 }
 function fmtT(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+'h ':'')+m+'min '+String(s%60).padStart(2,'0')+'s'}
 function tick(){const el=document.getElementById('timer');if(!el||!sim||sim.fim)return;const r=sim.lim-(Date.now()-sim.t0)/1000;el.textContent=r>0?'⏱️ Tempo restante: '+fmtT(r):'⏰ Tempo esgotado!'}
@@ -495,11 +546,11 @@ function renderSim(){
      <p>${(gT&&eT&&gA/gT>=.5&&eA/eT>=.5)?'✅ Você passaria pela nota de corte nos dois módulos. Agora é subir a nota para classificar.':'⚠️ Abaixo de 50% em algum módulo: revise as áreas com mais erros.'}</p>
      <button class="btn" id="novo">Novo simulado</button></div>`:'')+
    sim.qs.map((k,n)=>{const q=findQ(k);const s=sim.resp[n];const a=DB.areas[areaOf(k)];
-     let pre=''; if(q.base&&q.base!==lastBase) pre=textoBase(q.base); lastBase=q.base||null;
-     return pre+`<div class="q ${fim?'done':''}"><div class="en"><span class="tag">${a.icon} ${a.nome}</span>${q.src?`<span class="tag furb">🏷️ ${q.outra?'Prova real':'FURB'}</span>`:''}<br><b>${n+1}.</b> ${q.q}</div>
+     let pre=''; if(q.base&&q.base!==lastBase) pre=textoBase(q.base,1); lastBase=q.base||null;
+     return pre+`<div class="q ${fim?'done':''}"><div class="ink-host" data-ink="s:${n}" data-tmp><div class="ink-in"><div class="en"><span class="tag">${a.icon} ${a.nome}</span>${q.src?`<span class="tag furb">🏷️ ${q.outra?'Prova real':'FURB'}</span>`:''}<br><b>${n+1}.</b> ${q.q}</div>
      ${q.o.map((o,i)=>{let c='';if(fim){if(i===q.a)c='right';else if(s===i)c='wrong';}else if(s===i)c='sel';
        return `<button class="op ${c}" data-n="${n}" data-i="${i}">${L[i]}) ${o}</button>`}).join('')}
-     <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div>`}).join('')+
+     <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div></div>${fim?Anot.qtools(k):''}</div>`}).join('')+
    (fim?'':`<div class="card"><button class="btn" id="fin">Finalizar e corrigir</button></div>`);
   const cont=()=>{const el=document.getElementById('cont');if(el)el.textContent=Object.keys(sim.resp).length+'/'+sim.qs.length+' respondidas'};cont();
   if(!fim){
@@ -514,11 +565,466 @@ function renderSim(){
   }
 }
 
+/* ---------- Anotações: marca-texto, notas escritas, ⭐, caneta e rascunho ----------
+   Superfícies de desenho: elementos .ink-host[data-ink] com um .ink-in dentro (tópicos, questões,
+   textos-base e a folha de rascunho). Os traços ficam em coordenadas do .ink-in, junto com a largura
+   (w) e o zoom (z) do momento em que foram feitos; se a tela mudar, o conteúdo é diagramado de novo
+   nessa largura e apenas redimensionado, para os traços continuarem sobre as mesmas palavras. */
+const Anot = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const temBackup = !!document.getElementById('fsm');
+  let notas = LS.get('notas', {}), marc = LS.get('marc', {}), hls = LS.get('hl', {});
+  const mk = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+
+  /* ----- desenhos: IndexedDB (reserva: localStorage) ----- */
+  const mem = {}, tmp = {}; let db = null;
+  const doLS = () => Object.assign(mem, LS.get('ink', {}));
+  const ready = new Promise(res => {
+    try {
+      const r = indexedDB.open('estudos-ima', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('ink');
+      r.onsuccess = () => { db = r.result;
+        try { const rq = db.transaction('ink').objectStore('ink').openCursor();
+          rq.onsuccess = () => { const c = rq.result; if (c) { mem[c.key] = c.value; c.continue(); } else res(); };
+          rq.onerror = () => res(); } catch (e) { db = null; doLS(); res(); } };
+      r.onerror = () => { db = null; doLS(); res(); };
+    } catch (e) { doLS(); res(); }
+  });
+  const pend = new Set(); let tmr = 0;
+  function guarda(k) { pend.add(k); clearTimeout(tmr); tmr = setTimeout(flush, 250); }
+  function flush() {
+    clearTimeout(tmr); if (!pend.size) return; const ks = [...pend]; pend.clear();
+    if (db) { try { const st = db.transaction('ink', 'readwrite').objectStore('ink'); ks.forEach(k => mem[k] ? st.put(mem[k], k) : st.delete(k)); return; } catch (e) {} }
+    LS.set('ink', mem);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+  window.addEventListener('pagehide', flush);
+  let pediu = false;
+  const persiste = () => { if (pediu) return; pediu = true; try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} };
+
+  const loja = sf => sf.tmp ? tmp : mem;
+  const dados = sf => loja(sf)[sf.key];
+  function grava(sf, d) { const L = loja(sf); if (d && (d.s.length || d.x || d.h)) L[sf.key] = d; else delete L[sf.key]; if (!sf.tmp) guarda(sf.key); }
+  const snap = d => d ? { ...d, s: d.s.slice() } : null;
+  const zoomAtual = () => +LS.get('zoom', 1) || 1;
+
+  /* ----- traços ----- */
+  const WID = { p: 2.4, m: 18 };
+  const enc = p => { const o = []; let px = 0, py = 0; for (let i = 0; i < p.length; i += 2) { const x = Math.round(p[i] * 2), y = Math.round(p[i + 1] * 2); o.push(x - px, y - py); px = x; py = y; } return o; };
+  const dec = a => { const o = []; let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; o.push(x / 2, y / 2); } return o; };
+  const f1 = v => Math.round(v * 10) / 10;
+  function pathD(p) {
+    const n = p.length / 2; if (!n) return ''; let d = `M${f1(p[0])} ${f1(p[1])}`;
+    if (n === 1) return d + 'h.1'; if (n === 2) return d + `L${f1(p[2])} ${f1(p[3])}`;
+    for (let i = 1; i < n - 1; i++) { const x = p[2 * i], y = p[2 * i + 1]; d += `Q${f1(x)} ${f1(y)} ${f1((x + p[2 * i + 2]) / 2)} ${f1((y + p[2 * i + 3]) / 2)}`; }
+    return d + `L${f1(p[2 * n - 2])} ${f1(p[2 * n - 1])}`;
+  }
+  function simp(p, eps) {           /* Ramer–Douglas–Peucker: menos pontos, mesmo desenho */
+    const n = p.length / 2; if (n < 3) return p; const keep = new Uint8Array(n); keep[0] = keep[n - 1] = 1; const st = [[0, n - 1]];
+    while (st.length) { const [a, b] = st.pop(); let md = 0, mi = -1; const ax = p[2 * a], ay = p[2 * a + 1], dx = p[2 * b] - ax, dy = p[2 * b + 1] - ay, L = dx * dx + dy * dy;
+      for (let i = a + 1; i < b; i++) { const x = p[2 * i], y = p[2 * i + 1]; let t = L ? ((x - ax) * dx + (y - ay) * dy) / L : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = ax + t * dx - x, ey = ay + t * dy - y, dd = ex * ex + ey * ey; if (dd > md) { md = dd; mi = i; } }
+      if (md > eps * eps) { keep[mi] = 1; st.push([a, mi], [mi, b]); } }
+    const o = []; for (let i = 0; i < n; i++) if (keep[i]) o.push(p[2 * i], p[2 * i + 1]); return o;
+  }
+  const cache = new WeakMap();
+  function geo(st) {
+    let c = cache.get(st); if (c) return c; const p = dec(st.p); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let i = 0; i < p.length; i += 2) { if (p[i] < x0) x0 = p[i]; if (p[i] > x1) x1 = p[i]; if (p[i + 1] < y0) y0 = p[i + 1]; if (p[i + 1] > y1) y1 = p[i + 1]; }
+    c = { p, bb: [x0, y0, x1, y1] }; cache.set(st, c); return c;
+  }
+  function novoPath(t, c) { const el = document.createElementNS(NS, 'path'); el.setAttribute('class', (t === 'm' ? 'm ' : '') + 'c-' + c); el.setAttribute('stroke-width', WID[t]); return el; }
+  function mkPath(st) { const el = novoPath(st.t, st.c); el.setAttribute('d', pathD(geo(st).p)); return el; }
+
+  /* ----- superfícies ----- */
+  const surfs = new Set();
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => { const sf = e.target._sf; if (sf) ajusta(sf); })) : null;
+  function prepara(h) {
+    h.dataset.dec = 1; const inner = h.querySelector(':scope > .ink-in'); if (!inner) return;
+    const sp = document.createElement('div'); sp.className = 'ink-sp'; inner.appendChild(sp);
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ink'); svg.setAttribute('aria-hidden', 'true'); inner.appendChild(svg);
+    const sf = { host: h, inner, svg, sp, key: h.dataset.ink, tmp: 'tmp' in h.dataset, free: 'free' in h.dataset };
+    h._sf = inner._sf = svg._sf = sf; surfs.add(sf);
+    svg.addEventListener('pointerdown', down); svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    svg.addEventListener('contextmenu', e => { if (T.on) e.preventDefault(); });
+    pinta(sf); if (ro) { ro.observe(h); ro.observe(inner); }
+  }
+  function pinta(sf) {
+    const d = dados(sf); sf.svg.textContent = ''; const fr = document.createDocumentFragment();
+    if (d) d.s.forEach(st => fr.appendChild(mkPath(st))); sf.svg.appendChild(fr);
+    sf.sp.style.height = (d && d.x ? d.x : 0) + 'px';
+    if (sf.free) sf.inner.style.height = Math.max(d && d.h || 0, Math.round(innerHeight * 1.5)) + 'px';
+    ajusta(sf); estado(sf);
+  }
+  /* mantém a diagramação do momento do desenho (largura w e zoom z) e só redimensiona */
+  function ajusta(sf) {
+    if (sf.free) return; const d = dados(sf), h = sf.host, i = sf.inner;
+    const fixo = d && d.w && (d.s.length || d.x);
+    const W1 = fixo ? h.clientWidth : 0, z1 = zoomAtual();
+    if (!fixo || (Math.abs(W1 - d.w) < 1 && Math.abs(z1 - d.z) < .001)) {
+      if (i.style.width) { i.style.width = i.style.zoom = i.style.transform = i.style.transformOrigin = ''; h.style.height = ''; } return; }
+    if (!W1) return;                                   /* tópico fechado: ajusta quando abrir */
+    const kz = d.z / z1, s = W1 / (d.w * kz);
+    i.style.width = d.w + 'px'; i.style.zoom = kz; i.style.transformOrigin = '0 0';
+    i.style.transform = Math.abs(s - 1) < .002 ? '' : `scale(${s})`;
+    const H = i.offsetHeight * kz * s; if (Math.abs((parseFloat(h.style.height) || 0) - H) > .5) h.style.height = H + 'px';
+  }
+  new MutationObserver(() => surfs.forEach(ajusta)).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+
+  /* ----- ferramentas e eventos de caneta/dedo ----- */
+  const T = { on: false, tool: LS.get('ferr', 'p'), cor: Object.assign({ p: 'k', m: 'y' }, LS.get('cores', {})), dedo: LS.get('dedo', 'auto') };
+  const dedoDesenha = () => T.dedo === 'desenha' || (T.dedo === 'auto' && !LS.get('penSeen', 0));
+  let cur = null, pan = null, penUp = 0, inercia = 0; const toques = new Map();
+
+  function inicia(sf, e, tool) {
+    const r = sf.inner.getBoundingClientRect(); if (!r.width) return;
+    const c = cur = { sf, id: e.pointerId, type: e.pointerType, r, k: sf.inner.offsetWidth / r.width, tool, antes: snap(dados(sf)), pts: [], apag: 0, raf: 0 };
+    if (tool !== 'e') { c.st = { t: tool, c: T.cor[tool] }; c.el = novoPath(tool, c.st.c); sf.svg.appendChild(c.el); }
+    ponto(e);
+  }
+  function ponto(e) {
+    const c = cur; const evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+    for (const ev of (evs.length ? evs : [e])) {
+      const x = (ev.clientX - c.r.left) * c.k, y = (ev.clientY - c.r.top) * c.k;
+      if (c.tool === 'e') { apaga(c, x, y); continue; }
+      const p = c.pts, n = p.length; if (n && Math.abs(p[n - 2] - x) + Math.abs(p[n - 1] - y) < .6) continue; p.push(x, y);
+    }
+    if (c.el && !c.raf) c.raf = requestAnimationFrame(() => { c.raf = 0; if (c.el) c.el.setAttribute('d', pathD(c.pts)); });
+  }
+  function termina() {
+    const c = cur; cur = null; if (!c) return; if (c.raf) cancelAnimationFrame(c.raf); const sf = c.sf;
+    if (c.type === 'pen') penUp = performance.now();
+    if (c.tool === 'e') { if (c.apag) { grava(sf, dados(sf)); empilha(sf, c.antes); ajusta(sf); estado(sf); } return; }
+    if (!c.pts.length) { c.el.remove(); return; }
+    const st = { t: c.st.t, c: c.st.c, p: enc(simp(c.pts, c.tool === 'm' ? .9 : .35)) };
+    c.el.setAttribute('d', pathD(geo(st).p));
+    let d = dados(sf); if (!d) d = sf.free ? { h: 0, s: [] } : { w: sf.host.clientWidth, z: zoomAtual(), x: 0, s: [] };
+    d.s.push(st);
+    if (sf.free) { const H = sf.inner.offsetHeight; if (geo(st).bb[3] > H - 320) { d.h = Math.round(H + 700); sf.inner.style.height = d.h + 'px'; } }
+    grava(sf, d); empilha(sf, c.antes); ajusta(sf); estado(sf); persiste();
+  }
+  function cancela() {
+    const c = cur; cur = null; if (!c) return; if (c.raf) cancelAnimationFrame(c.raf); if (c.el) c.el.remove();
+    if (c.tool === 'e' && c.apag) { const L = loja(c.sf); if (c.antes) L[c.sf.key] = c.antes; else delete L[c.sf.key]; pinta(c.sf); }
+  }
+  function apaga(c, x, y) {
+    const d = dados(c.sf); if (!d) return; const R = 11 * c.k;
+    for (let i = d.s.length - 1; i >= 0; i--) {
+      const st = d.s[i], g = geo(st), w = WID[st.t] / 2 + R, b = g.bb;
+      if (x < b[0] - w || x > b[2] + w || y < b[1] - w || y > b[3] + w) continue;
+      if (perto(g.p, x, y, w)) { d.s.splice(i, 1); const el = c.sf.svg.children[i]; if (el) el.remove(); c.apag++; }
+    }
+  }
+  function perto(p, x, y, w) {
+    const w2 = w * w; if (p.length < 4) return (p[0] - x) ** 2 + (p[1] - y) ** 2 <= w2;
+    for (let i = 0; i + 3 < p.length; i += 2) { const ax = p[i], ay = p[i + 1], dx = p[i + 2] - ax, dy = p[i + 3] - ay, L = dx * dx + dy * dy;
+      let t = L ? ((x - ax) * dx + (y - ay) * dy) / L : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = ax + t * dx - x, ey = ay + t * dy - y; if (ex * ex + ey * ey <= w2) return true; }
+    return false;
+  }
+  function down(e) {
+    if (!T.on) return; const sf = this._sf, pt = e.pointerType;
+    cancelAnimationFrame(inercia);
+    if (pt === 'touch') {
+      if ((cur && cur.type === 'pen') || performance.now() - penUp < 500) return;   /* mão apoiada enquanto escreve */
+      if (e.width > 60 && e.height > 60) return;                                      /* contato grande = palma */
+      toques.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now() });
+      try { this.setPointerCapture(e.pointerId); } catch (_) {}
+      e.preventDefault();
+      if (dedoDesenha() && toques.size === 1 && !cur) { inicia(sf, e, T.tool); return; }
+      if (cur && cur.type === 'touch') cancela();                                     /* 2º dedo: vira rolagem */
+      if (!pan) comecaPan(sf); else pan.multi = true;
+      return;
+    }
+    if (pt === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    if (pt === 'pen') {
+      if (!LS.get('penSeen', 0)) { LS.set('penSeen', 1); if (T.dedo === 'auto') toast('Caneta detectada! Agora a caneta escreve e o dedo rola a tela e toca nos botões. Para mudar, use o botão do dedo na barra.', 8000); barra(); }
+      toques.clear(); pan = null; if (cur && cur.type === 'touch') cancela();
+    }
+    if (cur) return;
+    try { this.setPointerCapture(e.pointerId); } catch (_) {}
+    const borracha = pt === 'pen' && ((e.buttons & 32) || (e.buttons & 2) || e.button === 5);   /* botão da caneta = borracha */
+    inicia(sf, e, borracha ? 'e' : T.tool);
+  }
+  function move(e) {
+    const t = toques.get(e.pointerId);
+    if (t) { const dy = e.clientY - t.y; t.x = e.clientX; t.y = e.clientY; if (pan) { panBy(dy / Math.max(1, toques.size)); return; } }
+    if (cur && cur.id === e.pointerId) ponto(e);
+  }
+  function up(e) {
+    const t = toques.get(e.pointerId);
+    if (t) { toques.delete(e.pointerId);
+      if (pan) { if (!toques.size) { const tap = e.type === 'pointerup' && !pan.multi && pan.mov < 10 && performance.now() - t.t0 < 450;
+          fimPan(); if (tap) atravessa(e.clientX, e.clientY); } return; } }
+    if (cur && cur.id === e.pointerId) { if (e.type === 'pointercancel') cancela(); else termina(); }
+  }
+  function comecaPan(sf) { cancelAnimationFrame(inercia); pan = { sc: sf.host.closest('.ink-scroll'), v: 0, t: performance.now(), mov: 0, multi: toques.size > 1 }; }
+  const rola = (sc, d) => { if (sc) sc.scrollTop += d; else window.scrollBy(0, d); };
+  function panBy(dy) { const now = performance.now(), dt = Math.max(1, now - pan.t); pan.v = Math.max(-4, Math.min(4, .7 * (dy / dt) + .3 * pan.v)); pan.t = now; pan.mov += Math.abs(dy); if (toques.size > 1) pan.multi = true; rola(pan.sc, -dy); }
+  function fimPan() {
+    const p = pan; pan = null; if (!p) return; let v = p.v; if (performance.now() - p.t > 90 || Math.abs(v) < .15) return; let last = performance.now();
+    const passo = now => { const dt = now - last; last = now; rola(p.sc, -v * dt); v *= Math.pow(.996, dt); if (Math.abs(v) > .03) inercia = requestAnimationFrame(passo); };
+    inercia = requestAnimationFrame(passo);
+  }
+  /* toque rápido do dedo no modo caneta = toque no que está embaixo (alternativa, botão, link) */
+  function atravessa(x, y) {
+    const el = document.elementsFromPoint(x, y).find(n => !(n instanceof SVGElement)); if (!el) return;
+    const alvo = el.closest('button,a,summary,label,input,textarea,select') || el;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName)) alvo.focus(); else alvo.click();
+  }
+
+  /* ----- desfazer ----- */
+  const pilha = [];
+  const visivel = key => [...surfs].some(s => s.key === key && s.host.isConnected);
+  function empilha(sf, antes) { pilha.push({ key: sf.key, tmp: sf.tmp, antes }); if (pilha.length > 300) pilha.shift(); barra(); }
+  const podeDesfazer = () => pilha.some(a => visivel(a.key));
+  function desfaz() {
+    for (let i = pilha.length - 1; i >= 0; i--) { const a = pilha[i]; if (!visivel(a.key)) continue; pilha.splice(i, 1);
+      const L = a.tmp ? tmp : mem; if (a.antes) L[a.key] = a.antes; else delete L[a.key]; if (!a.tmp) guarda(a.key);
+      surfs.forEach(s => { if (s.key === a.key && s.host.isConnected) pinta(s); }); break; }
+    barra();
+  }
+
+  /* ----- barra da caneta, botão flutuante, rascunho e avisos ----- */
+  const CORES = { p: [['k', 'Preta'], ['b', 'Azul'], ['r', 'Vermelha'], ['g', 'Verde']], m: [['y', 'Amarelo'], ['g', 'Verde'], ['b', 'Azul'], ['p', 'Rosa']] };
+  const fab = mk('<button id="inkfab" aria-label="Caneta, marca-texto e rascunho" title="Caneta, marca-texto e rascunho">✏️</button>');
+  const bar = mk('<div id="inkbar" role="toolbar" aria-label="Ferramentas da caneta" hidden></div>');
+  const selbar = mk(`<div id="selbar" role="toolbar" aria-label="Marca-texto" hidden><span class="muted">Marcar:</span>${CORES.m.map(([c, n]) => `<button class="sw hl-${c}" data-c="${c}" aria-label="Marca-texto ${n.toLowerCase()}" title="${n}"></button>`).join('')}<button class="txt" data-c="">✖ Desmarcar</button><button class="txt" data-nota>📝 Copiar para a anotação</button><button class="txt" data-fecha aria-label="Fechar">✕</button></div>`);
+  const rasc = mk(`<div id="rasc" class="ink-scroll" hidden><div class="rhead"><b>📄 Rascunho</b><span class="muted" style="flex:1;min-width:160px">folha para contas e esquemas — fica salva até você limpar</span><button class="mini" data-r="limpa">🗑️ Limpar folha</button><button class="btn" data-r="fecha">Fechar rascunho</button></div><div class="ink-host" data-ink="r" data-free><div class="ink-in"></div></div></div>`);
+  const toastEl = mk('<div id="toast" role="status" hidden></div>'); let toastT = 0;
+  function toast(m, ms) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toastEl.hidden = true; }, ms || 4500); }
+  toastEl.onclick = () => { toastEl.hidden = true; };
+  [fab, bar, selbar, rasc, toastEl].forEach(x => document.body.appendChild(x));
+
+  function barra() {
+    if (bar.hidden) return;
+    const F = [['p', '✏️', 'Caneta'], ['m', '🖍️', 'Marca-texto'], ['e', '🧽', 'Borracha']];
+    bar.innerHTML = F.map(([t, i, n]) => `<button data-t="${t}" class="${T.tool === t ? 'on' : ''}" aria-label="${n}" title="${n}">${i}</button>`).join('') + '<span class="sep"></span>' +
+      (T.tool === 'e' ? '' : CORES[T.tool].map(([c, n]) => `<button class="sw ${T.tool === 'm' ? 'hl-' + c : 'pc-' + c} ${T.cor[T.tool] === c ? 'on' : ''}" data-c="${c}" aria-label="Cor ${n.toLowerCase()}" title="${n}"></button>`).join('') + '<span class="sep"></span>') +
+      `<button data-x="undo" aria-label="Desfazer" title="Desfazer" ${podeDesfazer() ? '' : 'disabled'}>↶</button>` +
+      `<button data-x="dedo" class="txt" title="O que o dedo faz no modo caneta">${dedoDesenha() ? '☝️ Dedo escreve' : '✋ Dedo rola'}</button>` +
+      (rasc.hidden ? '<button data-x="rasc" class="txt">📄 Rascunho</button>' : '') +
+      '<button data-x="sair" class="txt sair">✓ Sair</button>';
+  }
+  bar.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.t) { T.tool = b.dataset.t; LS.set('ferr', T.tool); }
+    else if (b.dataset.c) { T.cor[T.tool] = b.dataset.c; LS.set('cores', T.cor); }
+    else { const x = b.dataset.x;
+      if (x === 'undo') desfaz();
+      else if (x === 'dedo') { T.dedo = dedoDesenha() ? 'rola' : 'desenha'; LS.set('dedo', T.dedo);
+        toast(dedoDesenha() ? 'O dedo agora escreve. Para rolar a tela, use dois dedos.' : 'O dedo agora rola a tela e toca nos botões; só a caneta escreve.'); }
+      else if (x === 'rasc') abreRasc();
+      else if (x === 'sair') { modo(false); return; } }
+    barra();
+  };
+  function modo(on) {
+    if (!on && cur) termina();
+    T.on = on; document.body.classList.toggle('inkmode', on); bar.hidden = !on; fab.hidden = on;
+    if (on) { const s = getSelection(); if (s) s.removeAllRanges(); escondeSel(); barra();
+      const n = LS.get('inkDica', 0); if (n < 3) { LS.set('inkDica', n + 1);
+        toast(!dedoDesenha() ? 'Modo caneta: a caneta escreve; o dedo rola a tela e toca nos botões. Toque em ✓ Sair para voltar ao normal.'
+          : 'Modo caneta: escreva com o dedo ou com a caneta por cima do texto e das questões. Para rolar a tela, use dois dedos. Toque em ✓ Sair para voltar a responder.', 8000); } }
+    else { toques.clear(); pan = null; if (!rasc.hidden) fechaRasc(); }
+  }
+  fab.onclick = () => modo(true);
+  let rascAntes = false;
+  function abreRasc() { rascAntes = T.on; rasc.hidden = false; document.documentElement.style.overflow = 'hidden'; if (!T.on) modo(true); else barra(); }
+  function fechaRasc() { rasc.hidden = true; document.documentElement.style.overflow = ''; barra(); }
+  rasc.querySelector('.rhead').onclick = e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    if (b.dataset.r === 'fecha') { fechaRasc(); if (!rascAntes) modo(false); return; }
+    const sf = rasc.querySelector('.ink-host')._sf; if (!sf || !dados(sf) || !confirm('Apagar tudo o que está no rascunho?')) return;
+    empilha(sf, snap(dados(sf))); grava(sf, null); pinta(sf); rasc.scrollTop = 0;
+  };
+
+  /* ----- marca-texto por seleção de texto ----- */
+  const BLOCO = /^(P|DIV|UL|OL|LI|TABLE|THEAD|TBODY|TR|TD|TH|H[1-6]|DETAILS|SUMMARY|BLOCKQUOTE|DL|DT|DD|BR|HR)$/;
+  function envolve(el, s, e, c, i) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let pos = 0, n; const seg = [];
+    while ((n = w.nextNode())) { const L = n.data.length, a = Math.max(s, pos), b = Math.min(e, pos + L); if (a < b) seg.push([n, a - pos, b - pos]); pos += L; if (pos >= e) break; }
+    for (const [n, a, b] of seg) {
+      if (!/\S/.test(n.data.slice(a, b))) { const pa = n.parentNode;
+        if (/^(UL|OL|TABLE|THEAD|TBODY|TR|DL)$/.test(pa.nodeName) || (n.previousSibling && BLOCO.test(n.previousSibling.nodeName)) || (n.nextSibling && BLOCO.test(n.nextSibling.nodeName))) continue; }
+      let m = n; if (a > 0) m = m.splitText(a); if (b - a < m.data.length) m.splitText(b - a);
+      const mk2 = document.createElement('mark'); mk2.className = 'hl hl-' + c; mk2.dataset.h = i; m.parentNode.insertBefore(mk2, m); mk2.appendChild(m);
+    }
+  }
+  function acha(full, t, s) { let best = -1, bd = 1e9, j = full.indexOf(t); while (j >= 0) { const d = Math.abs(j - s); if (d < bd) { bd = d; best = j; } j = full.indexOf(t, j + 1); } return best; }
+  function aplicaHL(el) {
+    el.querySelectorAll('mark.hl').forEach(m => m.replaceWith(...m.childNodes)); el.normalize();
+    const L = hls[el.dataset.hl]; if (!L) return; const full = el.textContent; let mudou = false;
+    L.forEach((h, i) => { if (full.slice(h.s, h.e) !== h.t) { const j = acha(full, h.t, h.s); if (j < 0) return; h.s = j; h.e = j + h.t.length; mudou = true; } envolve(el, h.s, h.e, h.c, i); });
+    if (mudou) LS.set('hl', hls);
+  }
+  function editaHL(el, s, e, c) {
+    const key = el.dataset.hl, full = el.textContent;
+    while (s < e && /\s/.test(full[s])) s++; while (e > s && /\s/.test(full[e - 1])) e--; if (e <= s) return;
+    const out = []; (hls[key] || []).forEach(h => { if (h.e <= s || h.s >= e) { out.push(h); return; } if (h.s < s) out.push({ s: h.s, e: s, c: h.c }); if (h.e > e) out.push({ s: e, e: h.e, c: h.c }); });
+    if (c) out.push({ s, e, c }); out.forEach(h => { h.t = full.slice(h.s, h.e); });
+    const ok = out.filter(h => /\S/.test(h.t)).sort((a, b) => a.s - b.s);
+    if (ok.length) hls[key] = ok; else delete hls[key]; LS.set('hl', hls);
+    document.querySelectorAll(`[data-hl="${key}"]`).forEach(aplicaHL); document.querySelectorAll(`[data-k="${key}"]`).forEach(atualiza);
+  }
+  let selInfo = null, selT = 0, selFix = 0;
+  document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(leSel, 150); });
+  function leSel() {
+    if (T.on) return escondeSel(); const s = getSelection();
+    if (!s || !s.rangeCount || s.isCollapsed) { if (performance.now() - selFix > 700) escondeSel(); return; }
+    const r = s.getRangeAt(0), no = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement;
+    const el = no && no.closest('[data-hl]'); if (!el) return escondeSel();
+    const r2 = r.cloneRange(); if (!el.contains(r.endContainer)) r2.setEnd(el, el.childNodes.length);
+    const pre = document.createRange(); pre.selectNodeContents(el); pre.setEnd(r2.startContainer, r2.startOffset);
+    const a = pre.toString().length, b = a + r2.toString().length; if (b <= a) return escondeSel();
+    selInfo = { el, s: a, e: b }; mostraSel();
+  }
+  function mostraSel() { selbar.hidden = false; fab.hidden = true; selbar.querySelector('[data-nota]').hidden = !/^[tq]:/.test(selInfo.el.dataset.hl); }
+  function escondeSel() { selbar.hidden = true; selInfo = null; if (!T.on) fab.hidden = false; }
+  document.addEventListener('click', e => {
+    if (T.on) return; const m = e.target.closest && e.target.closest('mark.hl'); if (!m) return;
+    const s = getSelection(); if (s && !s.isCollapsed) return; const el = m.closest('[data-hl]');
+    const h = el && (hls[el.dataset.hl] || [])[+m.dataset.h]; if (!h) return;
+    selInfo = { el, s: h.s, e: h.e }; selFix = performance.now(); mostraSel();
+  });
+  selbar.addEventListener('pointerdown', e => e.preventDefault()); selbar.addEventListener('mousedown', e => e.preventDefault());
+  selbar.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (selInfo) { const { el, s, e: f } = selInfo;
+      if ('c' in b.dataset) editaHL(el, s, f, b.dataset.c);
+      else if ('nota' in b.dataset) copiaNota(el.dataset.hl, el.textContent.slice(s, f)); }
+    const sel = getSelection(); if (sel) sel.removeAllRanges(); escondeSel();
+  };
+
+  /* ----- anotações escritas e ⭐ ----- */
+  const cresce = ta => { ta.style.height = 'auto'; ta.style.height = Math.max(84, ta.scrollHeight + 4) + 'px'; };
+  const hostDe = bar => bar.parentElement && bar.parentElement.querySelector(':scope > .ink-host');
+  function salvaNota(k, v) { if (v.trim()) notas[k] = v; else delete notas[k]; LS.set('notas', notas); }
+  function copiaNota(k, txt) {
+    const v = notas[k] || ''; salvaNota(k, (v ? v.replace(/\s*$/, '') + '\n' : '') + '«' + txt.trim().replace(/\s+/g, ' ') + '»\n');
+    document.querySelectorAll(`[data-k="${k}"]`).forEach(b => { const ta = b.querySelector('textarea'); ta.value = notas[k]; ta.hidden = false; cresce(ta); atualiza(b); });
+    toast('Trecho copiado para a sua anotação.');
+  }
+  function ligaBarra(b) {
+    b.dataset.dec = 1; const k = b.dataset.k, ta = b.querySelector('textarea');
+    ta.value = notas[k] || ''; if (ta.value) { ta.hidden = false; requestAnimationFrame(() => cresce(ta)); }
+    ta.oninput = () => { cresce(ta); salvaNota(k, ta.value); atualiza(b); };
+    b.querySelectorAll('button[data-a]').forEach(x => { x.onclick = () => acao(b, x.dataset.a); });
+    atualiza(b);
+  }
+  function acao(b, a) {
+    const k = b.dataset.k, ta = b.querySelector('textarea');
+    if (a === 'nota') { if (ta.hidden) { ta.hidden = false; cresce(ta); ta.focus(); } else if (!ta.value.trim()) ta.hidden = true; else ta.focus(); }
+    else if (a === 'marc') { const q = b.dataset.q; if (marc[q]) delete marc[q]; else marc[q] = 1; LS.set('marc', marc); }
+    else { const h = hostDe(b), sf = h && h._sf; if (!sf) return; const d0 = dados(sf);
+      if (a === 'esp') { const d = d0 ? snap(d0) : { w: sf.host.clientWidth, z: zoomAtual(), x: 0, s: [] }; d.x = (d.x || 0) + 260;
+        grava(sf, d); empilha(sf, snap(d0)); pinta(sf); if (!T.on) modo(true);
+        toast('Espaço em branco adicionado no fim do tópico. Escreva nele com a caneta (✏️).'); }
+      else if (a === 'limpa') { if (!d0 || !confirm('Apagar todos os desenhos e o espaço extra deste item?')) return;
+        empilha(sf, snap(d0)); grava(sf, null); pinta(sf); toast('Desenhos apagados. No modo caneta, ↶ desfaz.'); } }
+    atualiza(b);
+  }
+  function atualiza(b) {
+    const k = b.dataset.k, h = hostDe(b), sf = h && h._sf, d = sf && dados(sf), ink = !!(d && (d.s.length || d.x));
+    const lb = b.querySelector('[data-a="limpa"]'); if (lb) lb.hidden = !ink;
+    b.querySelector('[data-a="nota"]').classList.toggle('on', !!notas[k]);
+    const mb = b.querySelector('[data-a="marc"]'); if (mb) { const on = !!marc[b.dataset.q]; mb.classList.toggle('on', on); mb.textContent = on ? '⭐ Marcada' : '☆ Marcar'; }
+    const det = b.closest('details[data-i]');
+    if (det) { const s = det.querySelector('summary'); let x = s.querySelector('.anb'); if (!x) { x = document.createElement('span'); x.className = 'anb'; s.appendChild(x); }
+      x.textContent = (notas[k] ? '📝' : '') + (hls[k] ? '🖍️' : '') + (ink ? '✏️' : ''); }
+  }
+  function estado(sf) { const p = sf.host.parentElement; const b = p && p.querySelector(':scope > .anbar, :scope > .qtools'); if (b && b.dataset.dec) atualiza(b); }
+
+  /* ----- montagem: chamada após cada renderização (e por um observador, para conteúdo novo) ----- */
+  function decora(root) {
+    root = root || document.body;
+    root.querySelectorAll('.ink-host:not([data-dec])').forEach(prepara);
+    root.querySelectorAll('[data-hl]:not([data-dec])').forEach(el => { el.dataset.dec = 1; aplicaHL(el); });
+    root.querySelectorAll('.anbar:not([data-dec]),.qtools:not([data-dec])').forEach(ligaBarra);
+    for (const sf of surfs) if (!sf.host.isConnected) { surfs.delete(sf); if (ro) { ro.unobserve(sf.host); ro.unobserve(sf.inner); } }
+  }
+  let agendado = false;
+  new MutationObserver(() => { if (agendado) return; agendado = true; queueMicrotask(() => { agendado = false; decora(document.body); }); })
+    .observe(document.body, { childList: true, subtree: true });
+  ready.then(() => surfs.forEach(pinta));
+
+  const temInk = k => !!(mem[k] && (mem[k].s.length || mem[k].x));
+  const anotada = k => !!(notas['q:' + k] || hls['q:' + k] || temInk('q:' + k));
+  function chavesQ() {
+    const s = new Set(Object.keys(marc));
+    [notas, hls, mem].forEach(o => Object.keys(o).forEach(k => { if (k.startsWith('q:') && (o !== mem || temInk(k))) s.add(k.slice(2)); }));
+    return [...s].filter(k => findQ(k));
+  }
+  return {
+    decorate: decora, ready, toast, temBackup, y: 0,
+    barTop: k => `<div class="anbar" data-k="${k}"><button class="mini" data-a="nota">📝 Anotação</button><button class="mini" data-a="esp">➕ Espaço para escrever à mão</button><button class="mini" data-a="limpa" hidden>🗑️ Apagar desenhos</button><textarea class="nota" hidden placeholder="Seus resumos, macetes e dúvidas sobre este tópico..."></textarea></div>`,
+    qtools: q => `<div class="qtools" data-k="q:${q}" data-q="${q}"><button class="mini" data-a="marc">☆ Marcar</button><button class="mini" data-a="nota">📝 Anotar</button><button class="mini" data-a="limpa" hidden>🗑️ Apagar desenhos</button><textarea class="nota" hidden placeholder="Sua anotação sobre esta questão..."></textarea></div>`,
+    marcada: k => !!marc[k], anotada, chavesQ, temInk,
+    conta: id => { const ks = chavesQ().filter(k => areaOf(k) === id); return { marc: ks.filter(k => marc[k]).length, anot: ks.filter(anotada).length }; },
+    busca: d => { const b = d.querySelector('.anbar'); return [...d.children].filter(c => !c.classList.contains('anbar')).map(c => c.textContent).join(' ') + ' ' + (b && notas[b.dataset.k] || ''); },
+    st: () => ({ notas, marc, hls }),
+    limpaTmp: () => { Object.keys(tmp).forEach(k => delete tmp[k]); },
+    abre(id, i) { this.y = window.scrollY; state.tab = id; state.filtro = 'todas'; state.tema = ''; state.pag = 1; state.volta = 'notas'; render();
+      const d = app.querySelector(`#topicos details[data-i="${i}"]`); if (d) { d.open = true; setTimeout(() => { d.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }, 40); } },
+    inkAll: () => { flush(); return JSON.parse(JSON.stringify(mem)); },
+    inkImport(o) { Object.keys(mem).forEach(k => delete mem[k]); Object.assign(mem, o || {});
+      if (db) { try { const st = db.transaction('ink', 'readwrite').objectStore('ink'); st.clear(); Object.keys(mem).forEach(k => st.put(mem[k], k)); return; } catch (e) {} }
+      LS.set('ink', mem); },
+    recarrega() { notas = LS.get('notas', {}); marc = LS.get('marc', {}); hls = LS.get('hl', {}); T.dedo = LS.get('dedo', 'auto'); }
+  };
+})();
+
+/* ---------- Aba "Minhas anotações" ---------- */
+function renderNotas() {
+  const { notas, marc, hls } = Anot.st();
+  const tops = []; AREAS.forEach(a => a.topicos.forEach((t, i) => { const k = `t:${a.id}:${i}`; const n = notas[k], h = hls[k], ink = Anot.temInk(k); if (n || h || ink) tops.push({ a, t, i, n, h, ink }); }));
+  const ordem = k => AREAS.findIndex(a => a.id === areaOf(k)) * 1e5 + +k.slice(k.lastIndexOf('_') + 1);
+  const todas = Anot.chavesQ().sort((x, y) => ordem(x) - ordem(y));
+  const nf = state.nf || 'todas';
+  const F = [['todas', 'Todas', () => true], ['marc', '⭐ Marcadas', k => marc[k]], ['nota', '📝 Com anotação escrita', k => notas['q:' + k]], ['risco', '✏️ Com desenho ou marca-texto', k => hls['q:' + k] || Anot.temInk('q:' + k)]];
+  const lista = todas.filter(F.find(f => f[0] === nf)[2]);
+  const vis = lista.slice(0, state.pag * PAG);
+  const curto = a => a.nome.replace('Conhecimentos Específicos – ', '');
+  let lastBase = null;
+  app.innerHTML = `<div class="card"><h2>📝 Minhas anotações</h2>
+    <p>Aqui ficam reunidos os tópicos e as questões em que você escreveu, marcou ou desenhou.</p>
+    <div class="grid"><div class="stat"><b>${tops.length}</b>tópicos com anotações</div><div class="stat"><b>${todas.filter(k => marc[k]).length}</b>questões marcadas com ⭐</div><div class="stat"><b>${todas.filter(k => notas['q:' + k]).length}</b>questões com anotação escrita</div></div>
+    <details class="txt"><summary>Como usar as ferramentas</summary><ul>
+      <li><b>🖍️ Marca-texto sem caneta:</b> selecione um trecho do conteúdo, do texto-base ou do enunciado de uma questão (toque e segure, depois ajuste as alças) e escolha a cor na barra de baixo. Toque numa marcação para desmarcá-la ou copiá-la para a sua anotação.</li>
+      <li><b>✏️ Caneta:</b> toque no botão redondo ✏️, no canto de baixo. Escolha caneta, marca-texto ou borracha e a cor, e escreva por cima do conteúdo e das questões. Com caneta ativa (S Pen e parecidas), a caneta escreve e o dedo rola a tela e toca nos botões; o botão lateral da caneta vira borracha. Com o dedo ou caneta comum, role a tela com dois dedos. ↶ desfaz; ✓ Sair volta ao normal.</li>
+      <li><b>➕ Espaço para escrever à mão:</b> abre uma área em branco no fim do tópico para resumos manuscritos (pode tocar mais de uma vez).</li>
+      <li><b>📝 Anotação:</b> cada tópico e cada questão tem um campo para digitar resumos, macetes e dúvidas. A busca de cada área também procura no que você escreveu.</li>
+      <li><b>⭐ Marcar:</b> separe questões para revisar; elas aparecem aqui e no filtro "⭐ Marcadas" de cada área.</li>
+      <li><b>📄 Rascunho:</b> folha quadriculada para contas, aberta pela barra da caneta (útil em RLM e no simulado). No simulado, os riscos nas questões valem só para aquele simulado.</li>
+      <li>Os desenhos ficam presos ao texto: se você girar o tablet ou mudar o tamanho da letra, o item desenhado mantém a diagramação original, ajustada à largura da tela.</li>
+      <li>Tudo fica salvo só neste aparelho.${Anot.temBackup ? ' Use "Exportar progresso", na aba Início, para fazer backup (inclui anotações e desenhos).' : ''}</li>
+    </ul></details></div>
+  <div class="card"><h2>📚 Tópicos anotados (${tops.length})</h2>
+    ${tops.length ? tops.map(({ a, t, i, n, h, ink }) => `<div class="nt"><span class="tag">${a.icon} ${esc(curto(a))}</span> <b>${t.t}</b> <span class="anb">${(n ? '📝' : '') + (h ? '🖍️' : '') + (ink ? '✏️' : '')}</span>
+      ${n ? `<div class="ntx">${esc(n)}</div>` : ''}
+      ${h ? `<div class="nhl">${h.map(x => `<mark class="hl hl-${x.c}">${esc(x.t.length > 180 ? x.t.slice(0, 180) + '…' : x.t)}</mark>`).join(' · ')}</div>` : ''}
+      ${ink && !n && !h ? '<p class="muted" style="margin:6px 0">Desenhos feitos com a caneta.</p>' : ''}
+      <button class="btn sec" data-abre="${a.id}|${i}">📖 Abrir o tópico</button></div>`).join('')
+      : '<p class="muted">Nenhum tópico anotado ainda. Abra um tópico em qualquer área e use 📝 Anotação, o marca-texto ou a caneta.</p>'}
+  </div>
+  <div class="card"><h2>⭐ Questões marcadas e anotadas (${todas.length})</h2>
+    <div class="filters">${F.map(([k, n, f]) => `<button data-nf="${k}" class="${nf === k ? 'on' : ''}">${n} (${todas.filter(f).length})</button>`).join('')}</div>
+    ${lista.length ? vis.map((k, n) => { const q = findQ(k), a = DB.areas[areaOf(k)]; let pre = ''; if (q.base && q.base !== lastBase) pre = textoBase(q.base); lastBase = q.base || null;
+        return `<div style="margin-top:14px"><span class="tag">${a.icon} ${esc(curto(a))}</span></div>` + pre + qHTML(q, k, n + 1); }).join('')
+      + (lista.length > vis.length ? `<button class="btn" id="mais">Mostrar mais ${Math.min(PAG, lista.length - vis.length)} (faltam ${lista.length - vis.length})</button>` : '')
+      : '<p class="muted">Nenhuma questão aqui ainda. Nas questões de cada área, use ☆ Marcar, 📝 Anotar, o marca-texto ou a caneta.</p>'}
+  </div>`;
+  bindQ(null);
+  app.querySelectorAll('[data-abre]').forEach(b => { b.onclick = () => { const [id, i] = b.dataset.abre.split('|'); Anot.abre(id, +i); }; });
+  app.querySelectorAll('[data-nf]').forEach(b => { b.onclick = () => { state.nf = b.dataset.nf; state.pag = 1; renderNotas(); }; });
+  const m = document.getElementById('mais'); if (m) m.onclick = () => { state.pag++; const y = window.scrollY; renderNotas(); window.scrollTo(0, y); };
+}
+
 function render(){
   tabs();
   if(state.tab==='inicio')renderInicio(); else if(state.tab==='banca')renderBanca(); else if(state.tab==='plano')renderPlano();
-  else if(state.tab==='simulado')renderSim(); else if(state.tab==='erros')renderErros(); else renderArea(DB.areas[state.tab]);
+  else if(state.tab==='simulado')renderSim(); else if(state.tab==='erros')renderErros(); else if(state.tab==='notas')renderNotas(); else renderArea(DB.areas[state.tab]);
   if(['banca','erros','simulado'].includes(state.tab)) botaoVolta();
+  Anot.decorate(app);
 }
 render();
 
@@ -540,18 +1046,18 @@ renderInicio=function(){
     ${instalar?'<p><button class="btn" id="btnInst">Instalar agora</button></p>':''}
     <p class="muted">Depois de instalado, o app funciona sem internet (exceto os vídeos e links externos).</p>`}
     <h2>💾 Backup do progresso</h2>
-    <p>Seu progresso (tarefas, respostas e erros) fica salvo só neste aparelho. Faça um backup de vez em quando ou para levar a outro aparelho.</p>
+    <p>Seu progresso (tarefas, respostas, erros, anotações, marcações e desenhos) fica salvo só neste aparelho. Faça um backup de vez em quando ou para levar a outro aparelho.</p>
     <p><button class="btn sec" id="btnExp">Exportar progresso</button> <label class="btn sec" style="display:inline-flex;align-items:center;cursor:pointer">Importar progresso<input type="file" id="fileImp" accept=".json,application/json" style="display:none"></label></p>
     <p class="muted" id="bkmsg"></p>`;
   app.appendChild(extra);
   const bi=document.getElementById('btnInst'); if(bi) bi.onclick=async()=>{instalar.prompt();await instalar.userChoice;instalar=null;render();};
   document.getElementById('btnExp').onclick=()=>{
-    const dados={};['tasks','resp','sel','errs','zoom'].forEach(k=>dados[k]=LS.get(k,null));
+    const dados={};['tasks','resp','sel','errs','zoom','notas','marc','hl','penSeen','dedo','ferr','cores'].forEach(k=>dados[k]=LS.get(k,null));dados.ink=Anot.inkAll();
     const blob=new Blob([JSON.stringify({app:'estudos-ima',data:localISO(new Date()),dados})],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progresso-estudos-ima-'+localISO(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
     document.getElementById('bkmsg').textContent='Arquivo de backup gerado. Guarde-o na pasta de downloads ou na nuvem.';};
   document.getElementById('fileImp').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();
-    r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='estudos-ima')throw 0;Object.entries(j.dados).forEach(([k,v])=>{if(v!==null)LS.set(k,v)});
+    r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='estudos-ima')throw 0;Object.entries(j.dados).forEach(([k,v])=>{if(v===null)return;if(k==='ink')Anot.inkImport(v);else LS.set(k,v)});Anot.recarrega();
       document.getElementById('bkmsg').textContent='Progresso importado com sucesso.';setTimeout(render,600);}catch(e){document.getElementById('bkmsg').textContent='Arquivo inválido.';}};r.readAsText(f);};
 };
 if(state.tab==='inicio') render();
