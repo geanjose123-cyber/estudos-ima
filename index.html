@@ -546,6 +546,14 @@ details.fcdisc[open]>summary{margin:0;border-bottom:1px solid var(--line)}
 .fcform textarea{resize:vertical;min-height:56px}
 .fch .btn{width:100%;margin:0}
 .tqs{display:flex;flex-wrap:wrap;gap:6px}
+/* ---------- sorteio: gabarito só no fim ---------- */
+.sorteio .sbts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sorteio .sbts .btn{margin:0}
+.sortfim{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--pri2);border-radius:14px;padding:12px 16px;margin:12px 0 14px}
+.sortfim .num{font-size:1.4rem}
+.sortfim .btn{margin:0}
+.tag.nr{background:var(--badbg);color:var(--bad)}
+.q:not(.done) button.op.sel{background:var(--pri2);border-color:var(--pri);font-weight:700;box-shadow:inset 0 0 0 1px var(--pri)}
 </style>
 </head>
 <body>
@@ -789,10 +797,10 @@ function botaoVolta(){
 
 /* ---------- Questões ---------- */
 function qHTML(q,key,num){
-  const r=LS.get('resp',{}), sel=LS.get('sel',{}); const done=Prog.ativo()&&state.sorteio.keys.includes(key)?key in state.sorteio.r:key in r;
+  const r=LS.get('resp',{}), so=state.sorteio, emS=Prog.ativo()&&so.keys.includes(key), sel=emS?so.sel:LS.get('sel',{}); const done=emS?so.fim:key in r, pend=emS&&!so.fim;
   return `<div class="q ${done?'done':''}" data-key="${key}"><div class="ink-host" data-ink="q:${key}"><div class="ink-in">
-    <div class="en">${num?`<b>${num}.</b> `:''}${q.src?`<span class="tag furb">🏷️ ${esc(q.src)}</span><br>`:''}<span data-hl="q:${key}">${q.q}</span></div>
-    ${q.o.map((o,i)=>{let c='';if(done){if(i===q.a)c='right';else if(sel[key]===i)c='wrong';}
+    <div class="en">${num?`<b>${num}.</b> `:''}${emS&&so.fim&&!(key in so.sel)?'<span class="tag nr">Em branco</span> ':''}${q.src?`<span class="tag furb">🏷️ ${esc(q.src)}</span><br>`:''}<span data-hl="q:${key}">${q.q}</span></div>
+    ${q.o.map((o,i)=>{let c='';if(done){if(i===q.a)c='right';else if(sel[key]===i)c='wrong';}else if(pend&&sel[key]===i)c='sel';
       return `<button class="op ${c}" data-i="${i}">${L[i]}) ${o}</button>`}).join('')}
     <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div></div>${Anot.qtools(key)}</div>`;
 }
@@ -800,6 +808,7 @@ function bindQ(onAnswer){
   app.querySelectorAll('.q[data-key]').forEach(div=>{
     div.querySelectorAll('button.op').forEach(b=>b.onclick=()=>{
       if(div.classList.contains('done'))return; const key=div.dataset.key; const q=findQ(key); const i=+b.dataset.i;
+      if(Prog.pendente(key)){Prog.escolhe(key,i,div);return;}
       const r=LS.get('resp',{}); r[key]=(i===q.a); LS.set('resp',r);
       const s=LS.get('sel',{}); s[key]=i; LS.set('sel',s);
       const errs=LS.get('errs',{}); if(i!==q.a) errs[key]=1; LS.set('errs',errs); Vis.conta(i===q.a); Prog.resposta(key,i===q.a);
@@ -830,7 +839,7 @@ function renderArea(a){
      <div class="filters">${filtros.map(([k,n])=>`<button data-f="${k}" class="${state.filtro===k?'on':''}">${n}</button>`).join('')}</div>
      ${temas.length?`<select id="tema" aria-label="Filtrar por tema"><option value="">Todos os temas</option>${temas.map(t=>`<option ${state.tema===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
      <p class="muted" id="qinfo"></p><div id="sortinfo"></div>
-     <div id="qs"></div>
+     <div id="qs"></div><div id="sortfim"></div>
      <button class="btn sec" id="reset">Zerar as respostas desta área</button>
    </div>`;
   const placar=()=>{const s=stats(a.id);document.getElementById('placar').textContent=`— ${s.ac} acertos de ${s.tot} respondidas`};
@@ -1859,21 +1868,55 @@ const Prog = (() => {
   }
   function abre(id, ns, rot, ij, volta) {
     const s = sorteia(id, ns, state.sorteio && state.sorteio.id === id && String(state.sorteio.ns) === String(ns) ? state.sorteio.keys : []);
-    state.sorteio = { id, ns, rot, ij, keys: s.ks, viz: s.viz, total: s.total, r: {}, fim: false };
+    state.sorteio = { id, ns, rot, ij, keys: s.ks, viz: s.viz, total: s.total, r: {}, sel: {}, fim: false };
     if (volta !== undefined) { state.tab = id; state.volta = volta; }
     state.filtro = 'sorteio'; state.tema = ''; state.pag = 1; render();
     setTimeout(() => { const q = document.getElementById('questoes'); if (q) { q.scrollIntoView({ block: 'start' }); scrollBy(0, -(document.querySelector('.voltar') ? 120 : 70)); } }, 30);
   }
   const ativo = () => state.filtro === 'sorteio' && state.sorteio && state.tab === state.sorteio.id;
   function info() {
-    const el = document.getElementById('sortinfo'); if (!el) return; if (!ativo()) { el.innerHTML = ''; return; }
-    const S = state.sorteio, n = Object.keys(S.r).length, ac = Object.values(S.r).filter(Boolean).length, tot = S.keys.length;
-    el.innerHTML = `<div class="sorteio"><div class="sh2"><span class="kick">Sorteio · ${tot} questões</span><b>${esc(S.rot)}</b></div>
-      <div class="sp"><span class="num">${n}</span>/${tot} respondidas · <span class="num">${ac}</span> ${ac === 1 ? 'acerto' : 'acertos'}${S.fim ? (ac >= Math.ceil(tot / 2) ? ' — <b style="color:var(--ok)">mandou bem!</b>' : ' — <b style="color:var(--bad)">abaixo de 50%</b>') : ''}</div>
-      <div class="bar"><i style="width:${n / tot * 100}%"></i></div>
-      <p class="muted" style="font-size:.8rem;margin:.5em 0">${S.total < tot ? `Este assunto tem ${S.total} ${S.total === 1 ? 'questão' : 'questões'} no banco${S.viz ? `; completei com ${S.viz} de assuntos próximos` : ''}. ` : ''}As não respondidas vêm primeiro; depois, as que você errou. Com 50% ou mais de acertos, o tópico é marcado como concluído e a tarefa do plano também.</p>
-      <button class="btn sec" id="resort">🎲 Sortear outras ${tot}</button></div>`;
-    document.getElementById('resort').onclick = () => abre(S.id, S.ns, S.rot, S.ij);
+    const el = document.getElementById('sortinfo'), pe = document.getElementById('sortfim'); if (!el) return;
+    if (!ativo()) { el.innerHTML = ''; if (pe) pe.innerHTML = ''; return; }
+    const S = state.sorteio, tot = S.keys.length, aviso = S.total < tot ? `Este assunto tem ${S.total} ${S.total === 1 ? 'questão' : 'questões'} no banco${S.viz ? `; completei com ${S.viz} de assuntos próximos` : ''}. ` : '';
+    if (!S.fim) {
+      const n = Object.keys(S.sel).length;
+      el.innerHTML = `<div class="sorteio"><div class="sh2"><span class="kick">Sorteio · ${tot} questões</span><b>${esc(S.rot)}</b></div>
+        <div class="sp"><span class="num">${n}</span>/${tot} respondidas</div>
+        <div class="bar"><i style="width:${n / tot * 100}%"></i></div>
+        <p class="muted" style="font-size:.8rem;margin:.5em 0">${aviso}Responda as ${tot}: o gabarito e os comentários só aparecem quando você <b>finalizar</b> (até lá, dá para trocar a resposta). Com 50% ou mais de acertos, o tópico é marcado como concluído e a tarefa do plano também.</p>
+        <div class="sbts"><button class="btn" data-fin>✔ Finalizar e ver o gabarito</button><button class="btn sec" data-resort>🎲 Sortear outras ${tot}</button></div></div>`;
+      if (pe) pe.innerHTML = `<div class="sortfim"><span><b class="num">${n}</b>/${tot} respondidas</span><button class="btn" data-fin>✔ Finalizar e ver o gabarito</button></div>`;
+    } else {
+      const ac = Object.values(S.r).filter(Boolean).length, br = tot - Object.keys(S.r).length, bom = ac >= Math.ceil(tot / 2);
+      el.innerHTML = `<div class="sorteio"><div class="sh2"><span class="kick">Sorteio finalizado · ${tot} questões</span><b>${esc(S.rot)}</b></div>
+        <div class="sp"><span class="num">${ac}</span>/${tot} acertos${br ? ` · ${br} em branco` : ''} — ${bom ? '<b style="color:var(--ok)">mandou bem!</b>' : '<b style="color:var(--bad)">abaixo de 50%</b>'}</div>
+        <div class="bar"><i style="width:${ac / tot * 100}%;background:${bom ? 'var(--ok)' : 'var(--bad)'}"></i></div>
+        <p class="muted" style="font-size:.8rem;margin:.5em 0">${aviso}Confira abaixo o gabarito comentado de cada questão. As que você errou foram para a Revisão de erros.</p>
+        <div class="sbts"><button class="btn sec" data-resort>🎲 Sortear outras ${tot}</button></div></div>`;
+      if (pe) pe.innerHTML = `<div class="sortfim"><span><b class="num">${ac}</b>/${tot} acertos</span><button class="btn sec" data-resort>🎲 Sortear outras ${tot}</button></div>`;
+    }
+    document.querySelectorAll('#sortinfo [data-fin],#sortfim [data-fin]').forEach(b => b.onclick = finaliza);
+    document.querySelectorAll('#sortinfo [data-resort],#sortfim [data-resort]').forEach(b => b.onclick = () => {
+      if (!S.fim && Object.keys(S.sel).length && !confirm('Descartar as respostas desta rodada e sortear outras questões?')) return;
+      abre(S.id, S.ns, S.rot, S.ij); });
+  }
+  const pendente = key => ativo() && !state.sorteio.fim && state.sorteio.keys.includes(key);
+  function escolhe(key, i, div) { state.sorteio.sel[key] = i; div.querySelectorAll('button.op').forEach((b, j) => b.classList.toggle('sel', j === i)); info(); }
+  function finaliza() {
+    if (!ativo()) return; const S = state.sorteio; if (S.fim) return;
+    const tot = S.keys.length, n = Object.keys(S.sel).length;
+    if (!n) { Anot.toast('Responda pelo menos uma questão antes de finalizar.'); return; }
+    if (n < tot && !confirm(`Falta${tot - n > 1 ? 'm' : ''} ${tot - n} ${tot - n === 1 ? 'questão' : 'questões'} sem resposta (conta${tot - n > 1 ? 'm' : ''} como erro na nota). Finalizar mesmo assim?`)) return;
+    const r = LS.get('resp', {}), sl = LS.get('sel', {}), er = LS.get('errs', {}); let ac = 0;
+    S.keys.forEach(k => { if (!(k in S.sel)) return; const q = findQ(k), i = S.sel[k], c = i === q.a; r[k] = c; sl[k] = i; if (!c) er[k] = 1; S.r[k] = c; if (c) ac++; });
+    LS.set('resp', r); LS.set('sel', sl); LS.set('errs', er); Vis.conta(ac, n);
+    S.fim = true;
+    if (ac >= Math.ceil(tot / 2)) { const ks = S.ns.map(x => topIdx(S.id, x)).filter(ix => ix >= 0).map(ix => 't:' + S.id + ':' + ix);
+      const ja = ks.every(k => LS.get('topok', {})[k]); ks.forEach(k => topico(k, true, true));
+      Anot.toast(`${ac}/${tot} acertos! ` + (ja ? 'Tópico já estava concluído.' : `${ks.length > 1 ? 'Tópicos marcados' : 'Tópico marcado'} como concluído${ks.length > 1 ? 's' : ''}` + (S.ij || ks.some(k => Prog.tarefasDe(k).length) ? ' e plano semanal atualizado.' : '.')), 7000);
+    } else Anot.toast(`${ac}/${tot} acertos: abaixo de 50%. Veja o gabarito comentado, releia o resumo do tópico e sorteie outras ${tot}.`, 8000);
+    render();
+    setTimeout(() => { const el = document.getElementById('sortinfo'); if (el) { el.scrollIntoView({ block: 'start' }); scrollBy(0, -(document.querySelector('.voltar') ? 120 : 76)); } }, 30);
   }
   function resposta(key, certo) {
     if (!ativo()) return; const S = state.sorteio; if (!S.keys.includes(key)) return; S.r[key] = certo;
@@ -1888,7 +1931,7 @@ const Prog = (() => {
     info();
   }
   return { RX, nums, NUM, TT, num: ij => NUM[ij] || 0, rotulo: ij => NUM[ij] ? `<b class="tnum">Tópico ${NUM[ij]}</b> ` : '', tarefasDe: k => TOPT[k] || [],
-    topico, tarefa, simFeito, abre, info, resposta, ativo };
+    topico, tarefa, simFeito, abre, info, resposta, ativo, pendente, escolhe, finaliza };
 })();
 
 /* ---------- Sincronização entre aparelhos (gist secreto na conta do GitHub do usuário) ---------- */
