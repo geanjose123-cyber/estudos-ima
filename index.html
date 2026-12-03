@@ -54,6 +54,12 @@ details table{display:block;overflow-x:auto;width:100%}
 .week{border-left:4px solid var(--pri)}
 .week.now{border-left-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
 .week label{display:flex;gap:10px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.week .go{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px 30px}
+.week .go button{border:1px solid var(--pri);background:transparent;color:var(--pri);border-radius:99px;padding:4px 12px;font-size:.82rem;min-height:34px;cursor:pointer;font-family:inherit}
+.week .go button:hover{background:var(--pri2)}
+.voltar{position:sticky;top:56px;z-index:3;display:flex;justify-content:flex-end;pointer-events:none}
+.voltar button{pointer-events:auto}
+.voltar button{box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .week input{margin-top:6px;width:18px;height:18px;flex:none}
 details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--card)}
 details summary{cursor:pointer;font-weight:600;padding:4px 0}
@@ -239,7 +245,7 @@ function tabs(){
     ['simulado','⏱️ Simulado'],['erros','🔁 Revisão de erros']];
   const nav=document.getElementById('nav');
   nav.innerHTML=t.map(([id,n])=>`<button data-t="${id}" class="${state.tab===id?'on':''}">${n}</button>`).join('');
-  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;state.filtro='todas';state.tema='';state.pag=1;render();window.scrollTo(0,0)});
+  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.t;state.filtro='todas';state.tema='';state.pag=1;state.volta=null;render();window.scrollTo(0,0)});
 }
 
 /* ---------- Início ---------- */
@@ -327,17 +333,53 @@ function renderBanca(){
 }
 
 /* ---------- Plano ---------- */
+/* Atalhos do plano: cada tarefa ganha botões que levam ao conteúdo correspondente */
+const SIG={Esp:'esp',Leg:'leg',Port:'port',RLM:'rlm',Adm:'adm'};
+const topIdx=(id,n)=>DB.areas[id]?DB.areas[id].topicos.findIndex(t=>t.t.startsWith(n+'.')):-1;
+function atalhos(txt){
+  const out=[]; const top=(sig,n)=>{const id=SIG[sig];if(topIdx(id,n)>=0)out.push({l:`📖 Abrir ${sig}${sig==='RLM'?'':'.'} ${n}`,tab:id,top:n})};
+  const m=txt.match(/^(Esp|Leg|Port|RLM|Adm)\.?\s+([\d ,e]+):/);
+  if(m) m[2].split(/,|\se\s/).map(s=>s.trim()).filter(Boolean).forEach(n=>top(m[1],+n));
+  if(m&&/quest/i.test(txt)) out.push({l:'✍️ Questões',tab:SIG[m[1]],q:1});
+  if(/Raio-X da banca/.test(txt)) out.push({l:'🎯 Abrir Raio-X da banca',tab:'banca'});
+  if(/Revisão de erros/.test(txt)) out.push({l:'🔁 Abrir Revisão de erros',tab:'erros'});
+  if(/simulado/i.test(txt)) out.push({l:'⏱️ Abrir Simulado',tab:'simulado'});
+  if(/tópicos de Solos/.test(txt)) [2,3,4,5].forEach(n=>top('Esp',n));
+  if(/questões de Solos I e de Legislação/.test(txt)) out.push({l:'✍️ Questões de Agronomia',tab:'esp',q:1},{l:'✍️ Questões de Legislação',tab:'leg',q:1});
+  if(/Código Florestal \(PCI/.test(txt)) out.push({l:'✍️ Questões de Código Florestal',tab:'leg',q:1,tema:'Código Florestal: APP'});
+  if(/vídeos de Legislação/.test(txt)) out.push({l:'📖 Abrir Legislação (vídeos em cada tópico)',tab:'leg'});
+  if(/provas completas de Eng\. Agrônomo da FURB/.test(txt)) out.push({l:'🏷️ Questões reais da FURB (Agronomia)',tab:'esp',q:1,f:'furb'});
+  if(/quadros de Solos, APP, SNUC/.test(txt)) {top('Esp',3);top('Leg',6);top('Leg',7);top('Adm',6);top('Leg',5);}
+  return out;
+}
+function irPara(x,sem){
+  state.tab=x.tab; state.filtro=x.f||'todas'; state.tema=x.tema||''; state.pag=1; state.volta=sem; render();
+  let alvo=null;
+  if(x.top!==undefined){const i=topIdx(x.tab,x.top); const d=app.querySelector(`#topicos details[data-i="${i}"]`); if(d){d.open=true;alvo=d;}}
+  else if(x.q) alvo=document.getElementById('questoes');
+  setTimeout(()=>{if(alvo)alvo.scrollIntoView({block:'start'});else window.scrollTo(0,0);if(alvo)window.scrollBy(0,-120);},30);
+}
 function renderPlano(){
   const done=LS.get('tasks',{}); const hoje=localISO(new Date()); const fmt=s=>s.slice(8,10)+'/'+s.slice(5,7);
   app.innerHTML=`<div class="card"><h2>Plano semanal (02/12/2026 → 14/02/2027)</h2><p class="muted">Os números (ex.: "Esp. 3", "Leg. 6") remetem aos tópicos de cada aba. O progresso fica salvo neste navegador.</p></div>`+
   PLANO.map((w,i)=>{const now=hoje>=w.ini&&hoje<=w.fim; const n=w.tarefas.filter((_,j)=>done[i+'_'+j]).length;
-    return `<div class="card week ${now?'now':''}" ${now?'id="semana-atual"':''}>
+    return `<div class="card week ${now?'now':''}" id="sem-${i}">
       <h3>Semana ${i+1} · ${fmt(w.ini)} a ${fmt(w.fim)} ${now?'<span class="tag">ESTA SEMANA</span>':''}</h3>
       <p><b>${w.foco}</b> <span class="muted">(${n}/${w.tarefas.length})</span></p>
       <div class="bar"><i style="width:${n/w.tarefas.length*100}%"></i></div>
-      ${w.tarefas.map((t,j)=>`<label><input type="checkbox" data-k="${i}_${j}" ${done[i+'_'+j]?'checked':''}> <span>${t}</span></label>`).join('')}</div>`}).join('');
+      ${w.tarefas.map((t,j)=>{const at=atalhos(t);return `<label><input type="checkbox" data-k="${i}_${j}" ${done[i+'_'+j]?'checked':''}> <span>${t}</span></label>`+
+        (at.length?`<div class="go">${at.map((x,k)=>`<button data-go="${i}_${j}_${k}">${x.l}</button>`).join('')}</div>`:'')}).join('')}</div>`}).join('');
+  app.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>{const [i,j,k]=b.dataset.go.split('_').map(Number);irPara(atalhos(PLANO[i].tarefas[j])[k],i)});
   app.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const d=LS.get('tasks',{});d[c.dataset.k]=c.checked;LS.set('tasks',d);renderPlano()});
-  const s=document.getElementById('semana-atual'); if(s) s.scrollIntoView({block:'center'});
+  const atual=PLANO.findIndex(w=>hoje>=w.ini&&hoje<=w.fim);
+  const v=state.volta; state.volta=null; const s=document.getElementById('sem-'+(v!=null?v:atual)); if(s) s.scrollIntoView({block:v!=null?'start':'center'});
+}
+function botaoVolta(){
+  if(state.volta==null) return;
+  const d=document.createElement('div'); d.className='voltar'; d.innerHTML='<button class="btn">← Voltar ao plano semanal</button>';
+  d.querySelector('button').onclick=()=>{const sem=state.volta;state.tab='plano';state.filtro='todas';state.tema='';state.pag=1;render();
+    const c=document.getElementById('sem-'+sem); if(c){c.scrollIntoView({block:'start'});window.scrollBy(0,-70);} state.volta=null;};
+  app.prepend(d);
 }
 
 /* ---------- Questões ---------- */
@@ -377,7 +419,7 @@ function renderArea(a){
        <div class="links"><b>Vídeos e links:</b><br>${t.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div></details>`).join('')}</div>
      <div class="links" style="margin-top:12px"><b>Para ir além:</b><br>${a.extras.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div>
    </div>
-   <div class="card"><h2>Questões de prática <span class="muted" id="placar" style="font-size:.9rem;font-weight:400"></span></h2>
+   <div class="card" id="questoes"><h2>Questões de prática <span class="muted" id="placar" style="font-size:.9rem;font-weight:400"></span></h2>
      <p class="muted">Estilo FURB: 5 alternativas e uma correta (algumas provas reais de outras bancas têm 4). Clique em uma alternativa para ver o gabarito comentado.</p>
      <div class="filters">${filtros.map(([k,n])=>`<button data-f="${k}" class="${state.filtro===k?'on':''}">${n}</button>`).join('')}</div>
      ${temas.length?`<select id="tema" aria-label="Filtrar por tema"><option value="">Todos os temas</option>${temas.map(t=>`<option ${state.tema===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
@@ -395,7 +437,7 @@ function renderArea(a){
       + (lista.length>vis.length?`<button class="btn" id="mais">Mostrar mais ${Math.min(PAG,lista.length-vis.length)} (faltam ${lista.length-vis.length})</button>`:'') : '<p class="muted">Nenhuma questão neste filtro.</p>';
     document.getElementById('qinfo').textContent=lista.length+' questões neste filtro'+(lista.length>vis.length?' — mostrando '+vis.length:'');
     bindQ(placar); const m=document.getElementById('mais'); if(m) m.onclick=()=>{state.pag++;mostra()};};
-  placar(); mostra();
+  placar(); mostra(); botaoVolta();
   app.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{state.filtro=b.dataset.f;state.pag=1;renderArea(a)});
   const st=document.getElementById('tema'); if(st) st.onchange=()=>{state.tema=st.value;state.pag=1;renderArea(a)};
   document.getElementById('reset').onclick=()=>{const rr=LS.get('resp',{});Object.keys(rr).forEach(k=>{if(areaOf(k)===a.id)delete rr[k]});LS.set('resp',rr);renderArea(a)};
@@ -476,6 +518,7 @@ function render(){
   tabs();
   if(state.tab==='inicio')renderInicio(); else if(state.tab==='banca')renderBanca(); else if(state.tab==='plano')renderPlano();
   else if(state.tab==='simulado')renderSim(); else if(state.tab==='erros')renderErros(); else renderArea(DB.areas[state.tab]);
+  if(['banca','erros','simulado'].includes(state.tab)) botaoVolta();
 }
 render();
 
