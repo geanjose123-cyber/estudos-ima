@@ -7,6 +7,9 @@ Aplicativo web (PWA) de estudos para o concurso do Instituto do Meio Ambiente de
 - Painel "Hoje": contagem regressiva, próximos passos do plano, sequência de dias de estudo, retrato por disciplina e mapa do edital (tópicos concluídos com o botão "Concluí este tópico").
 - Cronômetro de foco (Pomodoro de 25/50/90 min ou livre) sempre à mão na barra superior, com sons ambiente gerados no próprio aparelho; as sessões ficam registradas.
 - Menu lateral (recolhível; gaveta no celular) e tema claro, escuro ou automático. Fonte Manrope embutida (SIL Open Font License 1.1, ver `LICENSE-Manrope.txt`).
+- Plano numerado: cada tarefa de conteúdo mostra o **Tópico N** da disciplina e um botão **🎲 10 questões**, que sorteia 10 questões daquele assunto (primeiro as ainda não respondidas). O mesmo botão aparece no painel Hoje e em cada tópico das áreas.
+- Progresso ligado: concluir um tópico marca a tarefa do plano e vice-versa; acertar pelo menos 5 das 10 questões sorteadas conclui o tópico; terminar um simulado de 60 questões marca a tarefa do simulado.
+- ☁️ Sincronizar (menu lateral): deixa o progresso igual no tablet, celular e computador, guardando tudo num gist secreto da conta do GitHub do usuário (chave de acesso só com a permissão `gist`, que fica apenas no aparelho). Sincroniza sozinho ao abrir, alguns segundos depois de cada mudança e a cada 3 minutos.
 - Funciona offline depois de instalado (service worker).
 - Android (Chrome): menu ⋮ → **Instalar app**.
 - iPad (Safari): Compartilhar → **Adicionar à Tela de Início**.

@@ -391,6 +391,51 @@ button.tile:hover{border-color:var(--line2)}
 .marea b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.15}
 .marea span{font-size:.74rem;color:var(--muted)}
 .anbar .mini.ok2{color:var(--ok);border-color:var(--ok);font-weight:800}
+/* ---------- plano numerado, sorteio de questões e sincronização ---------- */
+.tnum{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--pri);background:var(--pri2);border-radius:6px;padding:1px 7px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+.week .go button.sq{background:var(--pri2)}
+.tqs{margin:8px 0 2px}
+.tqs .mini{color:var(--pri);border-color:color-mix(in srgb,var(--pri) 45%,transparent);font-weight:700}
+.sorteio{background:var(--pri2);border-radius:14px;padding:14px 16px;margin:8px 0 12px}
+.sorteio .sh2 b{display:block;font-size:1.02rem;line-height:1.35;margin-top:2px}
+.sorteio .sp{margin:8px 0 6px;font-size:.9rem;color:var(--muted)}
+.sorteio .sp .num{font-size:1.45rem;color:var(--ink)}
+.sorteio .bar{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.passo .bs{flex-wrap:wrap;justify-content:flex-end}
+#btTema .lb{display:none}
+#btTema{width:40px;padding:0}
+#btSync{flex:1 1 100%;justify-content:flex-start;gap:8px}
+#btSync .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);margin-left:auto;flex:none}
+#btSync.sync-off .dot{display:none}
+#btSync.sync-ok .dot{background:var(--ok)}
+#btSync.sync-pend .dot{background:var(--acc)}
+#btSync.sync-erro .dot{background:var(--bad)}
+#btSync.sync-erro{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+#btSync.sync-rodando .dot{background:var(--acc);animation:pisca 1s ease-in-out infinite}
+#btSync.sync-rodando .ic{animation:pisca 1s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.35}}
+:root.rail #btSync{flex:none;width:40px;padding:0;justify-content:center;position:relative}
+:root.rail #btSync .dot{position:absolute;right:5px;top:5px;margin:0}
+@media (max-width:759px){:root.rail #btSync{flex:1 1 100%;width:auto;padding:0 10px;justify-content:flex-start}:root.rail #btSync .dot{position:static;margin-left:auto}}
+#syncp{position:fixed;inset:0;z-index:45;background:rgba(10,20,15,.42);display:grid;place-items:center;padding:16px}
+#syncp[hidden]{display:none}
+#toast{z-index:50}
+.sbox{position:relative;background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:22px 24px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sbox h2{margin:.2em 0 .4em}
+.sbox .fx{position:absolute;right:12px;top:12px}
+.sbox .btn.go{width:100%}
+.sst{display:flex;gap:10px;align-items:flex-start;background:var(--pri2);border-radius:12px;padding:10px 12px;margin:10px 0}
+.sst i{width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--ok);flex:none}
+.sst.erro i{background:var(--bad)}
+.sst.rodando i{background:var(--acc);animation:pisca 1s ease-in-out infinite}
+.sst b{display:block}
+.sst span{font-size:.84rem;color:var(--muted)}
+.sauto{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin:12px 0 4px;cursor:pointer}
+.sauto input{margin-top:4px;accent-color:var(--pri);width:18px;height:18px;flex:none}
+#syTok{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;margin:4px 0 10px}
+.spass{padding-left:1.2em;font-size:.92rem}
+.spass li{margin:6px 0}
+.sbad{color:var(--bad);font-size:.88rem}
 </style>
 </head>
 <body>
@@ -589,7 +634,7 @@ function atalhos(txt){
   const out=[]; const top=(sig,n)=>{const id=SIG[sig];if(topIdx(id,n)>=0)out.push({l:`📖 Abrir ${sig}${sig==='RLM'?'':'.'} ${n}`,tab:id,top:n})};
   const m=txt.match(/^(Esp|Leg|Port|RLM|Adm)\.?\s+([\d ,e]+):/);
   if(m) m[2].split(/,|\se\s/).map(s=>s.trim()).filter(Boolean).forEach(n=>top(m[1],+n));
-  if(m&&/quest/i.test(txt)) out.push({l:'✍️ Questões',tab:SIG[m[1]],q:1});
+  if(m) out.push({l:'🎲 10 questões',tab:SIG[m[1]],sort:Prog.nums(m[2]),rot:txt});
   if(/Raio-X da banca/.test(txt)) out.push({l:'🎯 Abrir Raio-X da banca',tab:'banca'});
   if(/Revisão de erros/.test(txt)) out.push({l:'🔁 Abrir Revisão de erros',tab:'erros'});
   if(/simulado/i.test(txt)) out.push({l:'⏱️ Abrir Simulado',tab:'simulado'});
@@ -602,6 +647,7 @@ function atalhos(txt){
   return out;
 }
 function irPara(x,sem){
+  if(x.sort){Prog.abre(x.tab,x.sort,x.rot,null,sem);return;}
   state.tab=x.tab; state.filtro=x.f||'todas'; state.tema=x.tema||''; state.pag=1; state.volta=sem; render();
   let alvo=null;
   if(x.top!==undefined){const i=topIdx(x.tab,x.top); const d=app.querySelector(`#topicos details[data-i="${i}"]`); if(d){d.open=true;alvo=d;}}
@@ -615,10 +661,10 @@ function renderPlano(){
     return `<div class="card week ${now?'now':''}" id="sem-${i}">
       <div class="wk-h"><div><div class="kick">Semana ${i+1} · ${fmt(w.ini)} a ${fmt(w.fim)}${now?'<span class="chip-now">ESTA SEMANA</span>':''}</div><h3>${w.foco}</h3></div><div class="wk-n"><b class="num">${n}</b>/${w.tarefas.length}</div></div>
       <div class="bar"><i style="width:${n/w.tarefas.length*100}%"></i></div>
-      ${w.tarefas.map((t,j)=>{const at=atalhos(t);return `<label><input type="checkbox" data-k="${i}_${j}" ${done[i+'_'+j]?'checked':''}> <span>${t}</span></label>`+
-        (at.length?`<div class="go">${at.map((x,k)=>`<button data-go="${i}_${j}_${k}">${x.l}</button>`).join('')}</div>`:'')}).join('')}</div>`}).join('');
+      ${w.tarefas.map((t,j)=>{const at=atalhos(t);return `<label><input type="checkbox" data-k="${i}_${j}" ${done[i+'_'+j]?'checked':''}> <span>${Prog.rotulo(i+'_'+j)}${t}</span></label>`+
+        (at.length?`<div class="go">${at.map((x,k)=>`<button data-go="${i}_${j}_${k}"${x.sort?' class="sq"':''}>${x.l}</button>`).join('')}</div>`:'')}).join('')}</div>`}).join('');
   app.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>{const [i,j,k]=b.dataset.go.split('_').map(Number);irPara(atalhos(PLANO[i].tarefas[j])[k],i)});
-  app.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const d=LS.get('tasks',{});d[c.dataset.k]=c.checked;LS.set('tasks',d);if(c.checked)Vis.dia('t');const y=scrollY;renderPlano();scrollTo(0,y)});
+  app.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{Prog.tarefa(c.dataset.k,c.checked);const y=scrollY;renderPlano();scrollTo(0,y)});
   const atual=PLANO.findIndex(w=>hoje>=w.ini&&hoje<=w.fim);
   const v=state.volta; state.volta=null; const s=document.getElementById('sem-'+(v!=null?v:atual)); if(s) s.scrollIntoView({block:v!=null?'start':'center'});
 }
@@ -632,7 +678,7 @@ function botaoVolta(){
 
 /* ---------- Questões ---------- */
 function qHTML(q,key,num){
-  const r=LS.get('resp',{}), sel=LS.get('sel',{}); const done=key in r;
+  const r=LS.get('resp',{}), sel=LS.get('sel',{}); const done=Prog.ativo()&&state.sorteio.keys.includes(key)?key in state.sorteio.r:key in r;
   return `<div class="q ${done?'done':''}" data-key="${key}"><div class="ink-host" data-ink="q:${key}"><div class="ink-in">
     <div class="en">${num?`<b>${num}.</b> `:''}${q.src?`<span class="tag furb">🏷️ ${esc(q.src)}</span><br>`:''}<span data-hl="q:${key}">${q.q}</span></div>
     ${q.o.map((o,i)=>{let c='';if(done){if(i===q.a)c='right';else if(sel[key]===i)c='wrong';}
@@ -645,7 +691,7 @@ function bindQ(onAnswer){
       if(div.classList.contains('done'))return; const key=div.dataset.key; const q=findQ(key); const i=+b.dataset.i;
       const r=LS.get('resp',{}); r[key]=(i===q.a); LS.set('resp',r);
       const s=LS.get('sel',{}); s[key]=i; LS.set('sel',s);
-      const errs=LS.get('errs',{}); if(i!==q.a) errs[key]=1; LS.set('errs',errs); Vis.conta(i===q.a);
+      const errs=LS.get('errs',{}); if(i!==q.a) errs[key]=1; LS.set('errs',errs); Vis.conta(i===q.a); Prog.resposta(key,i===q.a);
       div.classList.add('done'); div.querySelectorAll('button.op').forEach((x,j)=>{if(j===q.a)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
       if(onAnswer) onAnswer();
     });
@@ -658,12 +704,13 @@ function renderArea(a){
   const reais=a.questoes.filter(q=>q.src&&!q.outra).length, outras=a.questoes.filter(q=>q.outra).length, novas=a.questoes.filter(q=>q.nova).length;
   const filtros=[['todas','Todas ('+a.questoes.length+')'],['furb','🏷️ Reais FURB ('+reais+')']].concat(outras?[['outras','📋 Outras bancas ('+outras+')']]:[],novas?[['novas','🆕 Inéditas ('+novas+')']]:[],[['nao','Não respondidas'],['erradas','Que errei']]);
   const temas=[...new Set(a.questoes.map(q=>q.tema).filter(Boolean))];
+  if(state.filtro==='sorteio'&&!Prog.ativo())state.filtro='todas'; if(Prog.ativo()) filtros.unshift(['sorteio','🎲 Sorteio ('+state.sorteio.keys.length+')']);
   const an=Anot.conta(a.id); if(an.marc) filtros.push(['marc','⭐ Marcadas ('+an.marc+')']); if(an.anot) filtros.push(['anot','📝 Anotadas ('+an.anot+')']);
   app.innerHTML=`
    ${Vis.cabArea(a)}
    <div class="card"><h2>Conteúdo (${a.topicos.length} tópicos)</h2>
      <input type="search" id="busca" placeholder="Buscar no conteúdo desta área (ex.: crase, APP, Koc, outorga)">
-     <div id="topicos">${a.topicos.map((t,i)=>`<details data-i="${i}"><summary>${t.t}</summary><div class="ink-host" data-ink="t:${a.id}:${i}"><div class="ink-in"><div data-hl="t:${a.id}:${i}">${t.html}</div></div></div>${Anot.barTop('t:'+a.id+':'+i)}
+     <div id="topicos">${a.topicos.map((t,i)=>`<details data-i="${i}"><summary>${t.t}</summary><div class="ink-host" data-ink="t:${a.id}:${i}"><div class="ink-in"><div data-hl="t:${a.id}:${i}">${t.html}</div></div></div>${Anot.barTop('t:'+a.id+':'+i)}<div class="tqs"><button class="mini" data-sort="${parseInt(t.t)}">🎲 10 questões deste tópico</button></div>
        <div class="links"><b>Vídeos e links:</b><br>${t.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div></details>`).join('')}</div>
      <div class="links" style="margin-top:12px"><b>Para ir além:</b><br>${a.extras.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div>
    </div>
@@ -671,13 +718,13 @@ function renderArea(a){
      <p class="muted">Estilo FURB: 5 alternativas e uma correta (algumas provas reais de outras bancas têm 4). Clique em uma alternativa para ver o gabarito comentado.</p>
      <div class="filters">${filtros.map(([k,n])=>`<button data-f="${k}" class="${state.filtro===k?'on':''}">${n}</button>`).join('')}</div>
      ${temas.length?`<select id="tema" aria-label="Filtrar por tema"><option value="">Todos os temas</option>${temas.map(t=>`<option ${state.tema===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
-     <p class="muted" id="qinfo"></p>
+     <p class="muted" id="qinfo"></p><div id="sortinfo"></div>
      <div id="qs"></div>
      <button class="btn sec" id="reset">Zerar as respostas desta área</button>
    </div>`;
   const placar=()=>{const s=stats(a.id);document.getElementById('placar').textContent=`— ${s.ac} acertos de ${s.tot} respondidas`};
   const r=LS.get('resp',{}), errs=LS.get('errs',{});
-  const lista=a.questoes.map((q,i)=>({q,key:a.id+'_'+i})).filter(({q,key})=>
+  const lista=Prog.ativo()?state.sorteio.keys.map(key=>({q:findQ(key),key})):a.questoes.map((q,i)=>({q,key:a.id+'_'+i})).filter(({q,key})=>
     (state.filtro==='todas'||(state.filtro==='furb'&&q.src&&!q.outra)||(state.filtro==='outras'&&q.outra)||(state.filtro==='novas'&&q.nova)||(state.filtro==='nao'&&!(key in r))||(state.filtro==='erradas'&&errs[key])||(state.filtro==='marc'&&Anot.marcada(key))||(state.filtro==='anot'&&Anot.anotada(key)))
     &&(!state.tema||q.tema===state.tema));
   const mostra=()=>{const vis=lista.slice(0,state.pag*PAG); let lastBase=null;
@@ -685,7 +732,8 @@ function renderArea(a){
       + (lista.length>vis.length?`<button class="btn" id="mais">Mostrar mais ${Math.min(PAG,lista.length-vis.length)} (faltam ${lista.length-vis.length})</button>`:'') : '<p class="muted">Nenhuma questão neste filtro.</p>';
     document.getElementById('qinfo').textContent=lista.length+' questões neste filtro'+(lista.length>vis.length?' — mostrando '+vis.length:'');
     bindQ(placar); const m=document.getElementById('mais'); if(m) m.onclick=()=>{state.pag++;mostra()};};
-  placar(); mostra(); botaoVolta();
+  placar(); mostra(); Prog.info(); botaoVolta();
+  app.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>Prog.abre(a.id,[+b.dataset.sort],a.topicos[+b.closest('details').dataset.i].t,null,null));
   app.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{state.filtro=b.dataset.f;state.pag=1;renderArea(a)});
   const st=document.getElementById('tema'); if(st) st.onchange=()=>{state.tema=st.value;state.pag=1;renderArea(a)};
   document.getElementById('reset').onclick=()=>{const rr=LS.get('resp',{});Object.keys(rr).forEach(k=>{if(areaOf(k)===a.id)delete rr[k]});LS.set('resp',rr);renderArea(a)};
@@ -754,7 +802,7 @@ function renderSim(){
     app.querySelectorAll('button.op').forEach(b=>b.onclick=()=>{sim.resp[+b.dataset.n]=+b.dataset.i;b.parentElement.querySelectorAll('button.op').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cont()});
     document.getElementById('fin').onclick=()=>{const falt=sim.qs.length-Object.keys(sim.resp).length;
       const btn=document.getElementById('fin'); if(falt>0&&!btn.dataset.ok){btn.dataset.ok=1;btn.textContent='Faltam '+falt+' questões — clique de novo para finalizar';return;}
-      sim.fim=true; sim.tempo=(Date.now()-sim.t0)/1000; const e=LS.get('errs',{}); sim.qs.forEach((k,n)=>{if(sim.resp[n]!==findQ(k).a)e[k]=1}); LS.set('errs',e); {const nr=Object.keys(sim.resp).length; if(nr){Vis.dia('q',nr);Vis.dia('ac',sim.qs.filter((k,n)=>sim.resp[n]===findQ(k).a).length);}} renderSim(); window.scrollTo(0,0)};
+      sim.fim=true; sim.tempo=(Date.now()-sim.t0)/1000; const e=LS.get('errs',{}); sim.qs.forEach((k,n)=>{if(sim.resp[n]!==findQ(k).a)e[k]=1}); LS.set('errs',e); {const nr=Object.keys(sim.resp).length; if(nr){Vis.dia('q',nr);Vis.dia('ac',sim.qs.filter((k,n)=>sim.resp[n]===findQ(k).a).length);}} if(sim.qs.length>=60)Prog.simFeito(); renderSim(); window.scrollTo(0,0)};
     tick(); clearInterval(sim.iv); sim.iv=setInterval(tick,1000);
   } else {
     clearInterval(sim.iv); document.getElementById('timer').textContent='Tempo usado: '+fmtT(sim.tempo||0);
@@ -788,7 +836,7 @@ const Anot = (() => {
     } catch (e) { doLS(); res(); }
   });
   const pend = new Set(); let tmr = 0;
-  function guarda(k) { pend.add(k); clearTimeout(tmr); tmr = setTimeout(flush, 250); }
+  function guarda(k) { if (window.inkMudou) inkMudou(k); pend.add(k); clearTimeout(tmr); tmr = setTimeout(flush, 250); }
   function flush() {
     clearTimeout(tmr); if (!pend.size) return; const ks = [...pend]; pend.clear();
     if (db) { try { const st = db.transaction('ink', 'readwrite').objectStore('ink'); ks.forEach(k => mem[k] ? st.put(mem[k], k) : st.delete(k)); return; } catch (e) {} }
@@ -1111,7 +1159,7 @@ const Anot = (() => {
   function acao(b, a) {
     const k = b.dataset.k, ta = b.querySelector('textarea');
     if (a === 'nota') { if (ta.hidden) { ta.hidden = false; cresce(ta); ta.focus(); } else if (!ta.value.trim()) ta.hidden = true; else ta.focus(); }
-    else if (a === 'ok') { const t = LS.get('topok', {}); if (t[k]) delete t[k]; else { t[k] = 1; Vis.dia('tp'); } LS.set('topok', t); }
+    else if (a === 'ok') { Prog.topico(k, !LS.get('topok', {})[k]); }
     else if (a === 'marc') { const q = b.dataset.q; if (marc[q]) delete marc[q]; else marc[q] = 1; LS.set('marc', marc); }
     else { const h = hostDe(b), sf = h && h._sf; if (!sf) return; const d0 = dados(sf);
       if (a === 'esp') { const d = d0 ? snap(d0) : { w: sf.host.clientWidth, z: zoomAtual(), x: 0, s: [] }; d.x = (d.x || 0) + 260;
@@ -1159,7 +1207,7 @@ const Anot = (() => {
     qtools: q => `<div class="qtools" data-k="q:${q}" data-q="${q}"><button class="mini" data-a="marc">☆ Marcar</button><button class="mini" data-a="nota">📝 Anotar</button><button class="mini" data-a="limpa" hidden>🗑️ Apagar desenhos</button><textarea class="nota" hidden placeholder="Sua anotação sobre esta questão..."></textarea></div>`,
     marcada: k => !!marc[k], anotada, chavesQ, temInk,
     conta: id => { const ks = chavesQ().filter(k => areaOf(k) === id); return { marc: ks.filter(k => marc[k]).length, anot: ks.filter(anotada).length }; },
-    busca: d => { const b = d.querySelector('.anbar'); return [...d.children].filter(c => !c.classList.contains('anbar')).map(c => c.textContent).join(' ') + ' ' + (b && notas[b.dataset.k] || ''); },
+    busca: d => { const b = d.querySelector('.anbar'); return [...d.children].filter(c => !c.classList.contains('anbar') && !c.classList.contains('tqs')).map(c => c.textContent).join(' ') + ' ' + (b && notas[b.dataset.k] || ''); },
     st: () => ({ notas, marc, hls }),
     limpaTmp: () => { Object.keys(tmp).forEach(k => delete tmp[k]); },
     abre(id, i) { this.y = window.scrollY; state.tab = id; state.filtro = 'todas'; state.tema = ''; state.pag = 1; state.volta = 'notas'; render();
@@ -1168,6 +1216,7 @@ const Anot = (() => {
     inkImport(o) { Object.keys(mem).forEach(k => delete mem[k]); Object.assign(mem, o || {});
       if (db) { try { const st = db.transaction('ink', 'readwrite').objectStore('ink'); st.clear(); Object.keys(mem).forEach(k => st.put(mem[k], k)); return; } catch (e) {} }
       LS.set('ink', mem); },
+    atualizaTudo() { document.querySelectorAll('.anbar[data-dec],.qtools[data-dec]').forEach(atualiza); },
     recarrega() { notas = LS.get('notas', {}); marc = LS.get('marc', {}); hls = LS.get('hl', {}); T.dedo = LS.get('dedo', 'auto'); }
   };
 })();
@@ -1482,8 +1531,8 @@ const Vis = (() => {
         <svg class="deco ic" viewBox="0 0 24 24" aria-hidden="true">${P.alvo}</svg><div class="deco2">IMA/SC · 2027</div></div>
       <div class="card"><div class="chd"><div><div class="kick">Próximos passos</div><h2>Por onde começar</h2></div><button class="lnkb" data-ir="plano">Ver plano ${ic('seta')}</button></div>
         ${px.lista.length ? px.lista.map((x, n) => { const at = atalhos(x.t), m = x.t.match(/^(Esp|Leg|Port|RLM|Adm)\b/), wk = PLANO[x.i];
-          return `<div class="passo"><span class="n">${String(n + 1).padStart(2, '0')}</span><div><div class="ar">${m ? SIGN[m[1]] : 'Plano'}</div><div class="t">${x.t}</div><div class="m">Semana ${x.i + 1} · ${fm(wk.ini)} a ${fm(wk.fim)}</div></div>
-            <div class="bs">${at.length ? `<button class="sbtn" data-at="${x.i}_${x.j}">Abrir ${ic('seta')}</button>` : ''}<button class="sbtn ok" data-feito="${x.i}_${x.j}" title="Marcar como feita" aria-label="Marcar como feita">${ic('check')}</button></div></div>`; }).join('')
+          return `<div class="passo"><span class="n">${String(n + 1).padStart(2, '0')}</span><div><div class="ar">${m ? SIGN[m[1]] + (Prog.num(x.i + '_' + x.j) ? ' · Tópico ' + Prog.num(x.i + '_' + x.j) : '') : 'Plano'}</div><div class="t">${x.t}</div><div class="m">Semana ${x.i + 1} · ${fm(wk.ini)} a ${fm(wk.fim)}</div></div>
+            <div class="bs">${at.length && !at[0].sort ? `<button class="sbtn" data-at="${x.i}_${x.j}">Abrir ${ic('seta')}</button>` : ''}${at.some(z => z.sort) ? `<button class="sbtn" data-sq="${x.i}_${x.j}" title="Sortear 10 questões deste assunto">🎲 10 questões</button>` : ''}<button class="sbtn ok" data-feito="${x.i}_${x.j}" title="Marcar como feita" aria-label="Marcar como feita">${ic('check')}</button></div></div>`; }).join('')
           : `<div class="vazio"><div class="vi">${ic('check')}</div><b>Plano em dia!</b>Todas as tarefas até aqui estão marcadas.</div>`}
         ${px.atras ? `<p class="muted" style="font-size:.82rem;margin:.6em 0 0">${ic('flag')} Há ${px.atras} ${px.atras === 1 ? 'tarefa' : 'tarefas'} de semanas anteriores sem marcar — veja no <button class="lnkb" data-ir="plano" style="min-height:0">plano semanal</button>.</p>` : ''}
       </div>
@@ -1529,7 +1578,8 @@ const Vis = (() => {
     pintaFoco();
     app.querySelectorAll('[data-ir]').forEach(b => { b.onclick = () => { state.tab = b.dataset.ir; state.filtro = 'todas'; state.tema = ''; state.pag = 1; state.volta = null; render(); if (state.tab !== 'plano') scrollTo(0, 0); }; });
     app.querySelectorAll('[data-at]').forEach(b => { b.onclick = () => { const [i, j] = b.dataset.at.split('_').map(Number); o.y = scrollY; irPara(atalhos(PLANO[i].tarefas[j])[0], 'inicio'); }; });
-    app.querySelectorAll('[data-feito]').forEach(b => { b.onclick = () => { const d = LS.get('tasks', {}); d[b.dataset.feito] = true; LS.set('tasks', d); dia('t'); const y = scrollY; render(); scrollTo(0, y); toast('Tarefa marcada como feita.'); }; });
+    app.querySelectorAll('[data-feito]').forEach(b => { b.onclick = () => { const n = Prog.tarefa(b.dataset.feito, true); const y = scrollY; render(); scrollTo(0, y); if (!n) toast('Tarefa marcada como feita.'); }; });
+    app.querySelectorAll('[data-sq]').forEach(b => { b.onclick = () => { const ij = b.dataset.sq, [i, j] = ij.split('_').map(Number), z = atalhos(PLANO[i].tarefas[j]).find(x => x.sort); o.y = scrollY; Prog.abre(z.tab, z.sort, z.rot, ij, 'inicio'); }; });
     app.querySelectorAll('[data-top]').forEach(b => { b.onclick = () => { const [id, i] = b.dataset.top.split('|'); abreTop(id, +i); }; });
   }
   function abreTop(id, i) {
@@ -1543,9 +1593,347 @@ const Vis = (() => {
   }
   const toast = (m, ms) => Anot.toast(m, ms);
   pill();
-  const o = { ic, menu, crumb, fecha, dia, conta, render: render_, cabArea, y: 0, pinta };
+  const o = { ic, menu, crumb, fecha, dia, conta, render: render_, cabArea, y: 0, pinta, curto };
   return o;
 })();
+
+/* Tópico de cada questão: pelo tema (questões do banco) ou por palavras-chave (questões originais e provas reais) */
+const QTOP = (() => {
+  const T = {
+    port: {
+      0: [[], /\bFURB\b|banca/i],
+      1: [[], /\btexto\b|trecho|autor|infer|interpreta|resum|compreens|parágrafo|§|depreende|segundo o texto|ideia central|tese/i],
+      2: [[], /gênero|tipo textual|tipos textuais|tipologia|narrativ|dissertativ|injuntiv|descritiv|expositiv|argumentativ/i],
+      3: [['Figuras e funções da linguagem'], /funç(ão|ões) da linguagem|referencial|emotiva|expressiva|conativa|apelativa|fática|metalinguística|poética|figura|metáfora|metonímia|ironia|hipérbole|eufemismo|antítese|catacrese|pleonasmo|prosopopeia|personifica|onomatopeia|gradação/i],
+      4: [['Semântica e conectivos'], /coes|coerên|referen|retoma|anáfor|catáfor|conectiv|conjunç|articulador|operador argumentativo/i],
+      5: [['Ortografia, acentuação e porquês'], /ortograf|acentu|porquê|por que|porque|hífen|grafia|grafad|parônim|homônim/i],
+      6: [['Morfologia e sintaxe'], /morfolog|classe gramatical|classes gramaticais|substantiv|adjetiv|advérbio|pronome|preposiç|tempo verbal|modo verbal|formação de palavras|derivaç|sufixo|prefixo|flexão/i],
+      7: [['Morfologia e sintaxe'], /sintax|sujeito|predicado|objeto direto|objeto indireto|adjunto|complemento nominal|aposto|vocativo|oração subordinada|oraç(ão|ões) coordenada|período composto|predicativo/i],
+      8: [['Concordância verbal', 'Concordância nominal'], /concord/i],
+      9: [['Regência verbal e nominal', 'Crase', 'Colocação pronominal'], /regên|crase|acento grave|colocação pronominal|próclise|ênclise|mesóclise/i],
+      10: [['Pontuação'], /pontua|vírgula|ponto e vírgula|dois-pontos|travess/i],
+      11: [['Semântica e conectivos'], /semântic|sinônim|antônim|polissem|ambigu|reescr|variaç(ão|ões) linguística|denota|conota|paráfrase|sentido/i]
+    },
+    rlm: {
+      0: [[], /\bFURB\b/i],
+      1: [['Valor lógico de proposições compostas'], /proposiç|conectivo|tabela-verdade|tabela verdade|valor lógico|condicional|bicondicional|disjunç|conjunção|tautolog|contradiç/i],
+      2: [['Negação de proposições', 'Equivalências lógicas'], /equival|negaç|negar|negativa/i],
+      3: [['Quantificadores e diagramas'], /argumento|silogis|premissa|conclus|quantificador|diagrama|nenhum|associaç|mente|mentir|verdade/i],
+      4: [['Divisão proporcional e frações', 'Regra de três simples e inversa', 'Regra de três composta', 'MMC e MDC', 'Dose, calda e unidades agrárias', 'Escalas de mapas'], /fraç|razão|proporç|regra de três|divisão proporcional|escala|mmc|mdc|dose|calda|hectare|diretamente|inversamente|partes iguais/i],
+      5: [['Porcentagem e variações sucessivas', 'Porcentagem de área e de produção', 'Juros simples e compostos'], /porcent|%|desconto|lucro|juros|acréscimo|aumento de|preço|custo/i],
+      6: [['Médias'], /média|mediana|moda|gráfico|tabela/i],
+      7: [['Conjuntos e diagramas de Venn', 'Probabilidade', 'Análise combinatória'], /conjunto|venn|probabil|combinaç|arranjo|permuta|maneiras|modos diferentes|sortead|anagrama/i],
+      8: [['Sequências numéricas', 'Calendário e raciocínio temporal'], /sequência|matriz|padrão|calendário|dia da semana|sistema métrico|próximo termo|sucessão/i]
+    },
+    adm: {
+      1: [['CF/88: princípios fundamentais e direitos'], /princípios fundamentais|direitos fundamentais|art\. ?5|fundamentos? da república|dignidade|habeas|mandado de|direitos sociais|nacionalidade/i],
+      2: [['Administração Pública na CF (arts. 37 a 41)'], /art\. ?3[7-9]|art\. ?4[01]|concurso público|estabilidade|acumula|readapta|publicidade|teto|servidor|cargo/i],
+      3: [['Regime jurídico-administrativo e organização administrativa'], /regime jurídico|supremacia|indisponibilidade|legalidade|impessoalidade|moralidade|eficiência|poder (hierárquico|disciplinar|regulamentar|de polícia)|poderes administrativos/i],
+      4: [['Regime jurídico-administrativo e organização administrativa'], /administração (direta|indireta)|autarquia|fundaç|empresa pública|economia mista|desconcentra|descentraliza|órgão/i],
+      5: [['Atos administrativos'], /ato administrativo|atos administrativos|anulaç|revogaç|convalida|motivaç|atributos|presunção de legitimidade|autoexecutoriedade|imperatividade/i],
+      6: [['Processo administrativo: Lei 9.784/1999'], /9\.784|processo administrativo|recurso administrativo|impedimento|suspeição/i],
+      7: [['Orçamento público'], /orçament|\bppa\b|\bldo\b|\bloa\b|receita|despesa|crédito/i],
+      8: [['LAI: Lei 12.527/2011'], /12\.527|acesso à informação|transparência|\blai\b|sigilo|informação classificada/i],
+      9: [['Improbidade administrativa: Lei 8.429/1992'], /improbidade|8\.429/i],
+      10: [['LGPD: Lei 13.709/2018'], /lgpd|13\.709|dados pessoais|titular|controlador|\banpd\b/i],
+      11: [['Ética, integridade e governo digital'], /inteligência artificial|governo digital|automaç|algorit|14\.129|digital/i],
+      12: [['Ética, integridade e governo digital'], /ética|integridade|relações humanas|conduta|atendimento|assédio|servidor/i]
+    },
+    leg: {
+      1: [['CF/88: art. 225 e competências ambientais'], /art\. ?225|competência (comum|privativa|concorrente)|art\. ?2[34]\b|constituiç/i],
+      2: [['LC 140/2011: cooperação e licenciamento'], /140\/2011|lc 140|complementar (n\.?º )?140|cooperaç|supletiva|subsidiária/i],
+      3: [['PNMA: Lei 6.938/1981 e SISNAMA'], /6\.938|pnma|sisnama|política nacional do meio ambiente|poluidor|cadastro técnico federal|conama/i],
+      4: [['Lei 15.190/2025: Lei Geral do Licenciamento', 'EIA/RIMA: Resoluções CONAMA 01/1986 e 237/1997', 'CONSEMA 250/2024: licenciamento em SC'], /licenciamento|licença|15\.190|\beia\b|\brima\b|237\/1997|01\/1986|consema|impacto ambiental/i],
+      5: [['Lei 9.605/1998: crimes ambientais', 'Decreto 6.514/2008: infrações administrativas'], /9\.605|crime|6\.514|infraç|multa|sanç|penal|embargo|apreens/i],
+      6: [['Código Florestal: APP', 'Código Florestal: Reserva Legal, CAR e regularização'], /12\.651|código florestal|\bapp\b|preservação permanente|reserva legal|\bcar\b|cadastro ambiental rural|\bpra\b|\bcra\b|consolidad|61-a|nascente|topo de morro|restinga|manguez/i],
+      7: [['SNUC: Lei 9.985/2000'], /9\.985|snuc|unidades? de conservação|parque nacional|reserva biológica|estação ecológica|\bapa\b|rppn|zona de amortecimento|compensação ambiental|proteção integral|uso sustentável/i],
+      8: [['Mata Atlântica: Lei 11.428/2006'], /11\.428|mata atlântica|vegetação primária|estágio (inicial|médio|avançado)/i],
+      9: [['PNRS: Lei 12.305/2010'], /12\.305|resíduo|pnrs|logística reversa|rejeito|aterro|reciclag/i],
+      10: [['PNRH: Lei 9.433/1997 e SC'], /9\.433|recursos hídricos|pnrh|outorga|comitê|bacia hidrográfica|agência de água|cobrança pelo uso|enquadramento|9\.748/i],
+      11: [['Santa Catarina: Código Ambiental e IMA', 'PSA: Lei 14.119/2021'], /14\.675|código estadual|código ambiental (de santa catarina|catarinense|estadual)|17\.354|\bima\b|santa catarina|catarinense|fatma|14\.119|pagamento por serviços ambientais/i]
+    },
+    esp: {
+      1: [['AIA, licenciamento na prática e inventário florestal'], /\baia\b|avaliação de impacto|impacto ambiental|leopold|check-?list|medidas (mitigadoras|compensatórias)|supressão|inventário florestal|parcelas?\b|\bdap\b|volume de madeira|licenciamento/i],
+      2: [['Solos I: gênese, intemperismo e morfologia'], /gênese|intemperismo|pedogên|fatores de formação|material de origem|horizonte|morfologia do solo|perfil do solo|podzoliz|lateriz|ferraliz|argiluvia|gleiza|calcifica|salinizaç/i],
+      3: [['Solos II: SiBCS'], /sibcs|argissolo|latossolo|cambissolo|neossolo|nitossolo|gleissolo|espodossolo|planossolo|plintossolo|vertissolo|chernossolo|luvissolo|organossolo|horizonte diagnóstico|b textural|b latossólico|classificação de solos/i],
+      4: [['Solos III: física do solo', 'Solos IV: química e fertilidade'], /mineralog|caulinita|esmectita|vermiculita|ilita|gibbsita|densidade do solo|densidade de partícula|porosidade|umidade|textura|estrutura do solo|\bctc\b|v%|saturação por bases|calagem|calcário|gesso|nutriente|nitrogênio|fósforo|potássio|micronutriente|fertilidade|aduba|\bph\b|alumínio|matéria orgânica|móvel|imóvel/i],
+      5: [['Aptidão agrícola, capacidade de uso e degradação'], /aptidão|capacidade de uso|classes? de capacidade|degradação do solo|compacta|desertifica/i],
+      6: [['Erosão, práticas conservacionistas e USLE', 'Bacias hidrográficas, hidrologia e poluição difusa'], /erosão|erosiv|usle|eups|conservacionista|conservação do solo|terraço|plantio direto|curvas? de nível|poluição difusa|bacia|escoamento|microbacia|sediment/i],
+      7: [['RAD e PRAD'], /recuperação de áreas degradadas|recuperação ambiental|\brad\b|prad|restauraç|sucessão|pioneir|nucleaç|regeneraç|bioengenharia|secundárias|clímax|ecofisiológic/i],
+      8: [['Geoprocessamento, cartografia e topografia'], /cartograf|\butm\b|sirgas|datum|coordenad|escala|\bsig\b|geoprocess|sensoriamento|imagem|ndvi|satélite|\bgps\b|gnss|topograf|levantamento|mapbiomas|prodes|deter|georreferenc|azimute/i],
+      9: [['Agrotóxicos: comportamento ambiental e toxicologia'], /dt50|\bkoc\b|\bgus\b|meia-vida|lixivia|volatiliz|adsorç|toxicolog|ecotoxicolog|dl50|cl50|classificação toxicológica|reclassificação toxicológica|carência|reentrada|\bepi\b|persistência|bioacumul|periculosidade/i],
+      10: [['Manejo Integrado de Pragas', 'Doenças de plantas', 'Plantas daninhas e herbicidas'], /\bmip\b|manejo integrado|controle biológico|praga|inimigo natural|predador|parasitoide|nível de (dano|controle)|doença|fungo|bactéria|vírus|patógeno|daninha|herbicida|plantas invasoras|seletivo/i],
+      11: [['Efluentes rurais, qualidade da água e eutrofização'], /efluente|dejeto|suín|\bdbo\b|\bdqo\b|conama 430|357\/2005|eutrofiz|lagoa|biodigestor|qualidade da água|coliform|oxigênio dissolvido/i],
+      12: [['Agroecologia, orgânicos, SAF e ILPF'], /agroecolog|orgânic|\bsaf\b|agroflorest|ilpf|integração lavoura|adubação verde|\bpsa\b|pagamento por serviços|biodinâmic|policultivo|consórcio|rotação de culturas|pastoreio|leguminosa|forrage|pastage|gramínea/i],
+      13: [['Atividades técnicas: projetos, laudos, perícias, vistorias e fiscalização'], /laudo|perícia|perito|vistoria|parecer|viabilidade|\bvpl\b|\btir\b|payback|projeto|anotação de responsabilidade|\bcrea\b|autuaç|auto de infração|condicionante|fiscaliz/i],
+      14: [['Lei 14.785/2023: agrotóxicos'], /14\.785|registro de agrotóxico|receituário|receita agronômica|produto genérico|embalage|tríplice lavagem|legislação vigente dos agrotóxicos|comercialização de agrotóxicos/i]
+    }
+  };
+  const cache = {};
+  const limpa = s => String(s || '').replace(/<[^>]+>/g, ' ');
+  function mapa(id) {
+    if (cache[id]) return cache[id];
+    const a = DB.areas[id], tab = T[id] || {}, m = {}, nums = Object.keys(tab).map(Number);
+    nums.forEach(n => { m[n] = []; });
+    a.questoes.forEach((q, i) => {
+      const pelos = nums.filter(n => tab[n][0].includes(q.tema));
+      let alvo = pelos;
+      if (!alvo.length) {
+        const en = limpa(q.q), resto = q.o.map(limpa).join(' ') + ' ' + limpa(q.e); let best = 0;
+        const conta = (t, rx) => (t.match(new RegExp(rx.source, 'gi')) || []).length;
+        nums.forEach(n => { const rx = tab[n][1]; const c = 3 * conta(en, rx) + conta(resto, rx) + (id === 'port' && n === 1 && q.base ? 4 : 0) + (n === 0 && q.src && !q.outra ? 6 : 0);
+          if (c > best) { best = c; alvo = [n]; } else if (c && c === best) alvo.push(n); });
+      }
+      alvo.forEach(n => m[n].push(id + '_' + i));
+    });
+    return (cache[id] = m);
+  }
+  return { mapa, chaves: (id, ns) => [...new Set(ns.flatMap(n => (mapa(id)[n] || [])))] };
+})();
+
+/* ---------- Plano ligado ao conteúdo: numeração, sorteio de 10 questões e progresso automático ---------- */
+const Prog = (() => {
+  const RX = /^(Esp|Leg|Port|RLM|Adm)\.?\s+([\d ,e]+):/;
+  const nums = s => s.split(/,|\se\s/).map(x => +x.trim()).filter(x => !isNaN(x));
+  const TT = {}, TOPT = {}, NUM = {};   /* tarefa → tópicos, tópico → tarefas, tarefa → nº na semana */
+  PLANO.forEach((w, i) => { let n = 0; w.tarefas.forEach((t, j) => { const m = t.match(RX); if (!m) return; const ij = i + '_' + j; NUM[ij] = ++n;
+    const id = SIG[m[1]]; TT[ij] = { id, nums: nums(m[2]), ks: [] };
+    nums(m[2]).forEach(x => { const ix = topIdx(id, x); if (ix < 0) return; const k = 't:' + id + ':' + ix; TT[ij].ks.push(k); (TOPT[k] = TOPT[k] || []).push(ij); }); }); });
+  const fm = s => s.slice(8, 10) + '/' + s.slice(5, 7);
+  const nomeT = ij => { const [i] = ij.split('_').map(Number); return 'Semana ' + (i + 1) + (NUM[ij] ? ' · Tópico ' + NUM[ij] : ''); };
+
+  /* ----- progresso: tópico concluído ↔ tarefa do plano ----- */
+  function topico(k, on, quieto) {
+    const t = LS.get('topok', {}); if (!!t[k] === !!on) return [];
+    if (on) { t[k] = 1; Vis.dia('tp'); } else delete t[k]; LS.set('topok', t);
+    const d = LS.get('tasks', {}), mud = [];
+    (TOPT[k] || []).forEach(ij => { const tudo = TT[ij].ks.every(x => t[x]); const v = on ? tudo : false; if (!!d[ij] !== v) { d[ij] = v; mud.push(ij); if (v) Vis.dia('t'); } });
+    if (mud.length) { LS.set('tasks', d); Anot.atualizaTudo(); if (!quieto) Anot.toast((on ? '✓ Plano atualizado: ' : 'Plano atualizado: desmarcada a ') + mud.map(nomeT).join(', ') + '.'); }
+    return mud;
+  }
+  function tarefa(ij, on) {
+    const d = LS.get('tasks', {}); if (!!d[ij] === !!on) return; d[ij] = !!on; LS.set('tasks', d); if (on) Vis.dia('t');
+    const t = LS.get('topok', {}), mud = [];
+    (TT[ij] ? TT[ij].ks : []).forEach(k => { if (!!t[k] !== !!on) { if (on) { t[k] = 1; Vis.dia('tp'); } else delete t[k]; mud.push(k); } });
+    if (!mud.length) return 0; LS.set('topok', t); Anot.atualizaTudo(); { Anot.toast((on ? '✓ ' : '') + (mud.length === 1 ? 'Tópico ' : 'Tópicos ') + mud.map(k => { const [, id, ix] = k.split(':'); return DB.areas[id].topicos[+ix].t.split(' ')[0].replace('.', '') + ' de ' + Vis.curto(DB.areas[id]); }).join(', ') + (on ? ' marcado' + (mud.length > 1 ? 's' : '') + ' como concluído' + (mud.length > 1 ? 's' : '') + '.' : ' desmarcado' + (mud.length > 1 ? 's' : '') + '.')); }
+    return mud.length;
+  }
+  function simFeito() {
+    const d = LS.get('tasks', {}); let alvo = null;
+    PLANO.forEach((w, i) => w.tarefas.forEach((t, j) => { if (!alvo && /simulado completo/i.test(t) && !d[i + '_' + j]) alvo = i + '_' + j; }));
+    if (alvo) { d[alvo] = true; LS.set('tasks', d); Vis.dia('t'); setTimeout(() => Anot.toast('✓ Plano atualizado: tarefa de simulado completo da semana ' + (+alvo.split('_')[0] + 1) + ' marcada.', 6000), 300); }
+  }
+  /* uma vez: alinha o que já foi marcado antes desta versão */
+  if (!LS.get('prog1', 0)) {
+    const d = LS.get('tasks', {}), t = LS.get('topok', {});
+    Object.keys(TT).forEach(ij => { if (d[ij]) TT[ij].ks.forEach(k => { t[k] = 1; }); });
+    Object.keys(TT).forEach(ij => { if (TT[ij].ks.length && TT[ij].ks.every(k => t[k])) d[ij] = true; });
+    LS.set('topok', t); LS.set('tasks', d); LS.set('prog1', 1);
+  }
+
+  /* ----- sorteio de 10 questões de um assunto ----- */
+  const VIZ = { port: { 0: [1], 1: [0, 11], 2: [1], 4: [11, 1] }, rlm: { 0: [4, 5] } };
+  function sorteia(id, ns, fora) {
+    const r = LS.get('resp', {}), e = LS.get('errs', {}), emb = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+    let pool = QTOP.chaves(id, ns), viz = 0;
+    if (pool.length < 10) { const extra = QTOP.chaves(id, ns.flatMap(n => (VIZ[id] || {})[n] || [])).filter(k => !pool.includes(k)); viz = Math.min(extra.length, 10 - pool.length); pool = pool.concat(emb(extra).slice(0, viz)); }
+    if (!pool.length) pool = DB.areas[id].questoes.map((_, i) => id + '_' + i);
+    const ordem = c => emb(c.filter(k => !(k in r))).concat(emb(c.filter(k => k in r && e[k])), emb(c.filter(k => k in r && !e[k])));
+    const novos = pool.filter(k => !(fora || []).includes(k)); let ks = ordem(novos).slice(0, 10);
+    if (ks.length < 10) ks = ks.concat(ordem(pool.filter(k => !ks.includes(k))).slice(0, 10 - ks.length));
+    return { ks, viz, total: pool.length - viz };
+  }
+  function abre(id, ns, rot, ij, volta) {
+    const s = sorteia(id, ns, state.sorteio && state.sorteio.id === id && String(state.sorteio.ns) === String(ns) ? state.sorteio.keys : []);
+    state.sorteio = { id, ns, rot, ij, keys: s.ks, viz: s.viz, total: s.total, r: {}, fim: false };
+    if (volta !== undefined) { state.tab = id; state.volta = volta; }
+    state.filtro = 'sorteio'; state.tema = ''; state.pag = 1; render();
+    setTimeout(() => { const q = document.getElementById('questoes'); if (q) { q.scrollIntoView({ block: 'start' }); scrollBy(0, -(document.querySelector('.voltar') ? 120 : 70)); } }, 30);
+  }
+  const ativo = () => state.filtro === 'sorteio' && state.sorteio && state.tab === state.sorteio.id;
+  function info() {
+    const el = document.getElementById('sortinfo'); if (!el) return; if (!ativo()) { el.innerHTML = ''; return; }
+    const S = state.sorteio, n = Object.keys(S.r).length, ac = Object.values(S.r).filter(Boolean).length, tot = S.keys.length;
+    el.innerHTML = `<div class="sorteio"><div class="sh2"><span class="kick">Sorteio · ${tot} questões</span><b>${esc(S.rot)}</b></div>
+      <div class="sp"><span class="num">${n}</span>/${tot} respondidas · <span class="num">${ac}</span> ${ac === 1 ? 'acerto' : 'acertos'}${S.fim ? (ac >= Math.ceil(tot / 2) ? ' — <b style="color:var(--ok)">mandou bem!</b>' : ' — <b style="color:var(--bad)">abaixo de 50%</b>') : ''}</div>
+      <div class="bar"><i style="width:${n / tot * 100}%"></i></div>
+      <p class="muted" style="font-size:.8rem;margin:.5em 0">${S.total < tot ? `Este assunto tem ${S.total} ${S.total === 1 ? 'questão' : 'questões'} no banco${S.viz ? `; completei com ${S.viz} de assuntos próximos` : ''}. ` : ''}As não respondidas vêm primeiro; depois, as que você errou. Com 50% ou mais de acertos, o tópico é marcado como concluído e a tarefa do plano também.</p>
+      <button class="btn sec" id="resort">🎲 Sortear outras ${tot}</button></div>`;
+    document.getElementById('resort').onclick = () => abre(S.id, S.ns, S.rot, S.ij);
+  }
+  function resposta(key, certo) {
+    if (!ativo()) return; const S = state.sorteio; if (!S.keys.includes(key)) return; S.r[key] = certo;
+    if (!S.fim && Object.keys(S.r).length >= S.keys.length) {
+      S.fim = true; const ac = Object.values(S.r).filter(Boolean).length, tot = S.keys.length;
+      if (ac >= Math.ceil(tot / 2)) { const ks = S.ns.map(n => topIdx(S.id, n)).filter(ix => ix >= 0).map(ix => 't:' + S.id + ':' + ix);
+        const ja = ks.every(k => LS.get('topok', {})[k]); ks.forEach(k => topico(k, true, true));
+        Anot.toast(`${ac}/${tot} acertos! ` + (ja ? 'Tópico já estava concluído.' : `${ks.length > 1 ? 'Tópicos marcados' : 'Tópico marcado'} como concluído${ks.length > 1 ? 's' : ''}` + (S.ij || ks.some(k => Prog.tarefasDe(k).length) ? ' e plano semanal atualizado.' : '.')), 7000);
+        Anot.atualizaTudo();
+      } else Anot.toast(`${ac}/${tot} acertos: abaixo de 50%. Releia o resumo do tópico e sorteie outras ${tot}.`, 7000);
+    }
+    info();
+  }
+  return { RX, nums, NUM, TT, num: ij => NUM[ij] || 0, rotulo: ij => NUM[ij] ? `<b class="tnum">Tópico ${NUM[ij]}</b> ` : '', tarefasDe: k => TOPT[k] || [],
+    topico, tarefa, simFeito, abre, info, resposta, ativo };
+})();
+
+/* ---------- Sincronização entre aparelhos (gist secreto na conta do GitHub do usuário) ---------- */
+const Sync = (() => {
+  const OBJ = ['tasks', 'resp', 'sel', 'errs', 'notas', 'marc', 'hl', 'topok'];
+  const ARQ = 'estudos-ima-progresso.json', API = 'https://api.github.com';
+  let cfg = LS.get('sync', null), mesclando = false, rodando = null, timer = 0, sujo = false, estado = cfg ? 'ok' : 'off', msg = '';
+  const salvaCfg = () => LS.set('sync', cfg);
+  /* carimbo de tempo por item: assim uma tarefa desmarcada ou uma anotação apagada também se propaga */
+  const _set = LS.set;
+  LS.set = function (k, v) {
+    if (!mesclando && OBJ.includes(k)) {
+      let old = {}; try { old = JSON.parse(localStorage.getItem('ima2_' + k) || '{}') || {}; } catch (e) {}
+      const nv = v || {}, mt = LS.get('mt', {}), m = mt[k] = mt[k] || {}, now = Date.now(); let ch = false;
+      new Set([...Object.keys(old), ...Object.keys(nv)]).forEach(e => { if (JSON.stringify(old[e]) !== JSON.stringify(nv[e])) { m[e] = now; ch = true; } });
+      if (ch) { _set('mt', mt); _set(k, v); agenda(); return; }
+    } else if (!mesclando && (k === 'sess' || k === 'dia')) agenda();
+    _set(k, v);
+  };
+  window.inkMudou = k => { if (mesclando) return; const mt = LS.get('mt', {}); (mt.ink = mt.ink || {})[k] = Date.now(); _set('mt', mt); agenda(); };
+
+  function aparelho() { const u = navigator.userAgent; return /iPad|Macintosh.*Mobile/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Celular Android' : 'Tablet Android') : 'Computador'; }
+  function local() { const d = {}; OBJ.forEach(k => { d[k] = LS.get(k, {}) || {}; }); return { dados: d, sess: LS.get('sess', []) || [], dia: LS.get('dia', {}) || {}, ink: Anot.inkAll(), mt: LS.get('mt', {}) || {} }; }
+  function junta(A, B, mA, mB) {
+    const o = {}, m = {};
+    new Set([...Object.keys(A), ...Object.keys(B), ...Object.keys(mA), ...Object.keys(mB)]).forEach(e => {
+      const ta = mA[e] || 0, tb = mB[e] || 0, w = ta > tb ? A : tb > ta ? B : (e in A ? A : B);
+      if (w[e] !== undefined && w[e] !== null) o[e] = w[e]; if (ta || tb) m[e] = Math.max(ta, tb); });
+    return [o, m];
+  }
+  function mescla(L, R) {
+    const out = { dados: {}, mt: {} };
+    OBJ.forEach(k => { const [o, m] = junta(L.dados[k] || {}, (R.dados || {})[k] || {}, L.mt[k] || {}, (R.mt || {})[k] || {}); out.dados[k] = o; out.mt[k] = m; });
+    const [ink, mi] = junta(L.ink || {}, R.ink || {}, L.mt.ink || {}, (R.mt || {}).ink || {}); out.ink = ink; out.mt.ink = mi;
+    const ss = {}; (L.sess || []).concat(R.sess || []).forEach(s => { ss[s.h] = s; }); out.sess = Object.values(ss).sort((a, b) => a.h - b.h).slice(-300);
+    out.dia = JSON.parse(JSON.stringify(L.dia || {})); Object.entries(R.dia || {}).forEach(([d, v]) => { const x = out.dia[d] = out.dia[d] || {}; Object.entries(v).forEach(([f, n]) => { x[f] = Math.max(x[f] || 0, n || 0); }); });
+    return out;
+  }
+  async function api(path, op) {
+    const r = await fetch(API + path, Object.assign({ cache: 'no-store', headers: { Authorization: 'Bearer ' + cfg.tok, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } }, op || {}));
+    if (r.status === 401) throw Object.assign(new Error('chave'), { tipo: 'chave' });
+    if (r.status === 403 || r.status === 429) throw Object.assign(new Error('limite'), { tipo: r.headers.get('x-ratelimit-remaining') === '0' ? 'limite' : 'perm' });
+    if (r.status === 404) throw Object.assign(new Error('404'), { tipo: '404' });
+    if (!r.ok) throw Object.assign(new Error('http ' + r.status), { tipo: 'rede' });
+    return r.json();
+  }
+  async function conteudo(g) { const f = g.files && g.files[ARQ]; if (!f) return null; if (f.truncated && f.raw_url) { const r = await fetch(f.raw_url, { cache: 'no-store' }); return r.json(); } return JSON.parse(f.content || 'null'); }
+  const pacote = M => JSON.stringify({ app: 'estudos-ima', v: 1, em: Date.now(), por: aparelho(), dados: M.dados, mt: M.mt, sess: M.sess, dia: M.dia, ink: M.ink });
+  async function acha() {
+    for (let p = 1; p <= 5; p++) { const l = await api('/gists?per_page=100&page=' + p); const g = l.find(x => x.files && x.files[ARQ]); if (g) return g.id; if (l.length < 100) break; }
+    const g = await api('/gists', { method: 'POST', body: JSON.stringify({ description: 'Progresso do app Estudos IMA/SC (sincronização entre aparelhos)', public: false, files: { [ARQ]: { content: pacote(local()) } } }) });
+    return g.id;
+  }
+  function aplica(M, L) {
+    let mudou = false; mesclando = true;
+    try {
+      OBJ.forEach(k => { if (JSON.stringify(M.dados[k]) !== JSON.stringify(L.dados[k])) { _set(k, M.dados[k]); mudou = true; } });
+      _set('mt', M.mt);
+      if (JSON.stringify(M.sess) !== JSON.stringify(L.sess)) { _set('sess', M.sess); mudou = true; }
+      if (JSON.stringify(M.dia) !== JSON.stringify(L.dia)) { _set('dia', M.dia); mudou = true; }
+      if (JSON.stringify(M.ink) !== JSON.stringify(L.ink)) { Anot.inkImport(M.ink); mudou = true; }
+    } finally { mesclando = false; }
+    if (mudou) { Anot.recarrega(); redesenha(); }
+    return mudou;
+  }
+  let adiado = false;
+  function redesenha() {
+    const ocupado = document.body.classList.contains('inkmode') || (document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName) && !document.getElementById('syncp').contains(document.activeElement)) || state.tab === 'simulado';
+    if (ocupado) { adiado = true; return; }
+    adiado = false; const y = scrollY, abertos = [...document.querySelectorAll('#topicos details[open]')].map(d => d.dataset.i);
+    render(); abertos.forEach(i => { const d = document.querySelector(`#topicos details[data-i="${i}"]`); if (d) d.open = true; }); scrollTo(0, y);
+  }
+  async function sincroniza(manual) {
+    if (!cfg || !cfg.tok) { if (manual) painel(true); return; }
+    if (rodando) return rodando;
+    if (!manual && document.body.classList.contains('inkmode')) { agenda(30000); return; }
+    if (!navigator.onLine) { estado = 'erro'; msg = 'Sem internet: sincroniza quando a conexão voltar.'; pinta(); return; }
+    estado = 'rodando'; pinta(); clearTimeout(timer); sujo = false;
+    rodando = (async () => {
+      try {
+        if (!cfg.id) { cfg.id = await acha(); salvaCfg(); }
+        let g; try { g = await api('/gists/' + cfg.id); } catch (e) { if (e.tipo === '404') { cfg.id = await acha(); salvaCfg(); g = await api('/gists/' + cfg.id); } else throw e; }
+        const R = (await conteudo(g)) || {}, L = local(), M = mescla(L, R);
+        const recebeu = aplica(M, L);
+        const igual = ['dados', 'mt', 'sess', 'dia', 'ink'].every(k => JSON.stringify(M[k]) === JSON.stringify(R[k]));
+        if (!igual) await api('/gists/' + cfg.id, { method: 'PATCH', body: JSON.stringify({ files: { [ARQ]: { content: pacote(M) } } }) });
+        cfg.last = Date.now(); cfg.de = R.por || ''; salvaCfg(); estado = 'ok'; msg = '';
+        if (manual) Anot.toast(recebeu ? '☁️ Sincronizado: chegaram novidades de outro aparelho.' : '☁️ Sincronizado: tudo em dia.');
+        else if (recebeu) Anot.toast('☁️ Progresso atualizado com o de outro aparelho.');
+      } catch (e) {
+        estado = 'erro';
+        msg = e.tipo === 'chave' ? 'A chave foi recusada (vencida, apagada ou sem permissão de gist). Crie outra e conecte de novo.'
+          : e.tipo === 'perm' ? 'A chave não tem permissão para gists. Crie outra marcando "gist".'
+          : e.tipo === 'limite' ? 'Muitas sincronizações em pouco tempo; tento de novo em alguns minutos.'
+          : 'Não consegui falar com o GitHub agora. Tento de novo depois.';
+        if (manual) Anot.toast('☁️ ' + msg, 7000);
+        if (e.tipo !== 'chave' && e.tipo !== 'perm') agenda(120000);
+      } finally { rodando = null; pinta(); }
+    })();
+    return rodando;
+  }
+  function agenda(ms) { if (!cfg || mesclando) return; sujo = true; clearTimeout(timer); timer = setTimeout(() => sincroniza(false), ms || 8000); if (estado === 'ok') pinta(); }
+  async function conecta(tok) {
+    cfg = { tok: tok.trim(), auto: true, dev: aparelho() }; estado = 'rodando'; msg = ''; pinta();
+    try { const u = await api('/user'); cfg.login = u.login; salvaCfg(); await sincroniza(true); }
+    catch (e) { const m = e.tipo === 'chave' ? 'Chave inválida. Confira se copiou inteira (começa com ghp_ ou github_pat_).' : 'Não consegui conectar ao GitHub. Confira a internet e tente de novo.'; cfg = null; LS.set('sync', null); estado = 'off'; msg = m; pinta(); Anot.toast('☁️ ' + m, 7000); }
+  }
+  function desconecta() { cfg = null; LS.set('sync', null); estado = 'off'; msg = ''; pinta(); Anot.toast('Este aparelho deixou de sincronizar. O progresso continua salvo nele.'); }
+
+  /* ----- interface: botão no menu lateral e painel ----- */
+  const ICO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 1 1 1-8.9A5.5 5.5 0 0 1 18.6 11 3.8 3.8 0 0 1 17.5 18.5z"/><path d="M12 16.5v-5M9.8 13.6 12 11.4l2.2 2.2"/></svg>';
+  const bt = document.createElement('button'); bt.className = 'ibtn'; bt.id = 'btSync'; bt.title = 'Sincronizar o progresso entre aparelhos';
+  const foot = document.querySelector('#side .sfoot'); foot.insertBefore(bt, foot.firstChild);
+  bt.onclick = () => { if (cfg) sincroniza(true); painel(true); };
+  const pn = document.createElement('div'); pn.id = 'syncp'; pn.hidden = true; pn.setAttribute('role', 'dialog'); pn.setAttribute('aria-label', 'Sincronizar entre aparelhos'); document.body.appendChild(pn);
+  pn.onclick = e => { if (e.target === pn) painel(false); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pn.hidden) painel(false); });
+  const quando = t => { if (!t) return 'nunca'; const d = new Date(t), h = String(d.getHours()).padStart(2, '0') + 'h' + String(d.getMinutes()).padStart(2, '0'); return (localISO(d) === localISO(new Date()) ? 'hoje, ' : d.toLocaleDateString('pt-BR') + ', ') + h; };
+  function painel(abrir) { if (abrir !== undefined) pn.hidden = !abrir; if (!pn.hidden) conteudoPainel(); }
+  function conteudoPainel() {
+    const on = !!cfg;
+    pn.innerHTML = `<div class="sbox"><button class="ibtn sq fx" aria-label="Fechar">✕</button>
+      <div class="kick">Progresso em todos os aparelhos</div><h2>☁️ Sincronizar</h2>
+      ${on ? `<div class="sst ${estado}"><i></i><div><b>${estado === 'rodando' ? 'Sincronizando…' : estado === 'erro' ? 'Não sincronizou' : sujo ? 'Mudanças a enviar' : 'Tudo sincronizado'}</b>
+          <span>${estado === 'erro' ? esc(msg) : 'Última vez: ' + quando(cfg.last) + (cfg.de && cfg.de !== aparelho() ? ' · dados vindos também do ' + esc(cfg.de) : '')}</span></div></div>
+        <p class="muted" style="font-size:.86rem">Conta do GitHub: <b>${esc(cfg.login || '')}</b> · Este aparelho: <b>${esc(aparelho())}</b></p>
+        <button class="btn go" id="syAgora" ${estado === 'rodando' ? 'disabled' : ''}>🔄 Sincronizar agora</button>
+        <label class="sauto"><input type="checkbox" id="syAuto" ${cfg.auto !== false ? 'checked' : ''}> Sincronizar sozinho (ao abrir o app, depois de cada mudança e ao voltar para ele)</label>
+        <p class="muted" style="font-size:.8rem">Vai junto: tarefas do plano, tópicos concluídos, respostas, erros, ⭐, anotações, marca-texto, desenhos e sessões de foco. Fica só neste aparelho: tamanho da letra, tema e a chave.</p>
+        <p style="display:flex;gap:8px;flex-wrap:wrap">${cfg.id ? `<a class="sbtn" href="https://gist.github.com/${esc(cfg.login || '')}/${esc(cfg.id)}" target="_blank" rel="noopener">Ver no GitHub</a>` : ''}<button class="sbtn" id="sySai">Desconectar este aparelho</button></p>`
+      : `<p>Deixe o progresso igual no tablet, no celular e no computador, sem exportar arquivo. Os dados ficam num <b>gist secreto</b> da sua conta do GitHub.</p>
+        <ol class="spass"><li>Abra <a href="https://github.com/settings/tokens/new?scopes=gist&description=Estudos%20IMA%20-%20sincronizar" target="_blank" rel="noopener"><b>este link</b></a> (já vem com a permissão certa: só <b>gist</b>). Em <i>Expiration</i>, escolha <b>No expiration</b> ou uma data depois da prova, e toque em <b>Generate token</b>.</li>
+          <li>Copie a chave (começa com <code>ghp_</code>) e cole aqui:</li></ol>
+        <input type="password" id="syTok" placeholder="ghp_…" autocomplete="off" spellcheck="false">
+        <button class="btn go" id="syCon" ${estado === 'rodando' ? 'disabled' : ''}>${estado === 'rodando' ? 'Conectando…' : 'Conectar este aparelho'}</button>
+        ${msg ? `<p class="sbad">${esc(msg)}</p>` : ''}
+        <p class="muted" style="font-size:.8rem">3. Nos outros aparelhos, abra o app e cole <b>a mesma chave</b>. Na primeira vez, o progresso de cada aparelho é somado. A chave fica salva só no aparelho e não vai no arquivo de backup.</p>`}
+    </div>`;
+    pn.querySelector('.fx').onclick = () => painel(false);
+    const q = id => pn.querySelector('#' + id);
+    if (on) { q('syAgora').onclick = () => sincroniza(true); q('syAuto').onchange = e => { cfg.auto = e.target.checked; salvaCfg(); if (cfg.auto) sincroniza(false); }; q('sySai').onclick = () => { if (confirm('Desconectar este aparelho? O progresso continua salvo nele, mas deixa de sincronizar.')) desconecta(); }; }
+    else { const go = () => { const v = q('syTok').value; if (v.trim().length < 20) { msg = 'Cole a chave inteira.'; conteudoPainel(); return; } conecta(v); }; q('syCon').onclick = go; q('syTok').onkeydown = e => { if (e.key === 'Enter') go(); }; }
+  }
+  function pinta() {
+    const st = !cfg ? 'off' : estado === 'ok' && sujo ? 'pend' : estado;
+    bt.className = 'ibtn sync-' + st; bt.innerHTML = ICO + `<span class="lb">${!cfg ? 'Sincronizar' : st === 'rodando' ? 'Sincronizando' : st === 'erro' ? 'Sem sincronia' : st === 'pend' ? 'A enviar' : 'Sincronizado'}</span><i class="dot"></i>`;
+    bt.setAttribute('aria-label', bt.title + (cfg ? ' — ' + (st === 'erro' ? msg : st === 'rodando' ? 'sincronizando' : 'última vez ' + quando(cfg.last)) : ''));
+    if (!pn.hidden) conteudoPainel();
+  }
+  pinta();
+  const auto = () => cfg && cfg.auto !== false;
+  if (auto()) setTimeout(() => sincroniza(false), 1500);
+  document.addEventListener('visibilitychange', () => { if (!auto()) return; if (document.hidden) { if (sujo) sincroniza(false); } else if (Date.now() - (cfg.last || 0) > 30000) sincroniza(false); });
+  addEventListener('online', () => { if (auto()) sincroniza(false); });
+  setInterval(() => { if (auto() && !document.hidden && Date.now() - (cfg.last || 0) > 180000) sincroniza(false); }, 60000);
+  const _agenda = agenda; agenda = ms => { if (auto()) _agenda(ms); else if (cfg) { sujo = true; pinta(); } };
+  return { sincroniza, painel, depois: () => { if (adiado) redesenha(); }, mescla, estado: () => estado };
+})();
+Object.assign(window, { QTOP, Prog, Sync });
 
 function render(){
   tabs(); Vis.crumb(); Vis.fecha();
@@ -1574,7 +1962,7 @@ renderInicio=function(){
     ${instalar?'<p><button class="btn" id="btnInst">Instalar agora</button></p>':''}
     <p class="muted">Depois de instalado, o app funciona sem internet (exceto os vídeos e links externos).</p>`}
     <h2>💾 Backup do progresso</h2>
-    <p>Seu progresso (tarefas, tópicos concluídos, respostas, erros, sessões de foco, anotações, marcações e desenhos) fica salvo só neste aparelho. Faça um backup de vez em quando ou para levar a outro aparelho.</p>
+    <p>Seu progresso (tarefas, tópicos concluídos, respostas, erros, sessões de foco, anotações, marcações e desenhos) fica salvo só neste aparelho. Faça um backup de vez em quando. Para deixar o progresso igual em todos os aparelhos automaticamente, use <b>☁️ Sincronizar</b> no menu lateral.</p>
     <p><button class="btn sec" id="btnExp">Exportar progresso</button> <label class="btn sec" style="display:inline-flex;align-items:center;cursor:pointer">Importar progresso<input type="file" id="fileImp" accept=".json,application/json" style="display:none"></label></p>
     <p class="muted" id="bkmsg"></p>`;
   app.appendChild(extra);
