@@ -554,6 +554,16 @@ details.fcdisc[open]>summary{margin:0;border-bottom:1px solid var(--line)}
 .sortfim .btn{margin:0}
 .tag.nr{background:var(--badbg);color:var(--bad)}
 .q:not(.done) button.op.sel{background:var(--pri2);border-color:var(--pri);font-weight:700;box-shadow:inset 0 0 0 1px var(--pri)}
+/* ---------- confirmação dentro da página e sincronização no site ---------- */
+#pergp{position:fixed;inset:0;z-index:60;background:rgba(10,20,15,.42);display:grid;place-items:center;padding:16px}
+#pergp[hidden]{display:none}
+#pergp .sbox{max-width:420px}
+#pergp .pb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+#pergp .pb .btn{margin:0}
+#pergp .btn.perigo{background:var(--bad);color:#fff}
+.scola{margin-top:14px}
+.scola textarea,#syCopiado textarea{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:4px 0 8px;box-sizing:border-box}
+.scola .btn{width:100%;margin:0}
 </style>
 </head>
 <body>
@@ -1200,8 +1210,8 @@ const Anot = (() => {
   rasc.querySelector('.rhead').onclick = e => {
     const b = e.target.closest('[data-r]'); if (!b) return;
     if (b.dataset.r === 'fecha') { fechaRasc(); if (!rascAntes) modo(false); return; }
-    const sf = rasc.querySelector('.ink-host')._sf; if (!sf || !dados(sf) || !confirm('Apagar tudo o que está no rascunho?')) return;
-    empilha(sf, snap(dados(sf))); grava(sf, null); pinta(sf); rasc.scrollTop = 0;
+    const sf = rasc.querySelector('.ink-host')._sf; if (!sf || !dados(sf)) return;
+    pergunta('Apagar tudo o que está no rascunho?', 'Apagar', () => { empilha(sf, snap(dados(sf))); grava(sf, null); pinta(sf); rasc.scrollTop = 0; }, 1);
   };
 
   /* ----- marca-texto por seleção de texto ----- */
@@ -1286,8 +1296,7 @@ const Anot = (() => {
       if (a === 'esp') { const d = d0 ? snap(d0) : { w: sf.host.clientWidth, z: zoomAtual(), x: 0, s: [] }; d.x = (d.x || 0) + 260;
         grava(sf, d); empilha(sf, snap(d0)); pinta(sf); if (!T.on) modo(true);
         toast('Espaço em branco adicionado no fim do tópico. Escreva nele com a caneta (✏️).'); }
-      else if (a === 'limpa') { if (!d0 || !confirm('Apagar todos os desenhos e o espaço extra deste item?')) return;
-        empilha(sf, snap(d0)); grava(sf, null); pinta(sf); toast('Desenhos apagados. No modo caneta, ↶ desfaz.'); } }
+      else if (a === 'limpa') { if (!d0) return; pergunta('Apagar todos os desenhos e o espaço extra deste item?', 'Apagar', () => { empilha(sf, snap(d0)); grava(sf, null); pinta(sf); toast('Desenhos apagados. No modo caneta, ↶ desfaz.'); atualiza(b); }, 1); return; } }
     atualiza(b);
   }
   function atualiza(b) {
@@ -1895,18 +1904,18 @@ const Prog = (() => {
         <div class="sbts"><button class="btn sec" data-resort>🎲 Sortear outras ${tot}</button></div></div>`;
       if (pe) pe.innerHTML = `<div class="sortfim"><span><b class="num">${ac}</b>/${tot} acertos</span><button class="btn sec" data-resort>🎲 Sortear outras ${tot}</button></div>`;
     }
-    document.querySelectorAll('#sortinfo [data-fin],#sortfim [data-fin]').forEach(b => b.onclick = finaliza);
+    document.querySelectorAll('#sortinfo [data-fin],#sortfim [data-fin]').forEach(b => b.onclick = () => finaliza());
     document.querySelectorAll('#sortinfo [data-resort],#sortfim [data-resort]').forEach(b => b.onclick = () => {
-      if (!S.fim && Object.keys(S.sel).length && !confirm('Descartar as respostas desta rodada e sortear outras questões?')) return;
-      abre(S.id, S.ns, S.rot, S.ij); });
+      const vai = () => abre(S.id, S.ns, S.rot, S.ij);
+      if (!S.fim && Object.keys(S.sel).length) pergunta('Descartar as respostas desta rodada e sortear outras questões?', 'Sortear outras', vai); else vai(); });
   }
   const pendente = key => ativo() && !state.sorteio.fim && state.sorteio.keys.includes(key);
   function escolhe(key, i, div) { state.sorteio.sel[key] = i; div.querySelectorAll('button.op').forEach((b, j) => b.classList.toggle('sel', j === i)); info(); }
-  function finaliza() {
+  function finaliza(forca) {
     if (!ativo()) return; const S = state.sorteio; if (S.fim) return;
     const tot = S.keys.length, n = Object.keys(S.sel).length;
     if (!n) { Anot.toast('Responda pelo menos uma questão antes de finalizar.'); return; }
-    if (n < tot && !confirm(`Falta${tot - n > 1 ? 'm' : ''} ${tot - n} ${tot - n === 1 ? 'questão' : 'questões'} sem resposta (conta${tot - n > 1 ? 'm' : ''} como erro na nota). Finalizar mesmo assim?`)) return;
+    if (n < tot && !forca) { pergunta(`Falta${tot - n > 1 ? 'm' : ''} ${tot - n} ${tot - n === 1 ? 'questão' : 'questões'} sem resposta (conta${tot - n > 1 ? 'm' : ''} como erro na nota). Finalizar mesmo assim?`, 'Finalizar', () => finaliza(true)); return; }
     const r = LS.get('resp', {}), sl = LS.get('sel', {}), er = LS.get('errs', {}); let ac = 0;
     S.keys.forEach(k => { if (!(k in S.sel)) return; const q = findQ(k), i = S.sel[k], c = i === q.a; r[k] = c; sl[k] = i; if (!c) er[k] = 1; S.r[k] = c; if (c) ac++; });
     LS.set('resp', r); LS.set('sel', sl); LS.set('errs', er); Vis.conta(ac, n);
@@ -2051,6 +2060,40 @@ const Sync = (() => {
   addEventListener('keydown', e => { if (e.key === 'Escape' && !pn.hidden) painel(false); });
   const quando = t => { if (!t) return 'nunca'; const d = new Date(t), h = String(d.getHours()).padStart(2, '0') + 'h' + String(d.getMinutes()).padStart(2, '0'); return (localISO(d) === localISO(new Date()) ? 'hoje, ' : d.toLocaleDateString('pt-BR') + ', ') + h; };
   function painel(abrir) { if (abrir !== undefined) pn.hidden = !abrir; if (!pn.hidden) conteudoPainel(); }
+  /* ----- site aberto dentro do Claude: o navegador bloqueia o GitHub; leva ao app e permite copiar o progresso ----- */
+  const preso = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
+  const APP = 'https://geanjose123-cyber.github.io/estudos-ima/', NOVA = 'https://github.com/settings/tokens/new?scopes=gist&description=Estudos%20IMA%20-%20sincronizar';
+  const presoHTML = () => `<div class="sst erro"><i></i><div><b>Nesta página não dá para sincronizar</b><span>O site está aberto dentro do Claude, e aqui o navegador bloqueia a conexão com o GitHub.</span></div></div>
+    <p>Para sincronizar, use o <b>app</b>: é o mesmo conteúdo, abre no tablet, no celular e no computador, e lá a chave funciona.</p>
+    <a class="btn go" href="${APP}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Abrir o app ↗</a>
+    <p class="muted" style="font-size:.84rem;text-align:center;margin:.4em 0 1em">${APP.replace('https://', '')}</p>
+    <ol class="spass"><li>No app, toque em <b>☁️ Sincronizar</b> e cole a chave.</li>
+      <li>Não guardou a chave que gerou no tablet? Não precisa ser a mesma: gere outra <a href="${NOVA}" target="_blank" rel="noopener"><b>neste link</b></a> com a <b>mesma conta do GitHub</b>. O app encontra o mesmo progresso.</li></ol>
+    <p class="muted" style="font-size:.84rem">Estudou por esta página? Leve o progresso para o app: toque abaixo e, no app, abra ☁️ Sincronizar → <b>Trazer progresso do site</b> e cole.</p>
+    <button class="btn sec" id="syCopia" style="width:100%;margin:0">📋 Copiar o progresso desta página</button><div id="syCopiado"></div>`;
+  function ligaPreso(q) {
+    q('syCopia').onclick = async () => {
+      const t = pacote(local());
+      try { await navigator.clipboard.writeText(t); Anot.toast('Progresso copiado. Agora cole no app: ☁️ Sincronizar → Trazer progresso do site.', 8000); }
+      catch (e) { const c = q('syCopiado'); c.innerHTML = '<p class="muted" style="font-size:.8rem;margin:.8em 0 0">Não consegui copiar sozinho. Toque no texto abaixo, selecione tudo, copie e cole no app:</p><textarea readonly rows="4"></textarea>'; const ta = c.querySelector('textarea'); ta.value = t; ta.focus(); ta.select(); }
+    };
+  }
+  let cola = '', colaAberto = false;
+  const colarHTML = () => `<details class="scola"><summary>Trazer progresso do site</summary>
+    <p class="muted" style="font-size:.82rem">Se você estudou pelo site aberto dentro do Claude, lá em ☁️ Sincronizar toque em <b>Copiar o progresso desta página</b> e cole aqui. Os dois progressos são somados; quando o mesmo item mudou nos dois, fica o mais recente.</p>
+    <textarea id="syCola" rows="3" placeholder='{"app":"estudos-ima",…}'></textarea><button class="btn sec" id="syJunta">Juntar ao progresso deste aparelho</button></details>`;
+  function ligaColar(q) {
+    const d = pn.querySelector('.scola'), ta = q('syCola'); if (!d) return;
+    d.open = colaAberto; ta.value = cola; d.ontoggle = () => { colaAberto = d.open; }; ta.oninput = () => { cola = ta.value; };
+    q('syJunta').onclick = () => {
+      let j = null; try { j = JSON.parse(ta.value.trim()); } catch (e) {}
+      if (!j || j.app !== 'estudos-ima' || !j.dados) { Anot.toast('Não reconheci esse texto. Copie de novo no site e cole inteiro.', 6000); return; }
+      const R = j.mt ? j : { dados: Object.fromEntries(OBJ.map(k => [k, j.dados[k] || {}])), mt: {}, sess: j.dados.sess || [], dia: j.dados.dia || {}, ink: j.ink || {} };
+      const L = local(), mudou = aplica(mescla(L, R), L);
+      cola = ''; colaAberto = false; if (cfg && mudou) agenda(1500); conteudoPainel();
+      Anot.toast(mudou ? '✓ Progresso do site juntado ao deste aparelho.' + (cfg ? ' Sincronizando…' : '') : 'Nada novo: este aparelho já tinha tudo isso.', 6000);
+    };
+  }
   function conteudoPainel() {
     const on = !!cfg;
     pn.innerHTML = `<div class="sbox"><button class="ibtn sq fx" aria-label="Fechar">✕</button>
@@ -2062,18 +2105,19 @@ const Sync = (() => {
         <label class="sauto"><input type="checkbox" id="syAuto" ${cfg.auto !== false ? 'checked' : ''}> Sincronizar sozinho (ao abrir o app, depois de cada mudança e ao voltar para ele)</label>
         <p class="muted" style="font-size:.8rem">Vai junto: tarefas do plano, tópicos concluídos, respostas, erros, ⭐, anotações, marca-texto, desenhos, flashcards (revisões e cartões criados) e sessões de foco. Fica só neste aparelho: tamanho da letra, tema e a chave.</p>
         <p style="display:flex;gap:8px;flex-wrap:wrap">${cfg.id ? `<a class="sbtn" href="https://gist.github.com/${esc(cfg.login || '')}/${esc(cfg.id)}" target="_blank" rel="noopener">Ver no GitHub</a>` : ''}<button class="sbtn" id="sySai">Desconectar este aparelho</button></p>`
-      : `<p>Deixe o progresso igual no tablet, no celular e no computador, sem exportar arquivo. Os dados ficam num <b>gist secreto</b> da sua conta do GitHub.</p>
+      : preso ? presoHTML() : `<p>Deixe o progresso igual no tablet, no celular e no computador, sem exportar arquivo. Os dados ficam num <b>gist secreto</b> da sua conta do GitHub.</p>
         <ol class="spass"><li>Abra <a href="https://github.com/settings/tokens/new?scopes=gist&description=Estudos%20IMA%20-%20sincronizar" target="_blank" rel="noopener"><b>este link</b></a> (já vem com a permissão certa: só <b>gist</b>). Em <i>Expiration</i>, escolha <b>No expiration</b> ou uma data depois da prova, e toque em <b>Generate token</b>.</li>
           <li>Copie a chave (começa com <code>ghp_</code>) e cole aqui:</li></ol>
         <input type="password" id="syTok" placeholder="ghp_…" autocomplete="off" spellcheck="false">
         <button class="btn go" id="syCon" ${estado === 'rodando' ? 'disabled' : ''}>${estado === 'rodando' ? 'Conectando…' : 'Conectar este aparelho'}</button>
         ${msg ? `<p class="sbad">${esc(msg)}</p>` : ''}
-        <p class="muted" style="font-size:.8rem">3. Nos outros aparelhos, abra o app e cole <b>a mesma chave</b>. Na primeira vez, o progresso de cada aparelho é somado. A chave fica salva só no aparelho e não vai no arquivo de backup.</p>`}
+        <p class="muted" style="font-size:.8rem">3. Nos outros aparelhos, abra o app e cole <b>a mesma chave</b> (ou gere outra na mesma conta do GitHub). Na primeira vez, o progresso de cada aparelho é somado. A chave fica salva só no aparelho e não vai no arquivo de backup.</p>`}${preso ? '' : colarHTML()}
     </div>`;
     pn.querySelector('.fx').onclick = () => painel(false);
     const q = id => pn.querySelector('#' + id);
-    if (on) { q('syAgora').onclick = () => sincroniza(true); q('syAuto').onchange = e => { cfg.auto = e.target.checked; salvaCfg(); if (cfg.auto) sincroniza(false); }; q('sySai').onclick = () => { if (confirm('Desconectar este aparelho? O progresso continua salvo nele, mas deixa de sincronizar.')) desconecta(); }; }
-    else { const go = () => { const v = q('syTok').value; if (v.trim().length < 20) { msg = 'Cole a chave inteira.'; conteudoPainel(); return; } conecta(v); }; q('syCon').onclick = go; q('syTok').onkeydown = e => { if (e.key === 'Enter') go(); }; }
+    if (on) { q('syAgora').onclick = () => sincroniza(true); q('syAuto').onchange = e => { cfg.auto = e.target.checked; salvaCfg(); if (cfg.auto) sincroniza(false); }; q('sySai').onclick = () => pergunta('Desconectar este aparelho? O progresso continua salvo nele, mas deixa de sincronizar.', 'Desconectar', desconecta, 1); }
+    else if (preso) ligaPreso(q); else { const go = () => { const v = q('syTok').value; if (v.trim().length < 20) { msg = 'Cole a chave inteira.'; conteudoPainel(); return; } conecta(v); }; q('syCon').onclick = go; q('syTok').onkeydown = e => { if (e.key === 'Enter') go(); }; }
+    if (!preso) ligaColar(q);
   }
   function pinta() {
     const st = !cfg ? 'off' : estado === 'ok' && sujo ? 'pend' : estado;
@@ -2318,9 +2362,10 @@ const Flash = (() => {
   function ligaMeus() {
     app.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { V.edit = b.dataset.ed; V.ver = null; render(); const f = $('fcForm'); if (f) { f.scrollIntoView({ block: 'center' }); $('fcF').focus({ preventScroll: true }); } });
     app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
-      if (!confirm('Apagar este cartão? Isso não pode ser desfeito.')) return;
+      pergunta('Apagar este cartão? Isso não pode ser desfeito.', 'Apagar', () => {
       const id = b.dataset.del, m = LS.get('fcmeus', {}) || {}, e = est(); delete m[id]; delete e['m:' + id]; LS.set('fcmeus', m); LS.set('fc', e);
       if (V.edit === id) V.edit = null; monta(); const y = scrollY; render(); scrollTo(0, y); toast('Cartão apagado.');
+      }, 1);
     });
     const ar = $('fcAr'); if (!ar) return;
     ar.onchange = () => { V.ar = ar.value; V.t = null; $('fcT').innerHTML = opT(V.ar); };
@@ -2397,6 +2442,21 @@ const Flash = (() => {
   return { render: render_, estuda, hojeHTML, ligaHoje, botao, fmt, devidos: () => { monta(); return conta(CARDS).dev; }, estudando: () => !!S && !S.fim && state.tab === 'flash', total: () => CARDS.length };
 })();
 window.Flash = Flash;
+
+/* ---------- Confirmação dentro da página (o site dentro do Claude bloqueia as caixas de confirmação do navegador) ---------- */
+function pergunta(msg, sim, fn, perigo) {
+  let d = document.getElementById('pergp');
+  if (!d) { d = document.createElement('div'); d.id = 'pergp'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); document.body.appendChild(d); }
+  d.innerHTML = `<div class="sbox"><p style="margin:.2em 0 0;font-size:1rem;line-height:1.5">${esc(msg)}</p><div class="pb"><button class="btn sec" data-r="0">Cancelar</button><button class="btn${perigo ? ' perigo' : ''}" data-r="1">${esc(sim || 'Confirmar')}</button></div></div>`;
+  d.hidden = false;
+  const tecla = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); fecha(false); } };
+  const fecha = ok => { d.hidden = true; document.removeEventListener('keydown', tecla, true); if (ok) fn(); };
+  document.addEventListener('keydown', tecla, true);
+  d.onclick = e => { if (e.target === d) fecha(false); };
+  d.querySelector('[data-r="0"]').onclick = () => fecha(false);
+  d.querySelector('[data-r="1"]').onclick = () => fecha(true);
+  setTimeout(() => d.querySelector('[data-r="1"]').focus({ preventScroll: true }), 30);
+}
 
 function render(){
   tabs(); Vis.crumb(); Vis.fecha();
