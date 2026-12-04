@@ -2062,13 +2062,15 @@ const Sync = (() => {
   function painel(abrir) { if (abrir !== undefined) pn.hidden = !abrir; if (!pn.hidden) conteudoPainel(); }
   /* ----- site aberto dentro do Claude: o navegador bloqueia o GitHub; leva ao app e permite copiar o progresso ----- */
   const preso = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
-  const APP = 'https://geanjose123-cyber.github.io/estudos-ima/', NOVA = 'https://github.com/settings/tokens/new?scopes=gist&description=Estudos%20IMA%20-%20sincronizar';
+  const APP = 'https://geanjose123-cyber.github.io/estudos-ima/';
+  /* o GitHub não aceita duas chaves com o mesmo nome ("Note has already been taken"): cada aparelho sugere um nome próprio */
+  const novaChave = () => 'https://github.com/settings/tokens/new?scopes=gist&description=' + encodeURIComponent('Estudos IMA - ' + aparelho() + ' - ' + new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }));
   const presoHTML = () => `<div class="sst erro"><i></i><div><b>Nesta página não dá para sincronizar</b><span>O site está aberto dentro do Claude, e aqui o navegador bloqueia a conexão com o GitHub.</span></div></div>
     <p>Para sincronizar, use o <b>app</b>: é o mesmo conteúdo, abre no tablet, no celular e no computador, e lá a chave funciona.</p>
     <a class="btn go" href="${APP}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Abrir o app ↗</a>
     <p class="muted" style="font-size:.84rem;text-align:center;margin:.4em 0 1em">${APP.replace('https://', '')}</p>
     <ol class="spass"><li>No app, toque em <b>☁️ Sincronizar</b> e cole a chave.</li>
-      <li>Não guardou a chave que gerou no tablet? Não precisa ser a mesma: gere outra <a href="${NOVA}" target="_blank" rel="noopener"><b>neste link</b></a> com a <b>mesma conta do GitHub</b>. O app encontra o mesmo progresso.</li></ol>
+      <li>Não guardou a chave que gerou no tablet? Não precisa ser a mesma: gere outra <a href="${novaChave()}" target="_blank" rel="noopener"><b>neste link</b></a> com a <b>mesma conta do GitHub</b>. O app encontra o mesmo progresso.</li></ol>
     <p class="muted" style="font-size:.84rem">Estudou por esta página? Leve o progresso para o app: toque abaixo e, no app, abra ☁️ Sincronizar → <b>Trazer progresso do site</b> e cole.</p>
     <button class="btn sec" id="syCopia" style="width:100%;margin:0">📋 Copiar o progresso desta página</button><div id="syCopiado"></div>`;
   function ligaPreso(q) {
@@ -2106,7 +2108,7 @@ const Sync = (() => {
         <p class="muted" style="font-size:.8rem">Vai junto: tarefas do plano, tópicos concluídos, respostas, erros, ⭐, anotações, marca-texto, desenhos, flashcards (revisões e cartões criados) e sessões de foco. Fica só neste aparelho: tamanho da letra, tema e a chave.</p>
         <p style="display:flex;gap:8px;flex-wrap:wrap">${cfg.id ? `<a class="sbtn" href="https://gist.github.com/${esc(cfg.login || '')}/${esc(cfg.id)}" target="_blank" rel="noopener">Ver no GitHub</a>` : ''}<button class="sbtn" id="sySai">Desconectar este aparelho</button></p>`
       : preso ? presoHTML() : `<p>Deixe o progresso igual no tablet, no celular e no computador, sem exportar arquivo. Os dados ficam num <b>gist secreto</b> da sua conta do GitHub.</p>
-        <ol class="spass"><li>Abra <a href="https://github.com/settings/tokens/new?scopes=gist&description=Estudos%20IMA%20-%20sincronizar" target="_blank" rel="noopener"><b>este link</b></a> (já vem com a permissão certa: só <b>gist</b>). Em <i>Expiration</i>, escolha <b>No expiration</b> ou uma data depois da prova, e toque em <b>Generate token</b>.</li>
+        <ol class="spass"><li>Abra <a href="${novaChave()}" target="_blank" rel="noopener"><b>este link</b></a> (já vem com a permissão certa: só <b>gist</b>). Em <i>Expiration</i>, escolha <b>No expiration</b> ou uma data depois da prova, e toque em <b>Generate token</b>. Se aparecer <i>Note has already been taken</i>, troque o texto do campo <b>Note</b> por outro nome qualquer.</li>
           <li>Copie a chave (começa com <code>ghp_</code>) e cole aqui:</li></ol>
         <input type="password" id="syTok" placeholder="ghp_…" autocomplete="off" spellcheck="false">
         <button class="btn go" id="syCon" ${estado === 'rodando' ? 'disabled' : ''}>${estado === 'rodando' ? 'Conectando…' : 'Conectar este aparelho'}</button>
