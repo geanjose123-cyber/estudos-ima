@@ -988,7 +988,7 @@ A('leg', 3, [
  `Padrões de qualidade, **zoneamento** ambiental, **avaliação de impactos**, **licenciamento**, incentivos a tecnologias limpas, espaços protegidos, SINIMA, Cadastros Técnicos Federais, penalidades, Relatório de Qualidade do Meio Ambiente, informações ambientais e instrumentos econômicos (concessão florestal, **servidão ambiental**, seguro ambiental).`],
 [`Servidão ambiental (art. 9º-A)`,
  `O proprietário limita o uso do imóvel, total ou parcialmente, para preservar recursos ambientais; **averbada na matrícula**.
- Não se aplica às **APPs** nem à **RL mínima**. Temporária (**mínimo 15 anos**) ou **perpétua** (equivale à RPPN).`],
+ Não se aplica às **APPs** nem à **RL mínima**. Temporária (**mínimo 15 anos**) ou **perpétua**, que equivale à RPPN **para fins creditícios, tributários e de acesso a fundos públicos** (art. 9º-B, § 2º).`],
 [`Responsabilidade civil ambiental (art. 14, §1º)`,
  `**Objetiva**: o poluidor repara **independentemente de culpa**. Jurisprudência: **solidária**, **propter rem** (acompanha o imóvel), **imprescritível** quanto à reparação (STF, Tema 999) e baseada no **risco integral**. O MP propõe ação civil e criminal.`],
 [`TCFA (art. 17-B)`,
