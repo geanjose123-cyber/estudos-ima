@@ -12,7 +12,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Plano de Estudos – Eng. Agrônomo IMA/SC 2026</title>
-<script>try{var a=localStorage.getItem('ima2_aparencia');a=a?JSON.parse(a):'auto';var d=a==='escuro'||(a!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var s=localStorage.getItem('ima2_side');s=s?JSON.parse(s):null;if(innerWidth>=760&&(s==='rail'||(s===null&&innerWidth<1000)))document.documentElement.classList.add('rail')}catch(e){}</script>
+<script>try{var c=new URLSearchParams(location.search).get('c')||localStorage.getItem('estudos_conc');if(c==='irga')document.documentElement.dataset.conc='irga';}catch(e){}try{var a=localStorage.getItem('ima2_aparencia');a=a?JSON.parse(a):'auto';var d=a==='escuro'||(a!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var s=localStorage.getItem('ima2_side');s=s?JSON.parse(s):null;if(innerWidth>=760&&(s==='rail'||(s===null&&innerWidth<1000)))document.documentElement.classList.add('rail')}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;
   --bg:#f6f7f3; --card:#ffffff; --ink:#1d2a1f; --muted:#5d6b5f; --line:#dfe5dc;
@@ -21,6 +21,14 @@
 :root[data-theme=dark]{--bg:#121613;--card:#1b211c;--ink:#e6ece5;--muted:#9aa89b;--line:#2c352d;--pri:#7cc48a;--pri2:#223326;--acc:#e0a84a;--ok:#68d391;--bad:#fc8181;--okbg:#1d3324;--badbg:#3b1f1f;--hd:#1f3a25}
 :root[data-theme=dark]{color-scheme:dark;--bg:#121613;--card:#1b211c;--ink:#e6ece5;--muted:#9aa89b;--line:#2c352d;--pri:#7cc48a;--pri2:#223326;--acc:#e0a84a;--ok:#68d391;--bad:#fc8181;--okbg:#1d3324;--badbg:#3b1f1f;--hd:#1f3a25}
 :root[data-theme=light]{color-scheme:light;--bg:#f6f7f3;--card:#ffffff;--ink:#1d2a1f;--muted:#5d6b5f;--line:#dfe5dc;--pri:#2f6b3a;--pri2:#e6f0e3;--acc:#b7791f;--ok:#2f855a;--bad:#c53030;--okbg:#e6f4ea;--badbg:#fde8e8;--hd:#2f6b3a}
+:root[data-conc=irga]{--pri:#1f6475;--pri2:#e2eef1;--hd:#1f6475}
+:root[data-conc=irga][data-theme=light]{--pri:#1f6475;--pri2:#e2eef1;--hd:#1f6475}
+:root[data-conc=irga][data-theme=dark]{--pri:#72c2d4;--pri2:#1c2f35;--hd:#1b3940}
+#side .goal .conc{display:flex;gap:4px;margin-top:9px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+#side .goal .conc button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.78rem;font-weight:700;border-radius:7px;padding:6px 4px;cursor:pointer;min-height:32px}
+#side .goal .conc button.on{background:var(--pri);color:var(--card)}
+#side .goal .conc button:not(.on):hover{background:var(--pri2);color:var(--pri)}
+#crumb .cc{background:var(--pri2);color:var(--pri);font-weight:800;border-radius:999px;padding:2px 9px;font-size:.76rem;letter-spacing:.02em;flex:none}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip}
 header{background:var(--hd);color:#fff;padding:calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 14px calc(20px + env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -185,7 +193,7 @@ h3{font-weight:800}
 #side .goal .g3{font-size:.78rem;color:var(--muted);margin-top:6px}
 #side .goal .g4{font-size:.78rem;color:var(--pri);font-weight:700;display:flex;align-items:center;gap:6px;margin-top:2px}
 #side .goal .g4 i{width:6px;height:6px;border-radius:50%;background:var(--pri)}
-#side nav{position:static;display:block;background:none;border:0;padding:0;overflow:visible;flex:1}
+#side nav{position:static;z-index:auto;display:block;background:none;border:0;padding:0;overflow:visible;flex:1}
 #side .sgrp{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:12px 12px 3px}
 #side nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px;margin:1px 0;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-size:.92rem;font-weight:500;min-height:38px;cursor:pointer;white-space:nowrap}
 #side nav button .ic{color:var(--muted)}
@@ -652,10 +660,18 @@ details.card.cy-apoio summary{color:var(--ink)}
 </div>
 
 <script>
-/* ---------- base de dados e utilitários (os arquivos de data/ preenchem DB) ---------- */
-const DB = {areas:{}, ordem:[], textos:{},
+/* ---------- base de dados e utilitários ----------
+   O app guarda dois concursos separados: cada um tem a sua base (DBS.ima, DBS.irga), o seu progresso
+   no aparelho (prefixo próprio no localStorage) e o seu plano. Os arquivos de data/ preenchem DB;
+   o concurso escolhido fica em localStorage "estudos_conc" (ou ?c=irga na URL). */
+const CONCS = ['ima', 'irga'];
+const CONC = (() => { try { const u = new URLSearchParams(location.search).get('c'); if (CONCS.includes(u)) { localStorage.setItem('estudos_conc', u); return u; }
+  const s = localStorage.getItem('estudos_conc'); return CONCS.includes(s) ? s : 'ima'; } catch (e) { return 'ima'; } })();
+const DBS = {};
+const novoDB = () => ({areas:{}, ordem:[], textos:{}, cfg:null,
   add(a){this.areas[a.id]=a; this.ordem.push(a.id);},
-  extend(id,x){const a=this.areas[id]; (x.topicos||[]).forEach(t=>a.topicos.push(t)); (x.questoes||[]).forEach(q=>a.questoes.push(q));}};
+  extend(id,x){const a=this.areas[id]; (x.topicos||[]).forEach(t=>a.topicos.push(t)); (x.questoes||[]).forEach(q=>a.questoes.push(q));}});
+let DB = DBS.ima = novoDB();
 const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 const PL = p => 'https://www.planalto.gov.br/ccivil_03/' + p;
 const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
@@ -669,9 +685,35 @@ const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 <script src="data/banco.js"></script>
 <script src="data/flash.js"></script>
 <script src="data/metodo.js"></script>
+<script>DB = DBS.irga = novoDB();</script>
+<script src="data/irga/base.js"></script>
+<script src="data/irga/leg.js"></script>
+<script src="data/irga/inf.js"></script>
+<script src="data/irga/esp.js"></script>
+<script src="data/irga/esp2.js"></script>
+<script src="data/irga/flash.js"></script>
+<script>DB = DBS[CONC];</script>
 <script>
 {
-const PROVA = new Date('2027-02-14T14:15:00-03:00');
+/* ---------- armazenamento: cada concurso tem o seu prefixo; aparência, menu, letra e caneta são do aparelho ---------- */
+const LSP = CONC === 'ima' ? 'ima2_' : ((DB.cfg && DB.cfg.ls) || CONC + '1_');
+const GLOBAL_K = ['aparencia', 'side', 'zoom', 'vol', 'penSeen', 'inkDica', 'dedo', 'cores', 'ferr'];
+const lsk = k => (GLOBAL_K.includes(k) ? 'ima2_' : LSP) + k;
+const LS = {get(k,d){try{const v=localStorage.getItem(lsk(k));return v?JSON.parse(v):d}catch(e){return d}},
+            set(k,v){try{localStorage.setItem(lsk(k),JSON.stringify(v))}catch(e){}}};
+/* ---------- concurso ativo: o IMA/SC é o padrão; o IRGA completa/substitui em data/irga/base.js ---------- */
+const CF = Object.assign({
+  id: 'ima', app: 'estudos-ima', arq: 'estudos-ima-progresso.json', idb: 'estudos-ima', sigla: 'IMA/SC', ano: '2027',
+  nomeApp: 'Estudos IMA/SC', cargo: 'Eng. Agrônomo · IMA/SC', banca: 'FURB',
+  prova: new Date('2027-02-14T14:15:00-03:00'), provaTxt: 'Prova em 14/02/2027, 14h15',
+  sub: 'Engenheiro Agrônomo · IMA/SC — Edital 001/2026 (FURB).', hero: 'Prova objetiva — domingo, 14/02/2027, às 14h15',
+  aprov: 'Aprovação: 50% em Conhecimentos Gerais e 50% em Específicos.',
+  estiloQ: 'Estilo FURB: 5 alternativas e uma correta (algumas provas reais de outras bancas têm 4).',
+  sim: { prop: {port:6,rlm:6,adm:6,leg:6,esp:36}, tot: 60, seg: 240, gerais: ['port','rlm','adm'], esp: ['leg','esp'],
+    txt: 'Sorteia questões de todas as áreas na <b>mesma proporção da prova real</b> (6/6/6/6/36), com tempo de referência de <b>4 min por questão</b>.',
+    bts: [[20,'Curto — 20 questões (80 min)'],[30,'Médio — 30 questões (2 h)'],[60,'Completo — 60 questões (4 h)']] }
+}, CONC === 'ima' ? {} : ((DB.cfg && DB.cfg.monta) ? DB.cfg.monta(LS) : {}));
+const PROVA = CF.prova;
 const AREAS = DB.ordem.map(id=>DB.areas[id]);
 /* Embaralha, de forma determinística, as alternativas das questões autorais (as reais da FURB
    ficam na ordem original e as que citam letras na explicação também), para o gabarito não se
@@ -688,8 +730,8 @@ const AREAS = DB.ordem.map(id=>DB.areas[id]);
 })();
 const L = 'ABCDE';
 
-/* ---------- Plano de estudos (7 etapas até a prova) ---------- */
-const PLANO = [
+/* ---------- Plano de estudos (IMA: 7 etapas até a prova; IRGA: CF.plano) ---------- */
+const PLANO_IMA = [
  {ini:'2026-12-07', fim:'2026-12-16', foco:'Solos: gênese e SiBCS + Código Florestal', rot:'Prioridade muito alta: Ciência do Solo. Cada tópico de Agronomia num ciclo de 90 min. Não tente compensar a 1ª semana de uma vez: siga a partir daqui.', tarefas:[
    '⚠️ Fazer a inscrição (até 14/12) e pagar o boleto (até 15/12)',
    'Ler o Raio-X da banca: formatos de questão e regras de aprovação (50% em cada módulo)',
@@ -760,10 +802,7 @@ const PLANO = [
    'Dormir bem; chegar cedo (portões abrem às 13h15 e fecham às 14h00)',
    '🎯 Prova: 14/02, 14h15 — 4 horas para 60 questões (média de 4 min por questão)']},
 ];
-
-/* ---------- armazenamento ---------- */
-const LS = {get(k,d){try{const v=localStorage.getItem('ima2_'+k);return v?JSON.parse(v):d}catch(e){return d}},
-            set(k,v){try{localStorage.setItem('ima2_'+k,JSON.stringify(v))}catch(e){}}};
+const PLANO = CF.plano || PLANO_IMA;
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state = {tab:'inicio', filtro:'todas', tema:'', pag:1};
 const PAG = 30;
@@ -776,8 +815,21 @@ const outrasQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.outra).length
 const novasQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.nova).length,0);
 
 function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function diasProva(){return Math.max(0,Math.ceil((PROVA-new Date())/86400000))}
-document.getElementById('countdown').textContent = diasProva()>0 ? 'faltam '+diasProva()+' dias' : 'boa prova!';
+function diasProva(){return PROVA?Math.max(0,Math.ceil((PROVA-new Date())/86400000)):null}
+document.getElementById('countdown').textContent = diasProva()===null ? 'data da prova a definir' : diasProva()>0 ? 'faltam '+diasProva()+' dias' : 'boa prova!';
+/* menu lateral: objetivo e troca de concurso (cada um com o seu progresso) */
+(function(){
+  const g=document.querySelector('#side .goal'); if(!g) return;
+  g.querySelector('.g2').textContent=CF.cargo; g.querySelector('.g3').textContent=CF.provaTxt;
+  const bb=document.querySelector('#side .brand .bt b'); if(bb&&CONC!=='ima'&&CF.sigla){const [s1,s2]=CF.sigla.split('/'); bb.innerHTML=esc(s1)+(s2?'<i>/'+esc(s2)+'</i>':'');}
+  const d=document.createElement('div'); d.className='conc'; d.setAttribute('role','group'); d.setAttribute('aria-label','Concurso');
+  d.innerHTML=[['ima','IMA/SC'],['irga','IRGA/RS']].map(([c,n])=>`<button data-conc="${c}" class="${c===CONC?'on':''}" aria-pressed="${c===CONC}" title="${c===CONC?'Concurso aberto':'Trocar para '+n+' (o progresso de cada concurso fica separado)'}">${n}</button>`).join('');
+  g.appendChild(d);
+  const pdf=document.querySelector('#side a[href="plano-estudos.pdf"]'); if(pdf&&CONC!=='ima'){ if(CF.pdf) pdf.href=CF.pdf; else pdf.remove(); }
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.conc; if(c===CONC) return;
+    try{localStorage.setItem('estudos_conc',c)}catch(e){}
+    const u=new URL(location.href); if(u.searchParams.has('c')){u.searchParams.set('c',c);location.replace(u.href);} else location.reload();});
+})();
 
 function stats(areaId){const r=LS.get('resp',{});let tot=0,ac=0;
   Object.entries(r).forEach(([k,v])=>{if(!areaId||areaOf(k)===areaId){tot++;if(v)ac++;}});return {tot,ac};}
@@ -793,6 +845,7 @@ function renderInicio(){ Vis.render(); }
 
 /* ---------- Raio-X da banca ---------- */
 function renderBanca(){
+  if(CF.bancaHTML){app.innerHTML=CF.bancaHTML();return;}
   app.innerHTML=`
   <div class="card"><h2>🔎 Raio-X da FURB: o que e como ela cobra</h2>
     <p>Para montar este material foram analisadas <b>cerca de 330 questões</b> de provas da FURB de 2019 a 2025, com foco nas de <b>Engenheiro Agrônomo</b> (FLORAM/Florianópolis 2024, Prefeitura de Biguaçu 2025, Prefeitura de Guabiruba 2019 e 2024) e de áreas ambientais (Engenheiro Ambiental, Florestal e Sanitarista, Fiscal do Meio Ambiente, Biólogo e Geólogo — Biguaçu 2025, Bombinhas 2024, FLORAM 2024).</p>
@@ -826,11 +879,11 @@ function renderBanca(){
 
 /* ---------- Plano ---------- */
 /* Atalhos do plano: cada tarefa ganha botões que levam ao conteúdo correspondente */
-const SIG={Esp:'esp',Leg:'leg',Port:'port',RLM:'rlm',Adm:'adm'};
+const SIG={Esp:'esp',Leg:'leg',Port:'port',RLM:'rlm',Adm:'adm',Inf:'inf'};
 const topIdx=(id,n)=>DB.areas[id]?DB.areas[id].topicos.findIndex(t=>t.t.startsWith(n+'.')):-1;
 function atalhos(txt){
   const out=[]; const top=(sig,n)=>{const id=SIG[sig];if(topIdx(id,n)>=0)out.push({l:`📖 Abrir ${sig}${sig==='RLM'?'':'.'} ${n}`,tab:id,top:n})};
-  const m=txt.match(/^(Esp|Leg|Port|RLM|Adm)\.?\s+([\d ,e]+):/);
+  const m=txt.match(/^(Esp|Leg|Port|RLM|Adm|Inf)\.?\s+([\d ,e]+):/);
   if(m){const ns=m[2].split(/,|\se\s/).map(s=>+s.trim()).filter(n=>!isNaN(n)&&topIdx(SIG[m[1]],n)>=0);ns.forEach(n=>out.push({l:ns.length>1?`▶ Ciclo · ${m[1]}${m[1]==='RLM'?'':'.'} ${n}`:'▶ Ciclo de 90 min',tab:SIG[m[1]],ciclo:n}));}
   if(m) m[2].split(/,|\se\s/).map(s=>s.trim()).filter(Boolean).forEach(n=>top(m[1],+n));
   if(m) out.push({l:'🎲 10 questões',tab:SIG[m[1]],sort:Prog.nums(m[2]),rot:txt});
@@ -856,18 +909,18 @@ function irPara(x,sem){
   setTimeout(()=>{if(alvo)alvo.scrollIntoView({block:'start'});else window.scrollTo(0,0);if(alvo)window.scrollBy(0,-120);},30);
 }
 function renderPlano(){
-  const done=LS.get('tasks2',{}); const hoje=localISO(new Date()); const fmt=s=>s.slice(8,10)+'/'+s.slice(5,7);
-  app.innerHTML=`<div class="pghead"><div class="kick">Meu espaço · 07/12/2026 → 14/02/2027</div><h1 class="h1">Plano de estudos</h1><p class="muted">${PLANO.length} etapas até a prova. Os números (ex.: "Esp. 3", "Leg. 6") remetem aos tópicos de cada disciplina. Em cada tarefa, <b>▶ Ciclo</b> abre o estudo do tópico em cinco etapas; os outros botões levam direto ao conteúdo e às questões.</p></div>
-  <div class="plano-met"><div class="card mt-card"><div class="kick">Como estudar cada tópico</div><h2>Ciclo de aprendizagem ativa (90 min)</h2>
+  const done=LS.get('tasks2',{}); const hoje=localISO(new Date()); const fmt=s=>s.slice(8,10)+'/'+s.slice(5,7), fmtA=s=>fmt(s)+'/'+s.slice(0,4);
+  app.innerHTML=`<div class="pghead"><div class="kick">Meu espaço · ${fmtA(PLANO[0].ini)} → ${fmtA(PLANO[PLANO.length-1].fim)}</div><h1 class="h1">Plano de estudos</h1><p class="muted">${PLANO.length} etapas${PROVA?' até a prova':''}. Os números (ex.: "Esp. 3", "Leg. 6") remetem aos tópicos de cada disciplina. Em cada tarefa, <b>▶ Ciclo</b> abre o estudo do tópico em cinco etapas; os outros botões levam direto ao conteúdo e às questões.</p></div>
+  ${CF.planoCfg?CF.planoCfg.html(PLANO):''}<div class="plano-met"><div class="card mt-card"><div class="kick">Como estudar cada tópico</div><h2>Ciclo de aprendizagem ativa (90 min)</h2>
     <ol><li><b>Diagnóstico (10 min):</b> 3 a 5 questões antes de estudar.</li>
     <li><b>Compreensão (25 min):</b> mecanismos, causa e efeito, diferenças entre conceitos.</li>
     <li><b>Recuperação ativa (10 min):</b> feche o material e explique com suas palavras.</li>
-    <li><b>Questões (30 min):</b> FURB e semelhantes.</li>
+    <li><b>Questões (30 min):</b> ${CF.banca} e semelhantes.</li>
     <li><b>Análise dos erros (15 min):</b> por que errou, o que faltou e como reconhecer a armadilha.</li></ol>
     <p class="muted" style="font-size:.86rem;margin:.4em 0 0">Toque em <b>▶ Ciclo</b> em qualquer tarefa do plano (ou no fim de cada tópico) para estudar com as cinco etapas, o cronômetro e as questões já separadas. Dá para dividir o ciclo em mais de um dia.</p></div>
   <div class="card mt-card"><div class="kick">Rotina diária</div><h2>~3 horas por dia</h2>
-    <div class="rotina"><div><b>1h40</b><span>Agronomia: um ciclo de 90 min + revisões</span></div><div><b>30 min</b><span>Legislação: ficha da lei e questões de lei seca</span></div><div><b>40 min</b><span>Conhecimentos gerais: Português, RLM ou Adm. (alterne)</span></div><div><b>10 min</b><span>Revisão dos erros</span></div></div>
-    <p class="muted" style="font-size:.86rem;margin:.4em 0 0">As questões ficam dentro dos blocos de estudo, não num bloco separado. Nos dias de treino intensivo, troque parte da teoria por baterias de questões. Prioridade em Agronomia: Solos e conservação (muito alta) → licenciamento, RAD, agrotóxicos, MIP e geoprocessamento (alta) → os demais.</p></div>
+    ${CF.rotinaHTML||`    <div class="rotina"><div><b>1h40</b><span>Agronomia: um ciclo de 90 min + revisões</span></div><div><b>30 min</b><span>Legislação: ficha da lei e questões de lei seca</span></div><div><b>40 min</b><span>Conhecimentos gerais: Português, RLM ou Adm. (alterne)</span></div><div><b>10 min</b><span>Revisão dos erros</span></div></div>
+    <p class="muted" style="font-size:.86rem;margin:.4em 0 0">As questões ficam dentro dos blocos de estudo, não num bloco separado. Nos dias de treino intensivo, troque parte da teoria por baterias de questões. Prioridade em Agronomia: Solos e conservação (muito alta) → licenciamento, RAD, agrotóxicos, MIP e geoprocessamento (alta) → os demais.</p></div>`}
   <div class="card mt-card"><div class="kick">Revisões</div><h2>Sistema de revisão espaçada</h2>
     <div class="revt"><span><b>Mesmo dia</b>Recuperar sem consultar</span><span><b>1 dia</b>Revisão rápida</span><span><b>3 dias</b>Questões</span><span><b>7 dias</b>Teste de recuperação</span><span><b>14 dias</b>Questões misturadas</span><span><b>30 dias</b>Simulado cumulativo</span></div>
     <p class="muted" style="font-size:.86rem;margin:.4em 0 0">Revisar é responder sem consultar, não reler. Cada tópico concluído entra sozinho nesse calendário, e as revisões do dia aparecem no painel <b>Hoje</b>.</p></div></div>`+
@@ -878,6 +931,7 @@ function renderPlano(){
       ${w.tarefas.map((t,j)=>{const at=atalhos(t);return `<label><input type="checkbox" data-k="${i}_${j}" ${done[i+'_'+j]?'checked':''}> <span>${Prog.rotulo(i+'_'+j)}${t}</span></label>`+
         (at.length?`<div class="go">${at.map((x,k)=>`<button data-go="${i}_${j}_${k}"${x.sort?' class="sq"':x.ciclo!==undefined?' class="cyb"':''}>${x.l}</button>`).join('')}</div>`:'')}).join('')}</div>`}).join('');
   app.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>{const [i,j,k]=b.dataset.go.split('_').map(Number);irPara(atalhos(PLANO[i].tarefas[j])[k],i)});
+  if(CF.planoCfg) CF.planoCfg.liga(app,PLANO,()=>{const y=scrollY;renderPlano();scrollTo(0,y);});
   app.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{Prog.tarefa(c.dataset.k,c.checked);const y=scrollY;renderPlano();scrollTo(0,y)});
   const atual=PLANO.findIndex(w=>hoje>=w.ini&&hoje<=w.fim);
   const v=state.volta; state.volta=null; const s=document.getElementById('sem-'+(v!=null?v:atual)); if(s) s.scrollIntoView({block:v!=null?'start':'center'});
@@ -917,7 +971,7 @@ function textoBase(id,sim){const k=(sim?'s:b:':'b:')+id;return DB.textos[id]?`<d
 /* ---------- Área ---------- */
 function renderArea(a){
   const reais=a.questoes.filter(q=>q.src&&!q.outra).length, outras=a.questoes.filter(q=>q.outra).length, novas=a.questoes.filter(q=>q.nova).length;
-  const filtros=[['todas','Todas ('+a.questoes.length+')'],['furb','🏷️ Reais FURB ('+reais+')']].concat(outras?[['outras','📋 Outras bancas ('+outras+')']]:[],novas?[['novas','🆕 Inéditas ('+novas+')']]:[],[['nao','Não respondidas'],['erradas','Que errei']]);
+  const filtros=[['todas','Todas ('+a.questoes.length+')']].concat(reais?[['furb','🏷️ Reais '+CF.banca+' ('+reais+')']]:[],outras?[['outras','📋 Outras bancas ('+outras+')']]:[],novas?[['novas','🆕 Inéditas ('+novas+')']]:[],[['nao','Não respondidas'],['erradas','Que errei']]);
   const temas=[...new Set(a.questoes.map(q=>q.tema).filter(Boolean))];
   if(state.filtro==='sorteio'&&!Prog.ativo())state.filtro='todas'; if(Prog.ativo()) filtros.unshift(['sorteio','🎲 Sorteio ('+state.sorteio.keys.length+')']);
   const an=Anot.conta(a.id); if(an.marc) filtros.push(['marc','⭐ Marcadas ('+an.marc+')']); if(an.anot) filtros.push(['anot','📝 Anotadas ('+an.anot+')']);
@@ -927,10 +981,10 @@ function renderArea(a){
      <input type="search" id="busca" placeholder="Buscar no conteúdo desta área (ex.: crase, APP, Koc, outorga)">
      <div id="topicos">${a.topicos.map((t,i)=>`<details data-i="${i}"><summary>${t.t}${Ciclo.prio(a.id,parseInt(t.t))}</summary><div class="ink-host" data-ink="t:${a.id}:${i}"><div class="ink-in"><div data-hl="t:${a.id}:${i}">${t.html}</div></div></div>${Ciclo.blocos(a.id,parseInt(t.t))}${Anot.barTop('t:'+a.id+':'+i)}<div class="tqs"><button class="mini cy" data-cy="${parseInt(t.t)}">▶ Estudar no ciclo de 90 min</button><button class="mini" data-sort="${parseInt(t.t)}">🎲 10 questões deste tópico</button>${Flash.botao(a.id,parseInt(t.t))}</div>
        <div class="links"><b>Vídeos e links:</b><br>${t.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div></details>`).join('')}</div>
-     <div class="links" style="margin-top:12px"><b>Para ir além:</b><br>${a.extras.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div>
+     <div class="links" style="margin-top:12px"><b>Para ir além:</b><br>${(a.extras||[]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div>
    </div>
    <div class="card" id="questoes"><h2>Questões de prática <span class="muted" id="placar" style="font-size:.9rem;font-weight:400"></span></h2>
-     <p class="muted">Estilo FURB: 5 alternativas e uma correta (algumas provas reais de outras bancas têm 4). Clique em uma alternativa para ver o gabarito comentado.</p>
+     <p class="muted">${CF.estiloQ} Clique em uma alternativa para ver o gabarito comentado.</p>
      <div class="filters">${filtros.map(([k,n])=>`<button data-f="${k}" class="${state.filtro===k?'on':''}">${n}</button>`).join('')}</div>
      ${temas.length?`<select id="tema" aria-label="Filtrar por tema"><option value="">Todos os temas</option>${temas.map(t=>`<option ${state.tema===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`:''}
      <p class="muted" id="qinfo"></p><div id="sortinfo"></div>
@@ -981,28 +1035,29 @@ function renderErros(){
 
 /* ---------- Simulado ---------- */
 let sim=null;
-const PROP={port:6,rlm:6,adm:6,leg:6,esp:36};
+const PROP=CF.sim.prop;
 function startSim(n){
-  const f=n/60; const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
-  const qs=[]; AREAS.forEach(a=>{const k=Math.min(a.questoes.length,Math.max(1,Math.round(PROP[a.id]*f)));qs.push(...shuffle(a.questoes.map((_,i)=>a.id+'_'+i)).slice(0,k))});
-  Anot.limpaTmp();sim={qs,resp:{},fim:false,t0:Date.now(),lim:qs.length*240}; renderSim(); window.scrollTo(0,0);
+  const f=n/CF.sim.tot; const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+  /* quantas de cada área: proporção da prova, pelo menos 1 por área e soma exata n (maiores restos) */
+  const ex=AREAS.map(a=>(PROP[a.id]||0)*f), K=ex.map(x=>Math.max(1,Math.floor(x)));
+  let sobra=n-K.reduce((s,x)=>s+x,0); ex.map((x,i)=>[x-Math.floor(x),i]).sort((x,y)=>y[0]-x[0]).forEach(([,i])=>{if(sobra>0){K[i]++;sobra--;}});
+  const qs=[]; AREAS.forEach((a,i)=>{const k=Math.min(a.questoes.length,K[i]);qs.push(...shuffle(a.questoes.map((_,j)=>a.id+'_'+j)).slice(0,k))});
+  Anot.limpaTmp();sim={qs,resp:{},fim:false,t0:Date.now(),lim:qs.length*CF.sim.seg}; renderSim(); window.scrollTo(0,0);
 }
 function fmtT(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+'h ':'')+m+'min '+String(s%60).padStart(2,'0')+'s'}
 function tick(){const el=document.getElementById('timer');if(!el||!sim||sim.fim)return;const r=sim.lim-(Date.now()-sim.t0)/1000;el.textContent=r>0?'⏱️ Tempo restante: '+fmtT(r):'⏰ Tempo esgotado!'}
 function renderSim(){
   if(!sim){
     app.innerHTML=`<div class="card"><h2>⏱️ Simulado</h2>
-      <p>Sorteia questões de todas as áreas na <b>mesma proporção da prova real</b> (6/6/6/6/36), com tempo de referência de <b>4 min por questão</b>. Banco atual: ${totalQ()} questões.</p>
-      <p><button class="btn" data-n="20">Curto — 20 questões (80 min)</button>
-      <button class="btn sec" data-n="30">Médio — 30 questões (2 h)</button>
-      <button class="btn sec" data-n="60">Completo — 60 questões (4 h)</button></p>
+      <p>${CF.sim.txt} Banco atual: ${totalQ()} questões.</p>
+      <p>${CF.sim.bts.map(([n,t],i)=>`<button class="btn${i?' sec':''}" data-n="${n}">${t}</button>`).join('\n      ')}</p>
       <p class="muted">No simulado, o gabarito só aparece ao finalizar, como na prova. As respostas não entram nas estatísticas das áreas, mas os erros vão para a aba "Revisão de erros".</p></div>`;
     app.querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>startSim(+b.dataset.n)); return;
   }
   const fim=sim.fim; let ac=0; const pa={};
   sim.qs.forEach((k,n)=>{const id=areaOf(k);pa[id]=pa[id]||[0,0];pa[id][1]++;if(fim&&sim.resp[n]===findQ(k).a){ac++;pa[id][0]++;}});
   const soma=(ids,i)=>ids.reduce((s,id)=>s+(pa[id]?pa[id][i]:0),0);
-  const gA=soma(['port','rlm','adm'],0), gT=soma(['port','rlm','adm'],1), eA=soma(['leg','esp'],0), eT=soma(['leg','esp'],1);
+  const gA=soma(CF.sim.gerais,0), gT=soma(CF.sim.gerais,1), eA=soma(CF.sim.esp,0), eT=soma(CF.sim.esp,1);
   let lastBase=null;
   app.innerHTML=`<div class="card" style="position:sticky;top:66px;z-index:3"><h2 style="margin:0 0 4px">Simulado — ${sim.qs.length} questões</h2><span id="timer" class="tag" style="font-size:.95rem"></span> <span class="tag" id="cont"></span></div>`+
    (fim?`<div class="card"><h2>Resultado: ${ac}/${sim.qs.length} (${Math.round(ac/sim.qs.length*100)}%)</h2>
@@ -1012,7 +1067,7 @@ function renderSim(){
      <button class="btn" id="novo">Novo simulado</button></div>`:'')+
    sim.qs.map((k,n)=>{const q=findQ(k);const s=sim.resp[n];const a=DB.areas[areaOf(k)];
      let pre=''; if(q.base&&q.base!==lastBase) pre=textoBase(q.base,1); lastBase=q.base||null;
-     return pre+`<div class="q ${fim?'done':''}"><div class="ink-host" data-ink="s:${n}" data-tmp><div class="ink-in"><div class="en"><span class="tag">${a.icon} ${a.nome}</span>${q.src?`<span class="tag furb">🏷️ ${q.outra?'Prova real':'FURB'}</span>`:''}<br><b>${n+1}.</b> ${q.q}</div>
+     return pre+`<div class="q ${fim?'done':''}"><div class="ink-host" data-ink="s:${n}" data-tmp><div class="ink-in"><div class="en"><span class="tag">${a.icon} ${a.nome}</span>${q.src?`<span class="tag furb">🏷️ ${q.outra?'Prova real':CF.banca}</span>`:''}<br><b>${n+1}.</b> ${q.q}</div>
      ${q.o.map((o,i)=>{let c='';if(fim){if(i===q.a)c='right';else if(s===i)c='wrong';}else if(s===i)c='sel';
        return `<button class="op ${c}" data-n="${n}" data-i="${i}">${L[i]}) ${o}</button>`}).join('')}
      <div class="exp"><b>Gabarito: ${L[q.a]}.</b> ${q.e}</div></div></div>${fim?Anot.qtools(k):''}</div>`}).join('')+
@@ -1046,7 +1101,7 @@ const Anot = (() => {
   const doLS = () => Object.assign(mem, LS.get('ink', {}));
   const ready = new Promise(res => {
     try {
-      const r = indexedDB.open('estudos-ima', 1);
+      const r = indexedDB.open(CF.idb, 1);
       r.onupgradeneeded = () => r.result.createObjectStore('ink');
       r.onsuccess = () => { db = r.result;
         try { const rq = db.transaction('ink').objectStore('ink').openCursor();
@@ -1496,6 +1551,7 @@ const Vis = (() => {
     rlm: '<path d="M17 5H7l6 7-6 7h10"/>',
     adm: '<path d="M3.5 20.5h17M5 17.5h14M6.5 10v7.5M10 10v7.5M14 10v7.5M17.5 10v7.5M3.5 10h17L12 3.5z"/>',
     leg: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0zM19 7l-2.5 6a3 3 0 0 0 5 0z"/>',
+    inf: '<rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="M9 20h6M12 16.5V20"/>',
     esp: '<path d="M12 21v-9"/><path d="M12 12c0-4.5 3-7.5 8-7.5 0 4.8-3 7.5-8 7.5zM12 15c0-3.5-2.5-6-6.5-6 0 3.7 2.5 6 6.5 6z"/>',
     simulado: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.5-1.5"/>',
     erros: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
@@ -1525,7 +1581,7 @@ const Vis = (() => {
     flash: '<rect x="3.5" y="7.5" width="12.5" height="13" rx="2.2"/><path d="M8 7.5V5.7a2.2 2.2 0 0 1 2.2-2.2h8.1a2.2 2.2 0 0 1 2.2 2.2v8.6a2.2 2.2 0 0 1-2.2 2.2H16"/><path d="M7 14h5.5"/>'
   };
   const ic = (n, c) => `<svg class="ic${c ? ' ' + c : ''}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.folha}</svg>`;
-  const CURTO = { port: 'Português', rlm: 'Raciocínio Lógico', adm: 'Administração Pública', leg: 'Legislação Ambiental', esp: 'Agronomia' };
+  const CURTO = Object.assign({ port: 'Português', rlm: 'Raciocínio Lógico', adm: 'Administração Pública', leg: 'Legislação Ambiental', esp: 'Agronomia', inf: 'Informática' }, CF.curto || {});
   const curto = a => CURTO[a.id] || a.nome;
   const NOMES = { ciclo: 'Ciclo de estudo', quadros: 'Quadros e fichas', inicio: 'Hoje', plano: 'Plano de estudos', banca: 'Raio-X da banca', simulado: 'Simulado', erros: 'Revisão de erros', notas: 'Anotações', flash: 'Flashcards' };
   const nomeTab = t => NOMES[t] || (DB.areas[t] ? curto(DB.areas[t]) : t);
@@ -1563,8 +1619,8 @@ const Vis = (() => {
 
   function crumb() {
     const t = state.tab, g = DB.areas[t] || t === 'ciclo' ? 'Conteúdo' : ['simulado', 'flash', 'erros', 'notas'].includes(t) ? 'Prática' : 'Meu espaço';
-    el('crumb').innerHTML = `<span class="c1">${g}</span><span class="sep">›</span><b>${esc(nomeTab(t))}</b>`;
-    document.title = nomeTab(t) + ' · Estudos IMA/SC';
+    el('crumb').innerHTML = `<span class="cc" title="Concurso aberto">${esc(CF.sigla)}</span><span class="c1">${g}</span><span class="sep">›</span><b>${esc(nomeTab(t))}</b>`;
+    document.title = nomeTab(t) + ' · ' + CF.nomeApp;
   }
   function menu() {
     const errs = Object.keys(LS.get('errs', {})).filter(k => findQ(k)).length;
@@ -1694,7 +1750,7 @@ const Vis = (() => {
     PLANO.forEach((w, i) => w.tarefas.forEach((t, j) => { if (done[i + '_' + j]) return; if (i < w0) atras++; else out.push({ i, j, t }); }));
     return { lista: out.slice(0, n), atras };
   }
-  const SIGN = { Esp: 'Agronomia', Leg: 'Legislação', Port: 'Português', RLM: 'Raciocínio Lógico', Adm: 'Administração' };
+  const SIGN = { Esp: 'Agronomia', Leg: 'Legislação', Port: 'Português', RLM: 'Raciocínio Lógico', Adm: 'Administração', Inf: 'Informática' };
   function mapaHTML() {
     const ok = topok(), st = Anot.st(); let tot = 0, feitos = 0;
     const linhas = AREAS.map(a => `<div class="ma"><div>${esc(curto(a))}</div><div class="qd">${a.topicos.map((t, i) => { const k = 't:' + a.id + ':' + i; tot++;
@@ -1712,7 +1768,7 @@ const Vis = (() => {
       ${AREAS.map(a => { const s = stats(a.id), p = s.tot ? Math.round(s.ac / s.tot * 100) : 0, tp = a.topicos.filter((_, i) => ok['t:' + a.id + ':' + i]).length;
         return `<tr data-ir="${a.id}" style="cursor:pointer"><td><span class="ib">${ic(a.id)}</span>${esc(curto(a))}</td><td>${a.qtd}</td><td>${s.tot}<span class="muted">/${a.questoes.length}</span></td>
           <td><div class="mb"><div class="bar"><i style="width:${p}%;background:${!s.tot ? 'transparent' : p >= 70 ? 'var(--ok)' : p >= 50 ? 'var(--acc)' : 'var(--bad)'}"></i></div><span>${s.tot ? p + '%' : '—'}</span></div></td><td>${tp}/${a.topicos.length}</td></tr>`; }).join('')}
-      </table></div><p class="muted" style="font-size:.8rem;margin:.4em 0 0">Aprovação: 50% em Conhecimentos Gerais e 50% em Específicos. Toque numa linha para abrir a disciplina.</p>`;
+      </table></div><p class="muted" style="font-size:.8rem;margin:.4em 0 0">${CF.aprov} Toque numa linha para abrir a disciplina.</p>`;
   }
   function seqHTML() {
     const s = sequencia(), d = LS.get('dia', {}), L7 = 'DSTQQSS'; const dias = [];
@@ -1737,7 +1793,7 @@ const Vis = (() => {
     const pq = st.tot ? Math.round(st.ac / st.tot * 100) : 0;
     app.innerHTML = `
     <div class="pghead"><div class="kick">Meu espaço · ${esc(el('tbDate').textContent)}</div><h1 class="h1">${sau}! Vamos aos estudos de hoje.</h1>
-      <p class="muted">Engenheiro Agrônomo · IMA/SC — Edital 001/2026 (FURB). ${dd.q ? `Hoje você já respondeu ${dd.q} ${dd.q === 1 ? 'questão' : 'questões'}.` : 'Comece pelos próximos passos abaixo.'}</p></div>
+      <p class="muted">${CF.sub} ${dd.q ? `Hoje você já respondeu ${dd.q} ${dd.q === 1 ? 'questão' : 'questões'}.` : 'Comece pelos próximos passos abaixo.'}</p></div>
     <div class="tiles">
       <button class="tile" data-ir="plano"><div class="k"><span class="kick">Plano</span>${ic('plano')}</div><div class="v">${Math.round(feitas / totT * 100)}<small>%</small></div><div class="s">${feitas} de ${totT} tarefas</div><div class="bar"><i style="width:${feitas / totT * 100}%"></i></div></button>
       <div class="tile"><div class="k"><span class="kick">Questões</span>${ic('alvo')}</div><div class="v">${st.tot}<small>/${totalQ()}</small></div><div class="s">respondidas nas áreas</div><div class="bar"><i style="width:${st.tot / totalQ() * 100}%"></i></div></div>
@@ -1745,13 +1801,13 @@ const Vis = (() => {
       <div class="tile"><div class="k"><span class="kick">Foco hoje</span>${ic('relogio')}</div><div class="v">${dd.min || 0}<small> min</small></div><div class="s">${((n) => n + (n === 1 ? ' sessão registrada' : ' sessões registradas'))(LS.get('sess', []).filter(x => x.d === hojeISO()).length)}</div></div>
     </div>
     <div class="dash"><div>
-      <div class="heroc"><div class="kick">Contagem regressiva</div><h2>Prova objetiva — domingo, 14/02/2027, às 14h15</h2>
-        <div class="cnt"><span class="big">${dp}</span><span>${dp === 1 ? 'dia' : 'dias'} para a prova</span></div>
+      <div class="heroc"><div class="kick">${dp === null ? 'Prova' : 'Contagem regressiva'}</div><h2>${CF.hero}</h2>
+        <div class="cnt">${dp === null ? '<span class="big" style="font-size:1.6em">a definir</span><span>cadastre a data no plano quando sair o edital</span>' : `<span class="big">${dp}</span><span>${dp === 1 ? 'dia' : 'dias'} para a prova</span>`}</div>
         <p>Etapa ${wi + 1} de ${PLANO.length} do plano: <b style="color:#fff">${w.foco}</b>.</p>
         <div class="acts"><button class="cta" data-ir="plano">${ic('play')}Continuar o plano</button><button class="lnk" data-ir="simulado">Fazer um simulado ${ic('seta')}</button></div>
-        <svg class="deco ic" viewBox="0 0 24 24" aria-hidden="true">${P.alvo}</svg><div class="deco2">IMA/SC · 2027</div></div>
+        <svg class="deco ic" viewBox="0 0 24 24" aria-hidden="true">${P.alvo}</svg><div class="deco2">${CF.sigla} · ${CF.ano}</div></div>
       <div class="card"><div class="chd"><div><div class="kick">Próximos passos</div><h2>Por onde começar</h2></div><button class="lnkb" data-ir="plano">Ver plano ${ic('seta')}</button></div>
-        ${px.lista.length ? px.lista.map((x, n) => { const at = atalhos(x.t), m = x.t.match(/^(Esp|Leg|Port|RLM|Adm)\b/), wk = PLANO[x.i], ia = at.findIndex(z => !z.sort && z.ciclo === undefined), ic0 = at.findIndex(z => z.ciclo !== undefined);
+        ${px.lista.length ? px.lista.map((x, n) => { const at = atalhos(x.t), m = x.t.match(/^(Esp|Leg|Port|RLM|Adm|Inf)\b/), wk = PLANO[x.i], ia = at.findIndex(z => !z.sort && z.ciclo === undefined), ic0 = at.findIndex(z => z.ciclo !== undefined);
           return `<div class="passo"><span class="n">${String(n + 1).padStart(2, '0')}</span><div><div class="ar">${m ? SIGN[m[1]] + (Prog.num(x.i + '_' + x.j) ? ' · Tópico ' + Prog.num(x.i + '_' + x.j) : '') : 'Plano'}</div><div class="t">${x.t}</div><div class="m">Etapa ${x.i + 1} · ${fm(wk.ini)} a ${fm(wk.fim)}</div></div>
             <div class="bs">${ic0 >= 0 ? `<button class="sbtn cyb" data-at="${x.i}_${x.j}_${ic0}" title="Estudar no ciclo de 90 min">▶ Ciclo</button>` : ''}${ia >= 0 ? `<button class="sbtn" data-at="${x.i}_${x.j}_${ia}">Abrir ${ic('seta')}</button>` : ''}${at.some(z => z.sort) ? `<button class="sbtn" data-sq="${x.i}_${x.j}" title="Sortear 10 questões deste assunto">🎲 10 questões</button>` : ''}<button class="sbtn ok" data-feito="${x.i}_${x.j}" title="Marcar como feita" aria-label="Marcar como feita">${ic('check')}</button></div></div>`; }).join('')
           : `<div class="vazio"><div class="vi">${ic('check')}</div><b>Plano em dia!</b>Todas as tarefas até aqui estão marcadas.</div>`}
@@ -1766,7 +1822,7 @@ const Vis = (() => {
       <div class="card foco"></div>
       <div class="card">${sessHTML()}</div>
     </div></div>
-    <div class="info2"><div class="card"><h2>Como é a prova (Analista — Engenheiro Agrônomo)</h2>
+    ${CF.info2 ? CF.info2() : `    <div class="info2"><div class="card"><h2>Como é a prova (Analista — Engenheiro Agrônomo)</h2>
     <div class="tw"><table>
       <tr><th>Módulo</th><th>Disciplina</th><th>Questões</th><th>Tempo diário sugerido (~3 h)</th></tr>
       <tr><td rowspan="3">Conhecimentos Gerais</td><td>Língua Portuguesa</td><td>6</td><td rowspan="3">40 min, alternando (≈ 15 de Português, 10 de RLM e 15 de Adm.)</td></tr>
@@ -1797,7 +1853,7 @@ const Vis = (() => {
     <li>Use os <b>Quadros e fichas</b> para os pares de conceitos que a banca troca e para as fichas de cada lei.</li>
     <li>Analise cada erro e transforme a armadilha em flashcard. A partir de 28/01, faça os <b>simulados completos</b>.</li></ol>
     <p class="muted">Rotina sugerida: ~3 h por dia (1h40 de Agronomia, 30 min de Legislação, 40 min de Conhecimentos gerais e 10 min de revisão dos erros). As questões ficam dentro de cada bloco.</p>
-  </div></div>`;
+  </div></div>`}`;
     pintaFoco(); Flash.ligaHoje(app); Ciclo.ligaHoje(app);
     app.querySelectorAll('[data-ir]').forEach(b => { b.onclick = () => { state.tab = b.dataset.ir; state.filtro = 'todas'; state.tema = ''; state.pag = 1; state.volta = null; render(); if (state.tab !== 'plano') scrollTo(0, 0); }; });
     app.querySelectorAll('[data-at]').forEach(b => { b.onclick = () => { const [i, j, k] = b.dataset.at.split('_').map(Number); o.y = scrollY; irPara(atalhos(PLANO[i].tarefas[j])[k], 'inicio'); }; });
@@ -1892,6 +1948,7 @@ const QTOP = (() => {
       14: [['Lei 14.785/2023: agrotóxicos'], /14\.785|registro de agrotóxico|receituário|receita agronômica|produto genérico|embalage|tríplice lavagem|legislação vigente dos agrotóxicos|comercialização de agrotóxicos/i]
     }
   };
+  if (CONC !== 'ima') Object.keys(T).forEach(k => { if (k !== 'port' && k !== 'rlm') delete T[k]; });
   const cache = {};
   const limpa = s => String(s || '').replace(/<[^>]+>/g, ' ');
   function mapa(id) {
@@ -1899,7 +1956,7 @@ const QTOP = (() => {
     const a = DB.areas[id], tab = T[id] || {}, m = {}, nums = Object.keys(tab).map(Number);
     nums.forEach(n => { m[n] = []; });
     a.questoes.forEach((q, i) => {
-      const pelos = nums.filter(n => tab[n][0].includes(q.tema));
+      const pelos = q.top != null ? [q.top] : nums.filter(n => tab[n][0].includes(q.tema));
       let alvo = pelos;
       if (!alvo.length) {
         const en = limpa(q.q), resto = q.o.map(limpa).join(' ') + ' ' + limpa(q.e); let best = 0;
@@ -1907,7 +1964,7 @@ const QTOP = (() => {
         nums.forEach(n => { const rx = tab[n][1]; const c = 3 * conta(en, rx) + conta(resto, rx) + (id === 'port' && n === 1 && q.base ? 4 : 0) + (n === 0 && q.src && !q.outra ? 6 : 0);
           if (c > best) { best = c; alvo = [n]; } else if (c && c === best) alvo.push(n); });
       }
-      alvo.forEach(n => m[n].push(id + '_' + i));
+      alvo.forEach(n => (m[n] = m[n] || []).push(id + '_' + i));
     });
     return (cache[id] = m);
   }
@@ -1916,7 +1973,7 @@ const QTOP = (() => {
 
 /* ---------- Plano ligado ao conteúdo: numeração, sorteio de 10 questões e progresso automático ---------- */
 const Prog = (() => {
-  const RX = /^(Esp|Leg|Port|RLM|Adm)\.?\s+([\d ,e]+):/;
+  const RX = /^(Esp|Leg|Port|RLM|Adm|Inf)\.?\s+([\d ,e]+):/;
   const nums = s => s.split(/,|\se\s/).map(x => +x.trim()).filter(x => !isNaN(x));
   const TT = {}, TOPT = {}, NUM = {};   /* tarefa → tópicos, tópico → tarefas, tarefa → nº na semana */
   PLANO.forEach((w, i) => { let n = 0; w.tarefas.forEach((t, j) => { const m = t.match(RX); if (!m) return; const ij = i + '_' + j; NUM[ij] = ++n;
@@ -2039,14 +2096,17 @@ const Prog = (() => {
 /* ---------- Sincronização entre aparelhos (gist secreto na conta do GitHub do usuário) ---------- */
 const Sync = (() => {
   const OBJ = ['tasks', 'tasks2', 'ciclos', 'rev', 'anal', 'resp', 'sel', 'errs', 'notas', 'marc', 'hl', 'topok', 'fc', 'fcmeus'];
-  const ARQ = 'estudos-ima-progresso.json', API = 'https://api.github.com';
+  const ARQ = CF.arq, API = 'https://api.github.com';
+  /* a mesma chave do GitHub serve aos dois concursos (cada um usa o seu arquivo no gist): aproveita a do outro, se houver */
+  if (!LS.get('sync', null)) { try { ['ima2_sync', 'irga1_sync'].filter(k => k !== lsk('sync')).some(k => { const o = JSON.parse(localStorage.getItem(k) || 'null');
+    if (o && o.tok) { LS.set('sync', { tok: o.tok, auto: o.auto !== false, dev: o.dev, login: o.login }); return true; } return false; }); } catch (e) {} }
   let cfg = LS.get('sync', null), mesclando = false, rodando = null, timer = 0, sujo = false, estado = cfg ? 'ok' : 'off', msg = '';
   const salvaCfg = () => LS.set('sync', cfg);
   /* carimbo de tempo por item: assim uma tarefa desmarcada ou uma anotação apagada também se propaga */
   const _set = LS.set;
   LS.set = function (k, v) {
     if (!mesclando && OBJ.includes(k)) {
-      let old = {}; try { old = JSON.parse(localStorage.getItem('ima2_' + k) || '{}') || {}; } catch (e) {}
+      let old = {}; try { old = JSON.parse(localStorage.getItem(lsk(k)) || '{}') || {}; } catch (e) {}
       const nv = v || {}, mt = LS.get('mt', {}), m = mt[k] = mt[k] || {}, now = Date.now(); let ch = false;
       new Set([...Object.keys(old), ...Object.keys(nv)]).forEach(e => { if (JSON.stringify(old[e]) !== JSON.stringify(nv[e])) { m[e] = now; ch = true; } });
       if (ch) { _set('mt', mt); _set(k, v); agenda(); return; }
@@ -2081,10 +2141,10 @@ const Sync = (() => {
     return r.json();
   }
   async function conteudo(g) { const f = g.files && g.files[ARQ]; if (!f) return null; if (f.truncated && f.raw_url) { const r = await fetch(f.raw_url, { cache: 'no-store' }); return r.json(); } return JSON.parse(f.content || 'null'); }
-  const pacote = M => JSON.stringify({ app: 'estudos-ima', v: 1, em: Date.now(), por: aparelho(), dados: M.dados, mt: M.mt, sess: M.sess, dia: M.dia, ink: M.ink });
+  const pacote = M => JSON.stringify({ app: CF.app, v: 1, em: Date.now(), por: aparelho(), dados: M.dados, mt: M.mt, sess: M.sess, dia: M.dia, ink: M.ink });
   async function acha() {
     for (let p = 1; p <= 5; p++) { const l = await api('/gists?per_page=100&page=' + p); const g = l.find(x => x.files && x.files[ARQ]); if (g) return g.id; if (l.length < 100) break; }
-    const g = await api('/gists', { method: 'POST', body: JSON.stringify({ description: 'Progresso do app Estudos IMA/SC (sincronização entre aparelhos)', public: false, files: { [ARQ]: { content: pacote(local()) } } }) });
+    const g = await api('/gists', { method: 'POST', body: JSON.stringify({ description: 'Progresso do app ' + CF.nomeApp + ' (sincronização entre aparelhos)', public: false, files: { [ARQ]: { content: pacote(local()) } } }) });
     return g.id;
   }
   function aplica(M, L) {
@@ -2155,9 +2215,9 @@ const Sync = (() => {
   function painel(abrir) { if (abrir !== undefined) pn.hidden = !abrir; if (!pn.hidden) conteudoPainel(); }
   /* ----- site aberto dentro do Claude: o navegador bloqueia o GitHub; leva ao app e permite copiar o progresso ----- */
   const preso = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
-  const APP = 'https://geanjose123-cyber.github.io/estudos-ima/';
+  const APP = 'https://geanjose123-cyber.github.io/estudos-ima/' + (CONC === 'ima' ? '' : '?c=' + CONC);
   /* o GitHub não aceita duas chaves com o mesmo nome ("Note has already been taken"): cada aparelho sugere um nome próprio */
-  const novaChave = () => 'https://github.com/settings/tokens/new?scopes=gist&description=' + encodeURIComponent('Estudos IMA - ' + aparelho() + ' - ' + new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }));
+  const novaChave = () => 'https://github.com/settings/tokens/new?scopes=gist&description=' + encodeURIComponent('Estudos ' + CF.sigla.split('/')[0] + ' - ' + aparelho() + ' - ' + new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }));
   const presoHTML = () => `<div class="sst erro"><i></i><div><b>Nesta página não dá para sincronizar</b><span>O site está aberto dentro do Claude, e aqui o navegador bloqueia a conexão com o GitHub.</span></div></div>
     <p>Para sincronizar, use o <b>app</b>: é o mesmo conteúdo, abre no tablet, no celular e no computador, e lá a chave funciona.</p>
     <a class="btn go" href="${APP}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Abrir o app ↗</a>
@@ -2176,13 +2236,13 @@ const Sync = (() => {
   let cola = '', colaAberto = false;
   const colarHTML = () => `<details class="scola"><summary>Trazer progresso do site</summary>
     <p class="muted" style="font-size:.82rem">Se você estudou pelo site aberto dentro do Claude, lá em ☁️ Sincronizar toque em <b>Copiar o progresso desta página</b> e cole aqui. Os dois progressos são somados; quando o mesmo item mudou nos dois, fica o mais recente.</p>
-    <textarea id="syCola" rows="3" placeholder='{"app":"estudos-ima",…}'></textarea><button class="btn sec" id="syJunta">Juntar ao progresso deste aparelho</button></details>`;
+    <textarea id="syCola" rows="3" placeholder='{"app":"${CF.app}",…}'></textarea><button class="btn sec" id="syJunta">Juntar ao progresso deste aparelho</button></details>`;
   function ligaColar(q) {
     const d = pn.querySelector('.scola'), ta = q('syCola'); if (!d) return;
     d.open = colaAberto; ta.value = cola; d.ontoggle = () => { colaAberto = d.open; }; ta.oninput = () => { cola = ta.value; };
     q('syJunta').onclick = () => {
       let j = null; try { j = JSON.parse(ta.value.trim()); } catch (e) {}
-      if (!j || j.app !== 'estudos-ima' || !j.dados) { Anot.toast('Não reconheci esse texto. Copie de novo no site e cole inteiro.', 6000); return; }
+      if (!j || j.app !== CF.app || !j.dados) { Anot.toast('Não reconheci esse texto. Copie de novo no site e cole inteiro.', 6000); return; }
       const R = j.mt ? j : { dados: Object.fromEntries(OBJ.map(k => [k, j.dados[k] || {}])), mt: {}, sess: j.dados.sess || [], dia: j.dados.dia || {}, ink: j.ink || {} };
       const L = local(), mudou = aplica(mescla(L, R), L);
       cola = ''; colaAberto = false; if (cfg && mudou) agenda(1500); conteudoPainel();
@@ -2234,7 +2294,7 @@ Object.assign(window, { QTOP, Prog, Sync });
 
 /* ---------- Flashcards: baralhos por tópico, repetição espaçada e cartões próprios ---------- */
 const Flash = (() => {
-  const MIN = 6e4, ORDEM = ['esp', 'leg', 'adm', 'port', 'rlm'].filter(id => DB.areas[id]);
+  const MIN = 6e4, ORDEM = ['esp', 'leg', 'adm', 'inf', 'port', 'rlm'].filter(id => DB.areas[id]);
   const ic = n => Vis.ic(n), toast = (m, ms) => Anot.toast(m, ms), $ = id => document.getElementById(id);
   const hash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); };
   const titulo = s => String(s).replace(/^\d+\.\s*/, '');
@@ -2497,7 +2557,7 @@ const Flash = (() => {
       <p class="muted" style="font-size:.88rem;margin:.2em 0 0">${G.dev + nv ? 'Primeiro as revisões vencidas, depois os cartões novos na ordem do plano de estudos.' : G.nov ? 'Você já viu os cartões novos de hoje. Pode adiantar mais 10 ou fazer uma revisão livre.' : 'Você já viu todos os cartões. Volte amanhã para as próximas revisões.'}</p>
       <div class="fc-bts">${G.dev + nv ? `<button class="btn" data-est="all">${ic('play')}Estudar agora</button>` : ''}${!nv && G.nov ? '<button class="btn sec" id="fcMais">+10 cartões novos</button>' : ''}${G.vis ? '<button class="btn sec" id="fcLivre">Revisão livre (20 sorteados)</button>' : ''}</div></div>
     ${cad.length ? `<div class="card"><div class="kick">Seu material</div><h2>Do seu caderno</h2>${linha('cad', '<b>✍️ Solos I</b> — fatores, processos e feições', 'transcritos das suas anotações', cad, ' cad')}</div>` : ''}
-    ${CARDS.some(c => c.cmp) ? `<div class="card"><div class="kick">Método</div><h2>Pares de confusão</h2>${linha('cmp', '<b>⚖️ Quadros comparativos</b> — os conceitos que a FURB troca', 'um cartão por par', CARDS.filter(c => c.cmp))}</div>` : ''}
+    ${CARDS.some(c => c.cmp) ? `<div class="card"><div class="kick">Método</div><h2>Pares de confusão</h2>${linha('cmp', '<b>⚖️ Quadros comparativos</b> — os conceitos que a ' + CF.banca + ' troca', 'um cartão por par', CARDS.filter(c => c.cmp))}</div>` : ''}
     <div class="card"><div class="kick">Baralhos</div><h2>Por disciplina e tópico</h2>
       ${ORDEM.map(id => { const a = DB.areas[id], cs = CARDS.filter(c => c.ar === id), q = conta(cs);
         return `<details class="fcdisc" data-ar="${id}"${V.abertos.has(id) ? ' open' : ''}><summary><span class="ib">${ic(id)}</span><span class="nm">${esc(Vis.curto(a))}<small>${cs.length} cartões · ${q.vis} estudados</small></span><span class="chs">${chips(q)}</span></summary>
@@ -2551,7 +2611,7 @@ const Ciclo = (() => {
     ['Diagnóstico', 10, 'Antes de estudar, responda algumas questões do tópico. Errar aqui é esperado: o erro mostra onde prestar atenção.'],
     ['Compreensão', 25, 'Estude os mecanismos (por que acontece), as relações de causa e efeito e as diferenças entre conceitos parecidos. Não decore listas soltas.'],
     ['Recuperação ativa', 10, 'Feche o material e explique com suas palavras. Só depois abra as respostas para conferir.'],
-    ['Questões', 30, 'Questões da FURB e semelhantes, com o gabarito comentado logo após cada resposta.'],
+    ['Questões', 30, 'Questões da ' + CF.banca + ' e semelhantes, com o gabarito comentado logo após cada resposta.'],
     ['Análise dos erros', 15, 'Para cada erro: por que errou, o que faltou e como reconhecer a armadilha na próxima vez.']
   ];
   const REV = [
@@ -2941,7 +3001,7 @@ const Ciclo = (() => {
   function quadros() {
     const ord = ['esp', 'leg'];
     app.innerHTML = `<div class="pghead"><div class="kick">Meu espaço · método</div><h1 class="h1">Quadros e fichas</h1>
-      <p class="muted">Os pares de conceitos que a FURB mais troca, as fichas de cada lei (competências, prazos, exceções, penalidades e termos trocados) e a árvore de decisão da LC 140. Os mesmos quadros aparecem dentro de cada tópico, e cada par também é um flashcard.</p>
+      <p class="muted">Os pares de conceitos que a ${CF.banca} mais troca, as fichas de cada lei (competências, prazos, exceções, penalidades e termos trocados)${CONC==='ima'?' e a árvore de decisão da LC 140':''}. Os mesmos quadros aparecem dentro de cada tópico, e cada par também é um flashcard.</p>
       <div class="fc-bts"><button class="btn" id="qdFc">🃏 Estudar os pares de confusão</button></div></div>
       ${ord.map(id => { const a = DB.areas[id]; return `<div class="card"><div class="kick">${esc(Vis.curto(a))}</div><h2>${esc(a.nome)}</h2>
         ${a.topicos.map(t => { const n = parseInt(t.t); return tem(id, n) ? `<details class="qd" data-qd="${id}:${n}"><summary><b class="tnum">Tópico ${n}</b> ${esc(titulo(t.t))}${prio(id, n)}</summary>${blocos(id, n)}
@@ -3009,6 +3069,8 @@ function render(){
   if(['banca','erros','simulado'].includes(state.tab)) botaoVolta();
   Anot.decorate(app);
 }
+/* depois de recarregar (ex.: datas do plano do IRGA alteradas), volta à aba pedida */
+try{const t=sessionStorage.getItem('abrir_aba');if(t){sessionStorage.removeItem('abrir_aba');state.tab=t;}}catch(e){}
 render();
 
 /* ---------- recursos do aplicativo ---------- */
@@ -3036,11 +3098,11 @@ renderInicio=function(){
   const bi=document.getElementById('btnInst'); if(bi) bi.onclick=async()=>{instalar.prompt();await instalar.userChoice;instalar=null;render();};
   document.getElementById('btnExp').onclick=()=>{
     const dados={};['tasks','tasks2','ciclos','rev','anal','cicloT','resp','sel','errs','zoom','notas','marc','hl','penSeen','dedo','ferr','cores','topok','sess','dia','aparencia','vol','fc','fcmeus','fcnov'].forEach(k=>dados[k]=LS.get(k,null));dados.ink=Anot.inkAll();
-    const blob=new Blob([JSON.stringify({app:'estudos-ima',data:localISO(new Date()),dados})],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progresso-estudos-ima-'+localISO(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
+    const blob=new Blob([JSON.stringify({app:CF.app,data:localISO(new Date()),dados})],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progresso-'+CF.app+'-'+localISO(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
     document.getElementById('bkmsg').textContent='Arquivo de backup gerado. Guarde-o na pasta de downloads ou na nuvem.';};
   document.getElementById('fileImp').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();
-    r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='estudos-ima')throw 0;Object.entries(j.dados).forEach(([k,v])=>{if(v===null)return;if(k==='ink')Anot.inkImport(v);else LS.set(k,v)});Anot.recarrega();
+    r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!==CF.app)throw 0;Object.entries(j.dados).forEach(([k,v])=>{if(v===null)return;if(k==='ink')Anot.inkImport(v);else LS.set(k,v)});Anot.recarrega();
       document.getElementById('bkmsg').textContent='Progresso importado com sucesso.';setTimeout(render,600);}catch(e){document.getElementById('bkmsg').textContent='Arquivo inválido.';}};r.readAsText(f);};
 };
 if(state.tab==='inicio') render();
