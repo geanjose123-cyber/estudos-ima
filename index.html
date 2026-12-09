@@ -691,6 +691,7 @@ const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 <script src="data/irga/inf.js"></script>
 <script src="data/irga/esp.js"></script>
 <script src="data/irga/esp2.js"></script>
+<script src="data/irga/prova2013.js"></script>
 <script src="data/irga/flash.js"></script>
 <script>DB = DBS[CONC];</script>
 <script>
@@ -1036,7 +1037,13 @@ function renderErros(){
 /* ---------- Simulado ---------- */
 let sim=null;
 const PROP=CF.sim.prop;
-function startSim(n){
+function startSim(n,real){
+  if(real){ /* prova real: todas as questões daquela prova, na ordem original (número da questão no src) */
+    const num=k=>parseInt((findQ(k).src.slice(real.p.length).match(/\d+/)||['0'])[0],10), qs=[];
+    AREAS.forEach(a=>a.questoes.forEach((q,j)=>{if(q.src&&q.src.indexOf(real.p)===0)qs.push(a.id+'_'+j)}));
+    qs.sort((x,y)=>num(x)-num(y));
+    Anot.limpaTmp();sim={qs,resp:{},fim:false,t0:Date.now(),lim:qs.length*CF.sim.seg}; renderSim(); window.scrollTo(0,0); return;
+  }
   const f=n/CF.sim.tot; const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
   /* quantas de cada área: proporção da prova, pelo menos 1 por área e soma exata n (maiores restos) */
   const ex=AREAS.map(a=>(PROP[a.id]||0)*f), K=ex.map(x=>Math.max(1,Math.floor(x)));
@@ -1051,8 +1058,10 @@ function renderSim(){
     app.innerHTML=`<div class="card"><h2>⏱️ Simulado</h2>
       <p>${CF.sim.txt} Banco atual: ${totalQ()} questões.</p>
       <p>${CF.sim.bts.map(([n,t],i)=>`<button class="btn${i?' sec':''}" data-n="${n}">${t}</button>`).join('\n      ')}</p>
+      ${(CF.sim.real||[]).map((r,i)=>`<p style="margin-top:1em"><button class="btn sec" data-r="${i}">${r.t}</button><br><span class="muted" style="font-size:.86rem">${r.txt||''}</span></p>`).join('')}
       <p class="muted">No simulado, o gabarito só aparece ao finalizar, como na prova. As respostas não entram nas estatísticas das áreas, mas os erros vão para a aba "Revisão de erros".</p></div>`;
-    app.querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>startSim(+b.dataset.n)); return;
+    app.querySelectorAll('button[data-n]').forEach(b=>b.onclick=()=>startSim(+b.dataset.n));
+    app.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>startSim(0,CF.sim.real[+b.dataset.r])); return;
   }
   const fim=sim.fim; let ac=0; const pa={};
   sim.qs.forEach((k,n)=>{const id=areaOf(k);pa[id]=pa[id]||[0,0];pa[id][1]++;if(fim&&sim.resp[n]===findQ(k).a){ac++;pa[id][0]++;}});

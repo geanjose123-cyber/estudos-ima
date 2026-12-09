@@ -397,12 +397,38 @@ A('leg', 4, [
  `Um representante de cada Secretaria — **Planejamento, Fazenda e Agricultura**; renovada anualmente em **1/3**.`],
 [`Taxa CDO`,
  `Taxa de **Cooperação e Defesa da Orizicultura**: por saco de 50 kg de arroz em casca, recolhida pelas **indústrias** (substituição tributária). Financia o IRGA.`],
+[`Lei 13.930/2012: cargo, carreira, grau e nível`,
+ `- **Cargo**: atribuições e responsabilidades de **um servidor**
+ - **Carreira**: cargos da **mesma denominação**, pela natureza e grau de conhecimento
+ - **Grau**: posição na categoria (1º por concurso; os demais por **promoção**)
+ - **Nível**: estágio alcançado por **progressão**`],
+[`Carreiras do IRGA (Lei 16.165/2024)`,
+ `**Especialista em Orizicultura** e **Analista Administrativo** (superior); **Técnico em Orizicultura** (médio técnico); **Assistente Administrativo** (médio). **6 graus (A–F) × 3 níveis (I–III)**.`],
+[`Promoção × progressão no IRGA: interstícios`,
+ `- **Promoção** (grau → grau): **4 anos** em A e B; **5 anos** em C, D e E; antiguidade e merecimento alternados
+ - **Progressão** (nível → nível): **2 anos** em A e B; **3 anos** em C a F; avaliação anual de desempenho`],
+[`Jornada no IRGA (Lei 13.930, art. 12)`,
+ `**40 h semanais**; a pedido e com anuência da **Diretoria Executiva**, **30 ou 20 h**, com redução proporcional dos vencimentos.`],
+[`Gratificação de Acompanhamento da Taxa CDO`,
+ `**R$ 1.122,00** por mês, para até **4 servidores**; incorpora-se à aposentadoria após **5 anos consecutivos ou 10 intercalados**.`],
 ]);
 A('leg', 5, [
 [`Decreto 45.746/2008: o que institui`,
  `Código de Conduta da **Alta Administração** (Anexo I), Código de Ética dos **Servidores** do Executivo (Anexo II) e a **Comissão de Ética Pública**, vinculada ao Gabinete do Governador.`],
 [`Conflito de interesses`,
  `Situação em que um **interesse privado** pode influenciar indevidamente o desempenho da **função pública**.`],
+[`Comissão de Ética Pública (Decreto 45.746): composição`,
+ `**5 cidadãos** designados pelo **Governador**; mandato de **2 anos**, **uma recondução**; sem remuneração; Presidente eleito entre os membros, com **voto de qualidade**.`],
+[`Princípios da Comissão de Ética Pública (art. 6º)`,
+ `Legalidade, impessoalidade, moralidade e probidade + proteção da **honra e imagem** do investigado + **preservação da identidade do denunciante** + **autonomia e imparcialidade**.`],
+[`Processo na Comissão de Ética: prazos`,
+ `Instaurado pelo **Presidente da Comissão**; defesa escrita em **15 dias**; **10 dias** sobre documentos novos; decisão pela **maioria**.`],
+[`Sanções do Código de Conduta da Alta Administração`,
+ `**Advertência** (agente no cargo) e **censura ética** (quem já deixou o cargo).`],
+[`Quarentena da alta administração`,
+ `**12 meses** após deixar o cargo: não atua em processo que decidiu, não presta consultoria com informação interna, não representa interesse privado no órgão que dirigiu.`],
+[`Presentes na alta administração: exceções`,
+ `Vedados presentes de interessados, **salvo** de outras autoridades (cortesia, propaganda ou promoção) ou de **pequeno valor**.`],
 ]);
 A('leg', 6, [
 [`Formas de violência (Lei Maria da Penha, art. 7º)`,
@@ -426,6 +452,12 @@ A('leg', 7, [
  `**Sistema Nacional de Promoção da Igualdade Racial**: organiza as políticas dos três entes.`],
 [`Cotas raciais nos concursos do RS`,
  `**Lei 14.147/2012**: reserva para negros e pardos em percentual equivalente à representação na população do Estado; autodeclaração verificada antes da posse.`],
+[`Negro no Estatuto Estadual (Lei RS 13.694/2011)`,
+ `Quem se declare **expressamente** negro, **pardo**, mestiço de ascendência africana ou por expressão equivalente.`],
+[`Quesito raça nos registros (Lei RS 13.694, art. 18)`,
+ `**Obrigatório**, por **autoclassificação**, em todos os registros administrativos de empregadores e trabalhadores, públicos e privados.`],
+[`Lei RS 13.694/2011: nome e vigência`,
+ `Estatuto Estadual da Igualdade Racial **e de Combate à Intolerância Religiosa**; vigência **120 dias** após a publicação.`],
 ]);
 
 /* ===================== Informática ===================== */
@@ -562,8 +594,15 @@ A('inf', 5, [
       ['Exoneração × demissão', '**Exoneração**: a pedido ou de ofício (comissão, estágio insatisfatório) — **não é pena**. **Demissão**: **pena** disciplinar.'],
       ['Abandono × ausências', '**Abandono**: mais de **30 faltas consecutivas**. **Ausências**: mais de **60 dias intercalados** em um ano.'],
       ['Sindicância × PAD', '**Sindicância**: faltas leves (até suspensão de 30 dias); 30 dias. **PAD**: suspensão > 30 dias, demissão e cassação; comissão de 3; 60 + 60 dias.']],
+    'leg:4': [
+      ['Promoção × progressão (Lei 13.930)', '**Promoção**: de um **grau** para o seguinte, por antiguidade e merecimento alternados; 4 anos (A, B) ou 5 anos (C a E). **Progressão**: de um **nível** para o seguinte, no mesmo grau, por avaliação anual; 2 anos (A, B) ou 3 anos (C a F).']],
+    'leg:5': [
+      ['Código de Conduta × Código de Ética', '**Conduta** (Anexo I): **alta administração** (Secretários, Adjuntos, dirigentes); sanções **advertência** e **censura ética**; quarentena de 12 meses. **Ética** (Anexo II): **todos os servidores** do Executivo; deveres e vedações, avaliados pela Comissão.'],
+      ['Advertência × censura ética', '**Advertência**: agente **no exercício** do cargo. **Censura ética**: agente que **já deixou** o cargo.']],
     'leg:6': [
-      ['Violência moral × patrimonial', '**Moral**: calúnia, difamação ou injúria. **Patrimonial**: reter, subtrair ou destruir objetos, documentos, bens e recursos.']]
+      ['Violência moral × patrimonial', '**Moral**: calúnia, difamação ou injúria. **Patrimonial**: reter, subtrair ou destruir objetos, documentos, bens e recursos.']],
+    'leg:7': [
+      ['Negro: lei federal × lei estadual', '**Lei 12.288/2010**: população negra = **pretos e pardos**, pelo quesito do IBGE. **Lei RS 13.694/2011**: quem se declare **expressamente** negro, pardo ou mestiço de ascendência africana.']]
   };
 
   var Fi = function (lei, comp, prazos, exc, pen, termos) { return { lei: lei, l: [['Competências e responsabilidades', comp], ['Prazos e percentuais', prazos], ['Exceções', exc], ['Penalidades', pen], ['Termos que a banca pode trocar', termos]] }; };
@@ -586,24 +625,30 @@ A('inf', 5, [
       'Gerir empresa é proibido, **exceto** como acionista, cotista ou comanditário; dirigir **cooperativa** e entidade de classe é permitido. Procurador junto a repartição: só para benefícios de parentes até o 2º grau e do cônjuge.',
       'Repreensão, suspensão, multa, demissão, cassação de disponibilidade e de aposentadoria, destituição de cargo em comissão ou FG.',
       'Repreensão prescreve em **12 meses** (o texto antigo dizia 6); abandono (**consecutivas**) × ausências (**intercaladas**); instauração do processo **interrompe** a prescrição.'),
-    'leg:4': Fi('Lei 13.697/2011 — IRGA',
+    'leg:4': Fi('Lei 13.697/2011 e Lei 13.930/2012 — IRGA e quadro de pessoal',
       'Autarquia vinculada à **Secretaria da Agricultura**; sede em Porto Alegre. Diretoria (4 membros, nomeados pelo **Governador**); Conselho Deliberativo; Comissão de Controle (**Planejamento, Fazenda e Agricultura**). Servidores regidos pela **LC 10.098** (art. 19).',
-      'Conselho: **200 mil sacos/ano** por município, **2 suplentes**, quórum de **20%**, **4** do comércio e da indústria + **2** da FEARROZ, mandato de **3 anos**, perde o mandato com **3 faltas** seguidas; Comissão de Controle renovada em **1/3** ao ano.',
+      'Conselho: **200 mil sacos/ano** por município, **2 suplentes**, quórum de **20%**, **4** do comércio e da indústria + **2** da FEARROZ, mandato de **3 anos**, perde o mandato com **3 faltas** seguidas; Comissão de Controle renovada em **1/3** ao ano. Quadro de pessoal: **6 graus × 3 níveis**; promoção **4/5 anos**; progressão **2/3 anos**; **40 h** (redutível a 30 ou 20 h); gratificação da CDO **R$ 1.122** para até **4** servidores.',
       'O veto do Presidente tem **efeito suspensivo** e cabe **recurso ao Governador**.',
       '—',
-      'Taxa **CDO** (cooperação e defesa) — por saco de 50 kg, recolhida pelas **indústrias**. Técnico **Superior** Orizícola (agrônomo) × Técnico Orizícola.'),
+      'Taxa **CDO** (cooperação e defesa) — por saco de 50 kg, recolhida pelas **indústrias**. Cargo × carreira × grau × nível (art. 3º da Lei 13.930). Promoção (grau) × progressão (nível). Autarquia **estadual** com quadro **próprio**, representada pelo **Presidente**.'),
+    'leg:5': Fi('Decreto 45.746/2008 — Códigos de Conduta e de Ética',
+      'Comissão de Ética Pública no **Gabinete do Governador**: responde a consultas do Governador e dos Secretários, sugere aperfeiçoamentos, **interpreta** os códigos e decide **casos omissos**, apura condutas da **alta administração**.',
+      '**5** membros, mandato de **2 anos** (uma recondução); defesa em **15 dias**; **10 dias** para documentos novos; quarentena de **12 meses**; dar publicidade a participação de **5%** ou mais em empresa com interesse no Estado.',
+      'Presentes permitidos: de outras autoridades (cortesia, propaganda, promoção) ou de **pequeno valor**. Procedimentos **podem ser sigilosos**, mas o investigado tem **acesso** ao expediente.',
+      '**Advertência** (no cargo) e **censura ética** (fora do cargo); a Comissão pode **sugerir** exoneração ad nutum e enviar ao TCE e ao MP. Sanções disciplinares continuam na LC 10.098.',
+      'Preservação (não publicidade) da identidade do **denunciante**; "Gabinete do Governador" (não Casa Civil); número correto **45.746** (a prova de 2013 escreveu 45.476).'),
     'leg:6': Fi('Lei 11.340/2006 — Maria da Penha',
       'Juiz (medidas protetivas); delegado (afastamento do lar, se o município não é sede de comarca); policial (se não há delegado disponível). Juizados de Violência Doméstica: competência **cível e criminal**.',
       'Decisão sobre medida protetiva em **48 h**; comunicação e decisão do juiz em **24 h** (art. 12-C); descumprimento: **2 a 5 anos** (art. 24-A).',
       'Medidas protetivas **independem** de tipificação penal, inquérito, ação ou boletim de ocorrência. Aplica-se **independentemente da orientação sexual** e da motivação.',
       'Sem Lei 9.099 (art. 41); sem cesta básica ou multa isolada (art. 17); cabe **prisão preventiva** em qualquer fase.',
       'Renúncia à representação: só **perante o juiz**, em audiência, **antes do recebimento** da denúncia. Lesão corporal: **pública incondicionada**.'),
-    'leg:7': Fi('Lei 12.288/2010 e Lei RS 14.147/2012',
+    'leg:7': Fi('Lei 12.288/2010, Lei RS 13.694/2011 e Lei RS 14.147/2012',
       'SINAPIR organiza as políticas dos três entes. Escolas de ensino fundamental e médio, públicas e privadas: história da África e da população negra.',
-      'Cotas nos concursos do RS: percentual **equivalente à representação** de negros e pardos na população do Estado.',
+      'Cotas nos concursos do RS: percentual **equivalente à representação** de negros e pardos na população do Estado. Lei 13.694: cargos públicos **proporcionais** à parcela negra da população; publicidade oficial com artistas negros na proporção do **censo do IBGE**; vigência em **120 dias**.',
       'Autodeclaração verificada **antes da posse**.',
       'Falsidade na autodeclaração: **anulação** da inscrição e dos atos seguintes.',
-      'População negra = **pretos + pardos** (autodeclaração, critério do IBGE). Capoeira = **desporto de criação nacional**.')
+      'População negra = **pretos + pardos** (autodeclaração, critério do IBGE). Capoeira = **desporto de criação nacional**. Quesito raça nos registros (Lei 13.694, art. 18): **obrigatório**, não facultativo.')
   };
 
   Object.keys(M.cmp).forEach(function (k) {
