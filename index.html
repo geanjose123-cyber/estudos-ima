@@ -75,6 +75,9 @@ details.txt{background:var(--pri2);border-color:transparent}
 .links a{display:inline-block;margin:3px 6px 3px 0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--pri);font-size:.88rem}
 .links a.yt{border-color:#e53e3e55;color:#c53030}
 :root[data-theme=dark] .links a.yt{color:#fc8181}
+.links a.sp{border-color:#1db95466;color:#14803c}
+:root[data-theme=dark] .links a.sp{color:#4ade80}
+.links .lsub{display:block;margin-top:6px}
 .q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
 .q .en{font-weight:500;margin-bottom:8px}
 .q button.op{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;font-size:.93rem;min-height:44px;font-family:inherit}
@@ -591,7 +594,7 @@ table.cmp th{text-transform:none;letter-spacing:0;font-size:.8rem}
 @media (max-width:600px){table.cmp tr:first-child{display:none}table.cmp tr,table.ficha tr{display:block;border-bottom:1px solid var(--line);padding:4px 0}table.cmp td,table.ficha th,table.ficha td{display:block;width:auto!important;border:0;padding:3px 2px}}
 .po{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
 .po .prio{margin:3px 0 0;justify-self:start}
-.po .lnkb{display:block;text-align:left;min-height:0;padding:4px 0;font-weight:700}
+.po .lnkb{display:block;text-align:left;min-height:0;padding:4px 0;font-weight:700;white-space:normal}
 @media (max-width:600px){.po{grid-template-columns:1fr}}
 .cy-top{margin:0 0 8px}
 .cy-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -685,6 +688,7 @@ const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 <script src="data/banco.js"></script>
 <script src="data/flash.js"></script>
 <script src="data/metodo.js"></script>
+<script src="data/pod.js"></script>
 <script>DB = DBS.irga = novoDB();</script>
 <script src="data/irga/base.js"></script>
 <script src="data/irga/leg.js"></script>
@@ -804,6 +808,11 @@ const PLANO_IMA = [
    '🎯 Prova: 14/02, 14h15 — 4 horas para 60 questões (média de 4 min por questão)']},
 ];
 const PLANO = CF.plano || PLANO_IMA;
+/* links: vídeo (YouTube), podcast (Spotify) ou página; os podcasts ficam numa linha própria */
+const lnk = ([n, u]) => { const yt = u.includes('youtube'), sp = u.includes('spotify.com');
+  return `<a href="${u}" target="_blank" rel="noopener" class="${yt ? 'yt' : sp ? 'sp' : ''}">${yt ? '▶ ' : sp ? '🎧 ' : '🔗 '}${n}</a>`; };
+const lnks = (ls, tit) => { ls = ls || []; const sp = ls.filter(l => l[1].includes('spotify.com')), ou = ls.filter(l => !l[1].includes('spotify.com'));
+  return (ou.length ? `${tit ? `<b>${tit}</b><br>` : ''}${ou.map(lnk).join('')}` : '') + (sp.length ? `<span class="lsub"><b>🎧 Podcasts no Spotify:</b></span>${sp.map(lnk).join('')}` : ''); };
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state = {tab:'inicio', filtro:'todas', tema:'', pag:1};
 const PAG = 30;
@@ -981,8 +990,8 @@ function renderArea(a){
    <div class="card"><h2>Conteúdo (${a.topicos.length} tópicos)</h2>
      <input type="search" id="busca" placeholder="Buscar no conteúdo desta área (ex.: crase, APP, Koc, outorga)">
      <div id="topicos">${a.topicos.map((t,i)=>`<details data-i="${i}"><summary>${t.t}${Ciclo.prio(a.id,parseInt(t.t))}</summary><div class="ink-host" data-ink="t:${a.id}:${i}"><div class="ink-in"><div data-hl="t:${a.id}:${i}">${t.html}</div></div></div>${Ciclo.blocos(a.id,parseInt(t.t))}${Anot.barTop('t:'+a.id+':'+i)}<div class="tqs"><button class="mini cy" data-cy="${parseInt(t.t)}">▶ Estudar no ciclo de 90 min</button><button class="mini" data-sort="${parseInt(t.t)}">🎲 10 questões deste tópico</button>${Flash.botao(a.id,parseInt(t.t))}</div>
-       <div class="links"><b>Vídeos e links:</b><br>${t.links.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div></details>`).join('')}</div>
-     <div class="links" style="margin-top:12px"><b>Para ir além:</b><br>${(a.extras||[]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube')?'yt':''}">${u.includes('youtube')?'▶ ':'🔗 '}${n}</a>`).join('')}</div>
+       <div class="links">${lnks(t.links,'Vídeos e links:')}</div></details>`).join('')}</div>
+     <div class="links" style="margin-top:12px">${lnks(a.extras,'Para ir além:')}</div>
    </div>
    <div class="card" id="questoes"><h2>Questões de prática <span class="muted" id="placar" style="font-size:.9rem;font-weight:400"></span></h2>
      <p class="muted">${CF.estiloQ} Clique em uma alternativa para ver o gabarito comentado.</p>
@@ -2881,7 +2890,7 @@ const Ciclo = (() => {
         ${er.length || c.conf ? `<div class="box"><b>Preste atenção:</b>${er.length ? ` no diagnóstico você errou ${er.length} de ${c.diag.length}.<ul>${er.map(k => `<li>${esc(corta(limpa(findQ(k).q), 160))}</li>`).join('')}</ul>` : ''}${c.conf ? `<div><b>Você anotou:</b> ${esc(c.conf)}</div>` : ''}</div>` : ''}
         <div class="ink-host" data-ink="t:${P.id}:${P.ix}"><div class="ink-in"><div data-hl="t:${P.id}:${P.ix}">${P.t.html}</div></div></div>
         ${blocos(P.id, P.n)}${Anot.barTop(V.k)}
-        ${P.t.links && P.t.links.length ? `<details class="cy-apoio"><summary>▶ Vídeos e links de apoio (${P.t.links.length})</summary><div class="links">${P.t.links.map(([nm, u]) => `<a href="${u}" target="_blank" rel="noopener" class="${u.includes('youtube') ? 'yt' : ''}">${u.includes('youtube') ? '▶ ' : '🔗 '}${nm}</a>`).join('')}</div></details>` : ''}`;
+        ${P.t.links && P.t.links.length ? `<details class="cy-apoio"><summary>▶ Vídeos, podcasts e links de apoio (${P.t.links.length})</summary><div class="links">${lnks(P.t.links)}</div></details>` : ''}`;
     } else if (p === 2) {
       const ps = perguntas(P.id, P.n, 8);
       corpo = `<p>${E[2]}</p><div class="warn">Não role para cima nem abra o resumo. Responda de memória (escrevendo ou em voz alta) e só então toque na pergunta para conferir.</div>
