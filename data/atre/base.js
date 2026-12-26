@@ -167,6 +167,13 @@
           txt: 'Sorteia questões de todas as áreas na <b>mesma proporção da prova de 2018</b>: na prova 1, Português 25, Ética 10, TI 20 e Matemática e RLM 25; na prova 2, Contabilidade 20, Dir. Administrativo 20, Dir. Constitucional e Penal 20 e Tributário com Legislação do RS 20 (aqui, 10 + 10). Tempo de referência: <b>3 min por questão</b> (4 h por prova de 80).',
           bts: [[40, 'Curto — 40 questões (2 h)'], [80, 'Médio — 80 questões (4 h)'], [160, 'Completo — 160 questões (8 h; as duas provas)']],
           real: [] },
+        nSort: 20, cicloQ: 15, notaLbl: 'Meu resumo',
+        notaPh: 'Meu resumo do tópico: de 5 a 10 linhas com regras, exceções, prazos e armadilhas. Acrescente o que aprender com os erros nas questões.',
+        cicloEst: {
+          ordem: ['cont', 'leg', 'const', 'adm', 'port', 'rlm', 'esp', 'inf', 'etica'], alvo: 4, simMin: 80,
+          peso: { cont: 4, leg: 4, esp: 4, const: 3, adm: 3, port: 3, rlm: 3, inf: 3, etica: 2 },
+          porque: 'Ordem sugerida para quem vem de outra área: primeiro as matérias fiscais e jurídicas, que são novas (Contabilidade e Tributário com 4 sessões por rodada, por serem as mais difíceis); Português e Matemática entram em seguida; a Legislação do RS (ICMS, IPVA, ITCD e taxas) vem depois do Tributário, que é a base dela.'
+        },
         plano: plano,
         rotinaHTML: '<div class="rotina"><div><b>1h15</b><span>Bloco da prova 2: um ciclo de Contabilidade, Tributário/Legislação do RS ou Direito Administrativo, Constitucional e Penal (alterne)</span></div><div><b>1h</b><span>Bloco da prova 1: Português ou Matemática e RLM (alterne), com 15 min de Ética ou TI</span></div><div><b>30 min</b><span>Questões FCC do dia + revisão dos erros</span></div></div>' +
           '<p class="muted" style="font-size:.86rem;margin:.4em 0 0">No ATRE as duas provas pesam o mesmo (80 questões cada), e a prova 1 tem 50 questões de Português e Matemática: por isso o bloco geral é maior aqui do que no plano do AFRE. Não há discursiva.</p>',
@@ -249,7 +256,7 @@
       '<div class="card"><h2>Novo concurso</h2><div class="tw"><table>' +
       '<tr><td>Banca</td><td>FCC (contratada em setembro de 2026)</td></tr><tr><td>Vagas previstas</td><td>17 ATRE (+ 29 AFRE)</td></tr><tr><td>Edital</td><td>não publicado — provável em 2027</td></tr><tr><td>Data da prova</td><td>a definir — informe-a no Plano para ajustar as etapas</td></tr></table></div>' +
       '<p class="muted">Acompanhe em <a href="https://receita.fazenda.rs.gov.br" target="_blank" rel="noopener">receita.fazenda.rs.gov.br</a> e no Diário Oficial do Estado.</p></div>' +
-      '<div class="card"><h2>Como usar este material</h2><ol><li>Siga o <b>Plano de estudos</b> (9 etapas) e marque as tarefas.</li><li>Estude cada tópico no <b>▶ ciclo de 90 min</b>.</li><li>Faça as <b>revisões do dia</b> aqui no painel (mesmo dia, 1, 3, 7, 14 e 30 dias), respondendo sem consultar.</li><li>Use os <b>Quadros e fichas</b> para os pares que a FCC troca (isenção × não incidência, contribuinte × responsável, provisão × passivo contingente).</li><li>Na reta final, faça <b>simulados completos</b>: as duas provas de 4 h no mesmo dia.</li></ol>' +
+      '<div class="card"><h2>Como usar este material</h2><ol><li>Siga o <b>Ciclo de estudos</b>: as sessões de cada dia aparecem aqui no painel (se preferir datas fixas, a mesma aba tem o plano em 9 etapas).</li><li>Estude cada tópico no <b>▶ ciclo de 90 min</b>.</li><li>Faça as <b>revisões do dia</b> aqui no painel (mesmo dia, 1, 3, 7, 14 e 30 dias), respondendo sem consultar.</li><li>Use os <b>Quadros e fichas</b> para os pares que a FCC troca (isenção × não incidência, contribuinte × responsável, provisão × passivo contingente).</li><li>Na reta final, faça <b>simulados completos</b>: as duas provas de 4 h no mesmo dia.</li></ol>' +
       '<p class="muted">O progresso do ATRE é separado do AFRE, do IMA/SC e do IRGA: troque de concurso no menu lateral. Se você já estudou pelo plano do AFRE, os tópicos em comum precisam ser marcados de novo aqui.</p></div></div>';
   }
 

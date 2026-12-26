@@ -1,5 +1,5 @@
 /* Service worker: guarda todos os arquivos para uso sem internet */
-const CACHE = 'estudos-ima-v19';
+const CACHE = 'estudos-ima-v20';
 const FILES = ['./','./index.html','./manifest.webmanifest','./plano-estudos.pdf',
   './data/port.js','./data/rlm.js','./data/adm.js','./data/leg.js','./data/esp1.js','./data/esp2.js','./data/banco.js','./data/flash.js','./data/metodo.js','./data/pod.js',
   './data/irga/base.js','./data/irga/leg.js','./data/irga/inf.js','./data/irga/esp.js','./data/irga/esp2.js','./data/irga/prova2013.js','./data/irga/flash.js','./data/irga/pod.js',

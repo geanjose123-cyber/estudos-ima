@@ -122,6 +122,14 @@
           txt: 'Sorteia questões de todas as áreas na <b>mesma proporção da prova de 2018</b> (Português 26, RLM 20, TI 26, Direito Civil/Empresarial/Penal 28, Constitucional e Administrativo 20, Tributário 30, Contabilidade 30, Legislação Tributária RS 40 e Auditoria 40), com tempo de referência de <b>3 min por questão</b>. A FCC deve fazer 80 questões de Conhecimentos Gerais e 80 de Específicos, em dois dias.',
           bts: [[40, 'Curto — 40 questões (2 h)'], [80, 'Médio — 80 questões (4 h)'], [160, 'Completo — 160 questões (8 h; faça em dois dias)']],
           real: [] },
+        nSort: 20, cicloQ: 15, notaLbl: 'Meu resumo',
+        notaPh: 'Meu resumo do tópico: de 5 a 10 linhas com regras, exceções, prazos e armadilhas. Acrescente o que aprender com os erros nas questões.',
+        cicloEst: {
+          ordem: ['cont', 'leg', 'adm', 'port', 'esp', 'aud', 'rlm', 'inf', 'priv'], alvo: 4, simMin: 80,
+          peso: { cont: 4, leg: 4, esp: 4, aud: 4, adm: 3, port: 3, rlm: 3, inf: 3, priv: 3 },
+          porque: 'Ordem sugerida: primeiro a base de toda prova fiscal (Contabilidade, Tributário, Constitucional e Administrativo, Português); depois as matérias de maior peso no AFRE (Legislação do RS e Auditoria, 40 pontos cada); por fim Raciocínio Lógico, TI e Direito Civil, Empresarial e Penal.',
+          disc: '<b>Discursiva do AFRE:</b> na fase final, escreva uma questão discursiva por semana (ICMS, CTN, Contabilidade ou Auditoria), com tempo e limite de linhas, e confira com a lei.'
+        },
         plano: plano,
         rotinaHTML: '<div class="rotina"><div><b>1h30</b><span>Bloco específico: um ciclo de 90 min de Tributário, Legislação do RS, Contabilidade ou Auditoria (alterne)</span></div><div><b>45 min</b><span>Bloco geral: Português, RLM, TI ou os Direitos (alterne)</span></div><div><b>30 min</b><span>Questões FCC do dia + revisão dos erros</span></div><div><b>1× por semana</b><span>Discursiva: uma resposta escrita à mão, com tempo</span></div></div>' +
           '<p class="muted" style="font-size:.86rem;margin:.4em 0 0">Em 2018, 190 das 260 questões eram de matérias fiscais e jurídicas, e a Legislação Tributária do RS e a Auditoria tinham 40 questões cada. Por isso o bloco específico vem primeiro todos os dias. Prioridade dentro da Legislação Estadual: ICMS (regra-matriz, base de cálculo, créditos e substituição tributária) e o processo administrativo tributário.</p>',
@@ -201,7 +209,7 @@
       '<div class="card"><h2>Novo concurso</h2><div class="tw"><table>' +
       '<tr><td>Banca</td><td>FCC (contratada em setembro de 2026)</td></tr><tr><td>Vagas previstas</td><td>29 AFRE + 17 ATRE</td></tr><tr><td>Edital</td><td>não publicado — provável em 2027</td></tr><tr><td>Data da prova</td><td>a definir — informe-a no Plano para ajustar as etapas</td></tr></table></div>' +
       '<p class="muted">Acompanhe em <a href="https://receita.fazenda.rs.gov.br" target="_blank" rel="noopener">receita.fazenda.rs.gov.br</a> e no Diário Oficial do Estado.</p></div>' +
-      '<div class="card"><h2>Como usar este material</h2><ol><li>Siga o <b>Plano de estudos</b> (10 etapas) e marque as tarefas.</li><li>Estude cada tópico no <b>▶ ciclo de 90 min</b>.</li><li>Faça as <b>revisões do dia</b> aqui no painel (mesmo dia, 1, 3, 7, 14 e 30 dias), respondendo sem consultar.</li><li>Use os <b>Quadros e fichas</b> para os pares que a FCC troca (decadência × prescrição, provisão × passivo contingente, ressalva × adversa).</li><li>Na reta final, faça <b>simulados completos</b> e escreva discursivas com tempo.</li></ol>' +
+      '<div class="card"><h2>Como usar este material</h2><ol><li>Siga o <b>Ciclo de estudos</b>: as sessões de cada dia aparecem aqui no painel (se preferir datas fixas, a mesma aba tem o plano em 10 etapas).</li><li>Estude cada tópico no <b>▶ ciclo de 90 min</b>.</li><li>Faça as <b>revisões do dia</b> aqui no painel (mesmo dia, 1, 3, 7, 14 e 30 dias), respondendo sem consultar.</li><li>Use os <b>Quadros e fichas</b> para os pares que a FCC troca (decadência × prescrição, provisão × passivo contingente, ressalva × adversa).</li><li>Na reta final, faça <b>simulados completos</b> e escreva discursivas com tempo.</li></ol>' +
       '<p class="muted">O progresso da Sefaz é separado do IMA/SC e do IRGA: troque de concurso no menu lateral.</p></div></div>';
   }
 
