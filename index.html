@@ -12,7 +12,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Plano de Estudos – Eng. Agrônomo IMA/SC 2026</title>
-<script>try{var c=new URLSearchParams(location.search).get('c')||localStorage.getItem('estudos_conc');if(c==='irga'||c==='sefaz')document.documentElement.dataset.conc=c;}catch(e){}try{var a=localStorage.getItem('ima2_aparencia');a=a?JSON.parse(a):'auto';var d=a==='escuro'||(a!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var s=localStorage.getItem('ima2_side');s=s?JSON.parse(s):null;if(innerWidth>=760&&(s==='rail'||(s===null&&innerWidth<1000)))document.documentElement.classList.add('rail')}catch(e){}</script>
+<script>try{var c=new URLSearchParams(location.search).get('c')||localStorage.getItem('estudos_conc');if(c==='irga'||c==='sefaz'||c==='atre')document.documentElement.dataset.conc=c;}catch(e){}try{var a=localStorage.getItem('ima2_aparencia');a=a?JSON.parse(a):'auto';var d=a==='escuro'||(a!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var s=localStorage.getItem('ima2_side');s=s?JSON.parse(s):null;if(innerWidth>=760&&(s==='rail'||(s===null&&innerWidth<1000)))document.documentElement.classList.add('rail')}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;
   --bg:#f6f7f3; --card:#ffffff; --ink:#1d2a1f; --muted:#5d6b5f; --line:#dfe5dc;
@@ -27,7 +27,10 @@
 :root[data-conc=sefaz]{--pri:#2f4b8a;--pri-d:#253c70;--pri2:#e5eaf5;--hd:#2f4b8a;--hero:#2b4277}
 :root[data-conc=sefaz][data-theme=light]{--pri:#2f4b8a;--pri-d:#253c70;--pri2:#e5eaf5;--hd:#2f4b8a;--hero:#2b4277}
 :root[data-conc=sefaz][data-theme=dark]{--pri:#8fa8e8;--pri2:#1e2536;--hd:#22304f;--hero:#263a66}
-#side .goal .conc{display:flex;gap:4px;margin-top:9px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+:root[data-conc=atre]{--pri:#5b3f8c;--pri-d:#4a3274;--pri2:#ede7f6;--hd:#5b3f8c;--hero:#4e3678}
+:root[data-conc=atre][data-theme=light]{--pri:#5b3f8c;--pri-d:#4a3274;--pri2:#ede7f6;--hd:#5b3f8c;--hero:#4e3678}
+:root[data-conc=atre][data-theme=dark]{--pri:#b49ae6;--pri2:#2a2236;--hd:#35284d;--hero:#3d2d5c}
+#side .goal .conc{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:9px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
 #side .goal .conc button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.78rem;font-weight:700;border-radius:7px;padding:6px 4px;cursor:pointer;min-height:32px}
 #side .goal .conc button.on{background:var(--pri);color:var(--card)}
 #side .goal .conc button:not(.on):hover{background:var(--pri2);color:var(--pri)}
@@ -667,10 +670,10 @@ details.card.cy-apoio summary{color:var(--ink)}
 
 <script>
 /* ---------- base de dados e utilitários ----------
-   O app guarda três concursos separados: cada um tem a sua base (DBS.ima, DBS.irga, DBS.sefaz), o seu progresso
+   O app guarda quatro concursos separados: cada um tem a sua base (DBS.ima, DBS.irga, DBS.sefaz, DBS.atre), o seu progresso
    no aparelho (prefixo próprio no localStorage) e o seu plano. Os arquivos de data/ preenchem DB;
    o concurso escolhido fica em localStorage "estudos_conc" (ou ?c=irga na URL). */
-const CONCS = ['ima', 'irga', 'sefaz'];
+const CONCS = ['ima', 'irga', 'sefaz', 'atre'];
 const CONC = (() => { try { const u = new URLSearchParams(location.search).get('c'); if (CONCS.includes(u)) { localStorage.setItem('estudos_conc', u); return u; }
   const s = localStorage.getItem('estudos_conc'); return CONCS.includes(s) ? s : 'ima'; } catch (e) { return 'ima'; } })();
 const DBS = {};
@@ -711,6 +714,13 @@ const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 <script src="data/sefaz/banco.js"></script>
 <script src="data/sefaz/flash.js"></script>
 <script src="data/sefaz/pod.js"></script>
+<script>DB = DBS.atre = novoDB();</script>
+<script src="data/atre/base.js"></script>
+<script src="data/atre/gerais.js"></script>
+<script src="data/atre/juridicas.js"></script>
+<script src="data/atre/fiscal.js"></script>
+<script src="data/atre/flash.js"></script>
+<script src="data/atre/pod.js"></script>
 <script>DB = DBS[CONC];</script>
 <script>
 {
@@ -847,7 +857,7 @@ document.getElementById('countdown').textContent = diasProva()===null ? 'data da
   g.querySelector('.g2').textContent=CF.cargo; g.querySelector('.g3').textContent=CF.provaTxt;
   const bb=document.querySelector('#side .brand .bt b'); if(bb&&CONC!=='ima'&&CF.sigla){const [s1,s2]=CF.sigla.split('/'); bb.innerHTML=esc(s1)+(s2?'<i>/'+esc(s2)+'</i>':'');}
   const d=document.createElement('div'); d.className='conc'; d.setAttribute('role','group'); d.setAttribute('aria-label','Concurso');
-  d.innerHTML=[['ima','IMA/SC'],['irga','IRGA/RS'],['sefaz','Sefaz/RS']].map(([c,n])=>`<button data-conc="${c}" class="${c===CONC?'on':''}" aria-pressed="${c===CONC}" title="${c===CONC?'Concurso aberto':'Trocar para '+n+' (o progresso de cada concurso fica separado)'}">${n}</button>`).join('');
+  d.innerHTML=[['ima','IMA/SC'],['irga','IRGA/RS'],['sefaz','AFRE/RS'],['atre','ATRE/RS']].map(([c,n])=>`<button data-conc="${c}" class="${c===CONC?'on':''}" aria-pressed="${c===CONC}" title="${c===CONC?'Concurso aberto':'Trocar para '+n+' (o progresso de cada concurso fica separado)'}">${n}</button>`).join('');
   g.appendChild(d);
   const pdf=document.querySelector('#side a[href="plano-estudos.pdf"]'); if(pdf&&CONC!=='ima'){ if(CF.pdf) pdf.href=CF.pdf; else pdf.remove(); }
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.conc; if(c===CONC) return;
@@ -903,12 +913,13 @@ function renderBanca(){
 
 /* ---------- Plano ---------- */
 /* Atalhos do plano: cada tarefa ganha botões que levam ao conteúdo correspondente */
-const SIG={Esp:'esp',Leg:'leg',Port:'port',RLM:'rlm',Adm:'adm',Inf:'inf',Cont:'cont',Aud:'aud',Priv:'priv'};
+const SIG={Esp:'esp',Leg:'leg',Port:'port',RLM:'rlm',Adm:'adm',Inf:'inf',Cont:'cont',Aud:'aud',Priv:'priv','Ética':'etica',Const:'const'};
+const SEMPT=s=>s==='RLM'||s==='Ética';
 const topIdx=(id,n)=>DB.areas[id]?DB.areas[id].topicos.findIndex(t=>t.t.startsWith(n+'.')):-1;
 function atalhos(txt){
-  const out=[]; const top=(sig,n)=>{const id=SIG[sig];if(topIdx(id,n)>=0)out.push({l:`📖 Abrir ${sig}${sig==='RLM'?'':'.'} ${n}`,tab:id,top:n})};
-  const m=txt.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv)\.?\s+([\d ,e]+):/);
-  if(m){const ns=m[2].split(/,|\se\s/).map(s=>+s.trim()).filter(n=>!isNaN(n)&&topIdx(SIG[m[1]],n)>=0);ns.forEach(n=>out.push({l:ns.length>1?`▶ Ciclo · ${m[1]}${m[1]==='RLM'?'':'.'} ${n}`:'▶ Ciclo de 90 min',tab:SIG[m[1]],ciclo:n}));}
+  const out=[]; const top=(sig,n)=>{const id=SIG[sig];if(topIdx(id,n)>=0)out.push({l:`📖 Abrir ${sig}${SEMPT(sig)?'':'.'} ${n}`,tab:id,top:n})};
+  const m=txt.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const)\.?\s+([\d ,e]+):/);
+  if(m){const ns=m[2].split(/,|\se\s/).map(s=>+s.trim()).filter(n=>!isNaN(n)&&topIdx(SIG[m[1]],n)>=0);ns.forEach(n=>out.push({l:ns.length>1?`▶ Ciclo · ${m[1]}${SEMPT(m[1])?'':'.'} ${n}`:'▶ Ciclo de 90 min',tab:SIG[m[1]],ciclo:n}));}
   if(m) m[2].split(/,|\se\s/).map(s=>s.trim()).filter(Boolean).forEach(n=>top(m[1],+n));
   if(m) out.push({l:'🎲 10 questões',tab:SIG[m[1]],sort:Prog.nums(m[2]),rot:txt});
   if(/Raio-X da banca/.test(txt)) out.push({l:'🎯 Abrir Raio-X da banca',tab:'banca'});
@@ -1612,6 +1623,8 @@ const Vis = (() => {
     quadros: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M12 9.5v10"/>',
     cont: '<rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 14.5h2M12 14.5h2M8 18h2M12 18h4M16 14.5v3.5"/>',
     aud: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5M8 10.5l2 2 3.5-4"/>',
+    etica: '<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+    const: '<path d="M7.5 4h11v12.5a3.5 3.5 0 0 1-3.5 3.5H6.5A2.5 2.5 0 0 1 4 17.5V16h11v1.5a2.5 2.5 0 0 0 5 0"/><path d="M7.5 4A2.5 2.5 0 0 0 5 6.5V16M10.5 8h5M10.5 11.5h5"/>',
     priv: '<path d="M6.5 3.5h8l4 4v13h-12z"/><path d="M14.5 3.5v4h4M9.5 12h6M9.5 15.5h6M9.5 8.5h2"/>',
     trib: '<circle cx="9" cy="9" r="5.5"/><path d="M9 6.5v5M7.3 7.8c0-.8.8-1.3 1.7-1.3s1.7.5 1.7 1.2c0 1.6-3.4.9-3.4 2.5 0 .7.8 1.3 1.7 1.3s1.7-.5 1.7-1.3"/><path d="M13.5 13.5h7v7h-7zM16 16h2"/>',
     flash: '<rect x="3.5" y="7.5" width="12.5" height="13" rx="2.2"/><path d="M8 7.5V5.7a2.2 2.2 0 0 1 2.2-2.2h8.1a2.2 2.2 0 0 1 2.2 2.2v8.6a2.2 2.2 0 0 1-2.2 2.2H16"/><path d="M7 14h5.5"/>'
@@ -1843,7 +1856,7 @@ const Vis = (() => {
         <div class="acts"><button class="cta" data-ir="plano">${ic('play')}Continuar o plano</button><button class="lnk" data-ir="simulado">Fazer um simulado ${ic('seta')}</button></div>
         <svg class="deco ic" viewBox="0 0 24 24" aria-hidden="true">${P.alvo}</svg><div class="deco2">${CF.sigla} · ${CF.ano}</div></div>
       <div class="card"><div class="chd"><div><div class="kick">Próximos passos</div><h2>Por onde começar</h2></div><button class="lnkb" data-ir="plano">Ver plano ${ic('seta')}</button></div>
-        ${px.lista.length ? px.lista.map((x, n) => { const at = atalhos(x.t), m = x.t.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv)\b/), wk = PLANO[x.i], ia = at.findIndex(z => !z.sort && z.ciclo === undefined), ic0 = at.findIndex(z => z.ciclo !== undefined);
+        ${px.lista.length ? px.lista.map((x, n) => { const at = atalhos(x.t), m = x.t.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const)\b/), wk = PLANO[x.i], ia = at.findIndex(z => !z.sort && z.ciclo === undefined), ic0 = at.findIndex(z => z.ciclo !== undefined);
           return `<div class="passo"><span class="n">${String(n + 1).padStart(2, '0')}</span><div><div class="ar">${m ? SIGN[m[1]] + (Prog.num(x.i + '_' + x.j) ? ' · Tópico ' + Prog.num(x.i + '_' + x.j) : '') : 'Plano'}</div><div class="t">${x.t}</div><div class="m">Etapa ${x.i + 1} · ${fm(wk.ini)} a ${fm(wk.fim)}</div></div>
             <div class="bs">${ic0 >= 0 ? `<button class="sbtn cyb" data-at="${x.i}_${x.j}_${ic0}" title="Estudar no ciclo de 90 min">▶ Ciclo</button>` : ''}${ia >= 0 ? `<button class="sbtn" data-at="${x.i}_${x.j}_${ia}">Abrir ${ic('seta')}</button>` : ''}${at.some(z => z.sort) ? `<button class="sbtn" data-sq="${x.i}_${x.j}" title="Sortear 10 questões deste assunto">🎲 10 questões</button>` : ''}<button class="sbtn ok" data-feito="${x.i}_${x.j}" title="Marcar como feita" aria-label="Marcar como feita">${ic('check')}</button></div></div>`; }).join('')
           : `<div class="vazio"><div class="vi">${ic('check')}</div><b>Plano em dia!</b>Todas as tarefas até aqui estão marcadas.</div>`}
@@ -1984,7 +1997,7 @@ const QTOP = (() => {
       14: [['Lei 14.785/2023: agrotóxicos'], /14\.785|registro de agrotóxico|receituário|receita agronômica|produto genérico|embalage|tríplice lavagem|legislação vigente dos agrotóxicos|comercialização de agrotóxicos/i]
     }
   };
-  if (CONC !== 'ima') Object.keys(T).forEach(k => { if (k !== 'port' && k !== 'rlm') delete T[k]; });
+  if (CONC !== 'ima') { const keep = CF.qtopKeep || ['port', 'rlm']; Object.keys(T).forEach(k => { if (!keep.includes(k)) delete T[k]; }); }
   const cache = {};
   const limpa = s => String(s || '').replace(/<[^>]+>/g, ' ');
   function mapa(id) {
@@ -2009,7 +2022,7 @@ const QTOP = (() => {
 
 /* ---------- Plano ligado ao conteúdo: numeração, sorteio de 10 questões e progresso automático ---------- */
 const Prog = (() => {
-  const RX = /^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv)\.?\s+([\d ,e]+):/;
+  const RX = /^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const)\.?\s+([\d ,e]+):/;
   const nums = s => s.split(/,|\se\s/).map(x => +x.trim()).filter(x => !isNaN(x));
   const TT = {}, TOPT = {}, NUM = {};   /* tarefa → tópicos, tópico → tarefas, tarefa → nº na semana */
   PLANO.forEach((w, i) => { let n = 0; w.tarefas.forEach((t, j) => { const m = t.match(RX); if (!m) return; const ij = i + '_' + j; NUM[ij] = ++n;
@@ -2134,7 +2147,7 @@ const Sync = (() => {
   const OBJ = ['tasks', 'tasks2', 'ciclos', 'rev', 'anal', 'resp', 'sel', 'errs', 'notas', 'marc', 'hl', 'topok', 'fc', 'fcmeus'];
   const ARQ = CF.arq, API = 'https://api.github.com';
   /* a mesma chave do GitHub serve aos dois concursos (cada um usa o seu arquivo no gist): aproveita a do outro, se houver */
-  if (!LS.get('sync', null)) { try { ['ima2_sync', 'irga1_sync', 'sefaz1_sync'].filter(k => k !== lsk('sync')).some(k => { const o = JSON.parse(localStorage.getItem(k) || 'null');
+  if (!LS.get('sync', null)) { try { ['ima2_sync', 'irga1_sync', 'sefaz1_sync', 'atre1_sync'].filter(k => k !== lsk('sync')).some(k => { const o = JSON.parse(localStorage.getItem(k) || 'null');
     if (o && o.tok) { LS.set('sync', { tok: o.tok, auto: o.auto !== false, dev: o.dev, login: o.login }); return true; } return false; }); } catch (e) {} }
   let cfg = LS.get('sync', null), mesclando = false, rodando = null, timer = 0, sujo = false, estado = cfg ? 'ok' : 'off', msg = '';
   const salvaCfg = () => LS.set('sync', cfg);
@@ -2330,7 +2343,7 @@ Object.assign(window, { QTOP, Prog, Sync });
 
 /* ---------- Flashcards: baralhos por tópico, repetição espaçada e cartões próprios ---------- */
 const Flash = (() => {
-  const MIN = 6e4, ORDEM = ['esp', 'leg', 'cont', 'aud', 'adm', 'priv', 'inf', 'port', 'rlm'].filter(id => DB.areas[id]);
+  const MIN = 6e4, ORDEM = ['esp', 'leg', 'cont', 'aud', 'adm', 'const', 'priv', 'etica', 'inf', 'port', 'rlm'].filter(id => DB.areas[id]);
   const ic = n => Vis.ic(n), toast = (m, ms) => Anot.toast(m, ms), $ = id => document.getElementById(id);
   const hash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36); };
   const titulo = s => String(s).replace(/^\d+\.\s*/, '');

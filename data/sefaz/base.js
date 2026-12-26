@@ -113,6 +113,7 @@
         curto: { port: 'Português', rlm: 'Raciocínio Lógico', inf: 'Tecnologia da Informação', priv: 'Dir. Civil, Empresarial e Penal', adm: 'Dir. Constitucional e Administrativo', leg: 'Direito Tributário', cont: 'Contabilidade', esp: 'Legislação Tributária RS', aud: 'Auditoria' },
         sign: { Esp: 'Legislação Tributária RS', Leg: 'Direito Tributário', Cont: 'Contabilidade', Aud: 'Auditoria', Adm: 'Dir. Constitucional e Administrativo', Priv: 'Dir. Civil, Empresarial e Penal', Inf: 'Tecnologia da Informação' },
         icone: { esp: 'trib', leg: 'leg' },
+        qtopKeep: ['port', 'rlm', 'adm'],
         prioTit: 'Prioridades de Legislação Tributária do RS',
         quadros: ['esp', 'leg', 'cont', 'aud', 'adm', 'priv'],
         sim: { prop: { port: 26, rlm: 20, inf: 26, priv: 28, adm: 20, leg: 30, cont: 30, esp: 40, aud: 40 }, tot: 260, seg: 180,
@@ -158,7 +159,7 @@
   /* ================= Raio-X da banca (aba 🎯) ================= */
   function bancaHTML() {
     return '<div class="card"><h2>🔎 Raio-X: o concurso da Sefaz/RS e a FCC</h2>' +
-      '<p><b>Situação (dezembro de 2026):</b> a Secretaria da Fazenda contratou a <b>Fundação Carlos Chagas (FCC)</b> por dispensa de licitação (autorizada em 24/09/2026, publicada no Diário Oficial em 29/09/2026) para o concurso de <b>Auditor Fiscal da Receita Estadual (AFRE)</b> e <b>Técnico Tributário da Receita Estadual (ATRE)</b>. As notícias falam em <b>46 vagas</b> (29 de AFRE e 17 de ATRE). O edital ainda não foi publicado, e o novo governo, que assume em janeiro de 2027, indicou que vai reavaliar o quadro antes de lançá-lo: o mais provável é que o edital saia em 2027.</p>' +
+      '<p><b>Situação (dezembro de 2026):</b> a Secretaria da Fazenda contratou a <b>Fundação Carlos Chagas (FCC)</b> por dispensa de licitação (autorizada em 24/09/2026, publicada no Diário Oficial em 29/09/2026) para o concurso de <b>Auditor Fiscal da Receita Estadual (AFRE)</b> e <b>Analista Tributário da Receita Estadual (ATRE)</b>, o antigo Técnico Tributário. As notícias falam em <b>46 vagas</b> (29 de AFRE e 17 de ATRE). O edital ainda não foi publicado, e o novo governo, que assume em janeiro de 2027, indicou que vai reavaliar o quadro antes de lançá-lo: o mais provável é que o edital saia em 2027.</p>' +
       '<p><b>Prova prevista</b> (proposta divulgada pela imprensa especializada, a confirmar no edital): para AFRE, <b>80 questões objetivas de Conhecimentos Gerais</b>, <b>80 de Conhecimentos Específicos</b> e uma <b>prova discursiva com 3 questões</b> de Específicos, eliminatória e classificatória; para ATRE, 80 + 80 objetivas, sem discursiva. A aplicação pode ser em dois dias (sábado à tarde e domingo).</p>' +
       '<div class="warn"><b>Este material é uma projeção.</b> Ele segue o <b>programa de 2018</b> (Cebraspe), atualizado com as leis que mudaram depois — sobretudo a <b>reforma tributária</b> (EC 132/2023 e LC 214/2025) e as alterações do ICMS (LC 190/2022 e LC 194/2022). Quando o edital da FCC sair, confira o programa: matérias podem entrar, sair ou mudar de peso.</div></div>' +
       '<div class="card"><h2>Como foi a prova de 2018 (Cebraspe)</h2><div class="tw"><table><tr><th>Bloco</th><th>Disciplinas</th><th>Questões</th></tr>' +

@@ -1,9 +1,10 @@
 /* Service worker: guarda todos os arquivos para uso sem internet */
-const CACHE = 'estudos-ima-v18';
+const CACHE = 'estudos-ima-v19';
 const FILES = ['./','./index.html','./manifest.webmanifest','./plano-estudos.pdf',
   './data/port.js','./data/rlm.js','./data/adm.js','./data/leg.js','./data/esp1.js','./data/esp2.js','./data/banco.js','./data/flash.js','./data/metodo.js','./data/pod.js',
   './data/irga/base.js','./data/irga/leg.js','./data/irga/inf.js','./data/irga/esp.js','./data/irga/esp2.js','./data/irga/prova2013.js','./data/irga/flash.js','./data/irga/pod.js',
   './data/sefaz/base.js','./data/sefaz/gerais.js','./data/sefaz/adm.js','./data/sefaz/trib.js','./data/sefaz/rs.js','./data/sefaz/cont.js','./data/sefaz/banco.js','./data/sefaz/flash.js','./data/sefaz/pod.js',
+  './data/atre/base.js','./data/atre/gerais.js','./data/atre/juridicas.js','./data/atre/fiscal.js','./data/atre/flash.js','./data/atre/pod.js',
   './icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
