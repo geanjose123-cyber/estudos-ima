@@ -754,6 +754,7 @@ const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 <script src="data/atre/fiscal.js"></script>
 <script src="data/atre/flash.js"></script>
 <script src="data/atre/pod.js"></script>
+<script src="data/furb2.js"></script>
 <script>DB = DBS[CONC];</script>
 <script>
 {
@@ -877,10 +878,11 @@ const PAG = 30;
 const app = document.getElementById('app');
 const areaOf = key => key.slice(0,key.lastIndexOf('_'));
 const findQ = key => {const a=DB.areas[areaOf(key)]; return a ? a.questoes[+key.slice(key.lastIndexOf('_')+1)] : undefined};
-const totalQ = () => AREAS.reduce((s,a)=>s+a.questoes.length,0);
-const realQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.src&&!q.outra).length,0);
-const outrasQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.outra).length,0);
-const novasQ = () => AREAS.reduce((s,a)=>s+a.questoes.filter(q=>q.nova).length,0);
+const vivas = a => a.questoes.filter(q=>!q.off);
+const totalQ = () => AREAS.reduce((s,a)=>s+vivas(a).length,0);
+const realQ = () => AREAS.reduce((s,a)=>s+vivas(a).filter(q=>q.src&&!q.outra).length,0);
+const outrasQ = () => AREAS.reduce((s,a)=>s+vivas(a).filter(q=>q.outra).length,0);
+const novasQ = () => AREAS.reduce((s,a)=>s+vivas(a).filter(q=>q.nova).length,0);
 
 function localISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function diasProva(){return PROVA?Math.max(0,Math.ceil((PROVA-new Date())/86400000)):null}
@@ -955,7 +957,7 @@ function atalhos(txt){
   const m=txt.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const)\.?\s+([\d ,e]+):/);
   if(m){const ns=m[2].split(/,|\se\s/).map(s=>+s.trim()).filter(n=>!isNaN(n)&&topIdx(SIG[m[1]],n)>=0);ns.forEach(n=>out.push({l:ns.length>1?`▶ Ciclo · ${m[1]}${SEMPT(m[1])?'':'.'} ${n}`:'▶ Ciclo de 90 min',tab:SIG[m[1]],ciclo:n}));}
   if(m) m[2].split(/,|\se\s/).map(s=>s.trim()).filter(Boolean).forEach(n=>top(m[1],+n));
-  if(m) out.push({l:'🎲 '+(CF.nSort||10)+' questões',tab:SIG[m[1]],sort:Prog.nums(m[2]),rot:txt});
+  if(m){const ns=Prog.nums(m[2]),nq=Prog.qn(SIG[m[1]],ns);out.push({l:'🎲 '+nq+(nq===1?' questão':' questões'),nq,tab:SIG[m[1]],sort:ns,rot:txt});}
   if(/Raio-X da banca/.test(txt)) out.push({l:'🎯 Abrir Raio-X da banca',tab:'banca'});
   if(/Revisão de erros/.test(txt)) out.push({l:'🔁 Abrir Revisão de erros',tab:'erros'});
   if(/simulado/i.test(txt)) out.push({l:'⏱️ Abrir Simulado',tab:'simulado'});
@@ -1041,9 +1043,9 @@ function textoBase(id,sim){const k=(sim?'s:b:':'b:')+id;return DB.textos[id]?`<d
 
 /* ---------- Área ---------- */
 function renderArea(a){
-  const reais=a.questoes.filter(q=>q.src&&!q.outra).length, outras=a.questoes.filter(q=>q.outra).length, novas=a.questoes.filter(q=>q.nova).length;
-  const filtros=[['todas','Todas ('+a.questoes.length+')']].concat(reais?[['furb','🏷️ Reais '+CF.banca+' ('+reais+')']]:[],outras?[['outras','📋 Outras bancas ('+outras+')']]:[],novas?[['novas','🆕 Inéditas ('+novas+')']]:[],[['nao','Não respondidas'],['erradas','Que errei']]);
-  const temas=[...new Set(a.questoes.map(q=>q.tema).filter(Boolean))];
+  const reais=vivas(a).filter(q=>q.src&&!q.outra).length, outras=vivas(a).filter(q=>q.outra).length, novas=vivas(a).filter(q=>q.nova).length;
+  const filtros=[['todas','Todas ('+vivas(a).length+')']].concat(reais?[['furb','🏷️ Reais '+CF.banca+' ('+reais+')']]:[],outras?[['outras','📋 Outras bancas ('+outras+')']]:[],novas?[['novas','🆕 Inéditas ('+novas+')']]:[],[['nao','Não respondidas'],['erradas','Que errei']]);
+  const temas=[...new Set(vivas(a).map(q=>q.tema).filter(Boolean))];
   if(state.filtro==='sorteio'&&!Prog.ativo())state.filtro='todas'; if(Prog.ativo()) filtros.unshift(['sorteio','🎲 Sorteio ('+state.sorteio.keys.length+')']);
   const an=Anot.conta(a.id); if(an.marc) filtros.push(['marc','⭐ Marcadas ('+an.marc+')']); if(an.anot) filtros.push(['anot','📝 Anotadas ('+an.anot+')']);
   app.innerHTML=`
@@ -1064,7 +1066,7 @@ function renderArea(a){
    </div>`;
   const placar=()=>{const s=stats(a.id);document.getElementById('placar').textContent=`— ${s.ac} acertos de ${s.tot} respondidas`};
   const r=LS.get('resp',{}), errs=LS.get('errs',{});
-  const lista=Prog.ativo()?state.sorteio.keys.map(key=>({q:findQ(key),key})):a.questoes.map((q,i)=>({q,key:a.id+'_'+i})).filter(({q,key})=>
+  const lista=Prog.ativo()?state.sorteio.keys.map(key=>({q:findQ(key),key})):a.questoes.map((q,i)=>({q,key:a.id+'_'+i})).filter(({q,key})=>!q.off&&
     (state.filtro==='todas'||(state.filtro==='furb'&&q.src&&!q.outra)||(state.filtro==='outras'&&q.outra)||(state.filtro==='novas'&&q.nova)||(state.filtro==='nao'&&!(key in r))||(state.filtro==='erradas'&&errs[key])||(state.filtro==='marc'&&Anot.marcada(key))||(state.filtro==='anot'&&Anot.anotada(key)))
     &&(!state.tema||q.tema===state.tema));
   const mostra=()=>{const vis=lista.slice(0,state.pag*PAG); let lastBase=null;
@@ -1118,7 +1120,7 @@ function startSim(n,real){
   /* quantas de cada área: proporção da prova, pelo menos 1 por área e soma exata n (maiores restos) */
   const ex=AREAS.map(a=>(PROP[a.id]||0)*f), K=ex.map(x=>Math.max(1,Math.floor(x)));
   let sobra=n-K.reduce((s,x)=>s+x,0); ex.map((x,i)=>[x-Math.floor(x),i]).sort((x,y)=>y[0]-x[0]).forEach(([,i])=>{if(sobra>0){K[i]++;sobra--;}});
-  const qs=[]; AREAS.forEach((a,i)=>{const k=Math.min(a.questoes.length,K[i]);qs.push(...shuffle(a.questoes.map((_,j)=>a.id+'_'+j)).slice(0,k))});
+  const qs=[]; AREAS.forEach((a,i)=>{const vk=a.questoes.map((q,j)=>q.off?null:a.id+'_'+j).filter(Boolean),k=Math.min(vk.length,K[i]);qs.push(...shuffle(vk).slice(0,k))});
   Anot.limpaTmp();sim={qs,resp:{},fim:false,t0:Date.now(),lim:qs.length*CF.sim.seg}; renderSim(); window.scrollTo(0,0);
 }
 function fmtT(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+'h ':'')+m+'min '+String(s%60).padStart(2,'0')+'s'}
@@ -1851,7 +1853,7 @@ const Vis = (() => {
     return `<div class="chd"><div><div class="kick">Desempenho</div><h2>Retrato por disciplina</h2></div></div>
       <div class="tw"><table class="retr"><tr><th>Disciplina</th><th>Na prova</th><th>Respondidas</th><th>Acertos</th><th>Tópicos</th></tr>
       ${AREAS.map(a => { const s = stats(a.id), p = s.tot ? Math.round(s.ac / s.tot * 100) : 0, tp = a.topicos.filter((_, i) => ok['t:' + a.id + ':' + i]).length;
-        return `<tr data-ir="${a.id}" style="cursor:pointer"><td><span class="ib">${ic(a.id)}</span>${esc(curto(a))}</td><td>${a.qtd}</td><td>${s.tot}<span class="muted">/${a.questoes.length}</span></td>
+        return `<tr data-ir="${a.id}" style="cursor:pointer"><td><span class="ib">${ic(a.id)}</span>${esc(curto(a))}</td><td>${a.qtd}</td><td>${s.tot}<span class="muted">/${vivas(a).length}</span></td>
           <td><div class="mb"><div class="bar"><i style="width:${p}%;background:${!s.tot ? 'transparent' : p >= 70 ? 'var(--ok)' : p >= 50 ? 'var(--acc)' : 'var(--bad)'}"></i></div><span>${s.tot ? p + '%' : '—'}</span></div></td><td>${tp}/${a.topicos.length}</td></tr>`; }).join('')}
       </table></div><p class="muted" style="font-size:.8rem;margin:.4em 0 0">${CF.aprov} Toque numa linha para abrir a disciplina.</p>`;
   }
@@ -1894,7 +1896,7 @@ const Vis = (() => {
       ${modoCiclo() ? CE.hojeHTML() : `      <div class="card"><div class="chd"><div><div class="kick">Próximos passos</div><h2>Por onde começar</h2></div><button class="lnkb" data-ir="plano">Ver plano ${ic('seta')}</button></div>
         ${px.lista.length ? px.lista.map((x, n) => { const at = atalhos(x.t), m = x.t.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const)\b/), wk = PLANO[x.i], ia = at.findIndex(z => !z.sort && z.ciclo === undefined), ic0 = at.findIndex(z => z.ciclo !== undefined);
           return `<div class="passo"><span class="n">${String(n + 1).padStart(2, '0')}</span><div><div class="ar">${m ? SIGN[m[1]] + (Prog.num(x.i + '_' + x.j) ? ' · Tópico ' + Prog.num(x.i + '_' + x.j) : '') : 'Plano'}</div><div class="t">${x.t}</div><div class="m">Etapa ${x.i + 1} · ${fm(wk.ini)} a ${fm(wk.fim)}</div></div>
-            <div class="bs">${ic0 >= 0 ? `<button class="sbtn cyb" data-at="${x.i}_${x.j}_${ic0}" title="Estudar no ciclo de 90 min">▶ Ciclo</button>` : ''}${ia >= 0 ? `<button class="sbtn" data-at="${x.i}_${x.j}_${ia}">Abrir ${ic('seta')}</button>` : ''}${at.some(z => z.sort) ? `<button class="sbtn" data-sq="${x.i}_${x.j}" title="Sortear ${CF.nSort || 10} questões deste assunto">🎲 ${CF.nSort || 10} questões</button>` : ''}<button class="sbtn ok" data-feito="${x.i}_${x.j}" title="Marcar como feita" aria-label="Marcar como feita">${ic('check')}</button></div></div>`; }).join('')
+            <div class="bs">${ic0 >= 0 ? `<button class="sbtn cyb" data-at="${x.i}_${x.j}_${ic0}" title="Estudar no ciclo de 90 min">▶ Ciclo</button>` : ''}${ia >= 0 ? `<button class="sbtn" data-at="${x.i}_${x.j}_${ia}">Abrir ${ic('seta')}</button>` : ''}${at.some(z => z.sort) ? `<button class="sbtn" data-sq="${x.i}_${x.j}" title="Sortear questões deste assunto">🎲 ${(at.find(z => z.sort) || {}).nq || CF.nSort || 10} questões</button>` : ''}<button class="sbtn ok" data-feito="${x.i}_${x.j}" title="Marcar como feita" aria-label="Marcar como feita">${ic('check')}</button></div></div>`; }).join('')
           : `<div class="vazio"><div class="vi">${ic('check')}</div><b>Plano em dia!</b>Todas as tarefas até aqui estão marcadas.</div>`}
         ${px.atras ? `<p class="muted" style="font-size:.82rem;margin:.6em 0 0">${ic('flag')} Há ${px.atras} ${px.atras === 1 ? 'tarefa' : 'tarefas'} de etapas anteriores sem marcar — veja no <button class="lnkb" data-ir="plano" style="min-height:0">plano de estudos</button>.</p>` : ''}
       </div>`}
@@ -1953,7 +1955,7 @@ const Vis = (() => {
   function cabArea(a) {
     const s = stats(a.id), ok = topok(), tp = a.topicos.filter((_, i) => ok['t:' + a.id + ':' + i]).length;
     return `<div class="pghead"><div class="kick">${esc(a.mod)} · ${a.qtd} questões na prova</div><h1 class="h1">${esc(a.nome)}</h1><p>${a.intro}</p>
-      <div class="marea"><div><b>${tp}<small class="muted" style="font-size:.6em">/${a.topicos.length}</small></b><span>tópicos concluídos</span></div><div><b>${s.tot}<small class="muted" style="font-size:.6em">/${a.questoes.length}</small></b><span>questões respondidas</span></div><div><b>${s.tot ? Math.round(s.ac / s.tot * 100) + '%' : '—'}</b><span>de acertos</span></div></div></div>`;
+      <div class="marea"><div><b>${tp}<small class="muted" style="font-size:.6em">/${a.topicos.length}</small></b><span>tópicos concluídos</span></div><div><b>${s.tot}<small class="muted" style="font-size:.6em">/${vivas(a).length}</small></b><span>questões respondidas</span></div><div><b>${s.tot ? Math.round(s.ac / s.tot * 100) + '%' : '—'}</b><span>de acertos</span></div></div></div>`;
   }
   const toast = (m, ms) => Anot.toast(m, ms);
   pill();
@@ -2041,6 +2043,7 @@ const QTOP = (() => {
     const a = DB.areas[id], tab = T[id] || {}, m = {}, nums = Object.keys(tab).map(Number);
     nums.forEach(n => { m[n] = []; });
     a.questoes.forEach((q, i) => {
+      if (q.off) return;
       const pelos = q.top != null ? [q.top] : nums.filter(n => tab[n][0].includes(q.tema));
       let alvo = pelos;
       if (!alvo.length) {
@@ -2100,15 +2103,28 @@ const Prog = (() => {
 
   /* ----- sorteio de 10 questões de um assunto ----- */
   const VIZ = { port: { 0: [1], 1: [0, 11], 2: [1], 4: [11, 1] }, rlm: { 0: [4, 5] } };
+  // afirmativas de uma questão (itens do enunciado e alternativas longas), para não repetir a mesma afirmativa no sorteio
+  const chavesQ = k => { const q = findQ(k); if (!q) return []; return q.q.split('<br>').slice(1, -1).concat(q.o).map(s => String(s).replace(/<[^>]+>/g, ' ').replace(/^\s*(?:[IVX]+\.|\(\s*_*\s*\))\s*/, '').replace(/\s+/g, ' ').trim().toLowerCase()).filter(s => s.length >= 25); };
+  function diverso(tiers, n) {
+    const usados = new Set(), ks = [];
+    const toma = (lista, limMax) => { const resto = lista.filter(k => !ks.includes(k));
+      for (let lim = 0; lim <= limMax && ks.length < n; lim++) for (let i = 0; i < resto.length && ks.length < n;) {
+        const c = chavesQ(resto[i]); if (c.filter(x => usados.has(x)).length <= lim) { ks.push(resto[i]); c.forEach(x => usados.add(x)); resto.splice(i, 1); } else i++; } };
+    tiers.forEach(t => toma(t, 1)); tiers.forEach(t => toma(t, 99));
+    return ks;
+  }
   function sorteia(id, ns, fora) {
     const r = LS.get('resp', {}), e = LS.get('errs', {}), emb = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
     let pool = QTOP.chaves(id, ns), viz = 0;
     const NS = CF.nSort || 10;
     if (pool.length < NS) { const extra = QTOP.chaves(id, ns.flatMap(n => (VIZ[id] || {})[n] || [])).filter(k => !pool.includes(k)); viz = Math.min(extra.length, NS - pool.length); pool = pool.concat(emb(extra).slice(0, viz)); }
-    if (!pool.length) pool = DB.areas[id].questoes.map((_, i) => id + '_' + i);
-    const ordem = c => emb(c.filter(k => !(k in r))).concat(emb(c.filter(k => k in r && e[k])), emb(c.filter(k => k in r && !e[k])));
-    const novos = pool.filter(k => !(fora || []).includes(k)); let ks = ordem(novos).slice(0, NS);
-    if (ks.length < NS) ks = ks.concat(ordem(pool.filter(k => !ks.includes(k))).slice(0, NS - ks.length));
+    if (!pool.length) pool = DB.areas[id].questoes.map((q, i) => q.off ? null : id + '_' + i).filter(Boolean);
+    // camadas: não respondidas (reais primeiro), erradas, acertadas
+    const real1 = a => { const x = emb(a); return x.filter(k => (findQ(k) || {}).src).concat(x.filter(k => !(findQ(k) || {}).src)); };
+    const camadas = c => [real1(c.filter(k => !(k in r))), emb(c.filter(k => k in r && e[k])), emb(c.filter(k => k in r && !e[k]))];
+    const novos = pool.filter(k => !(fora || []).includes(k)); let ks = diverso(camadas(novos), NS);
+    if (ks.length < NS) ks = ks.concat(diverso(camadas(pool.filter(k => !ks.includes(k))), NS - ks.length));
+    ks = emb(ks);
     return { ks, viz, total: pool.length - viz };
   }
   function abre(id, ns, rot, ij, volta, rev) {
@@ -2176,7 +2192,9 @@ const Prog = (() => {
     info();
   }
   return { RX, nums, NUM, TT, num: ij => NUM[ij] || 0, rotulo: ij => NUM[ij] ? `<b class="tnum">Tópico ${NUM[ij]}</b> ` : '', tarefasDe: k => TOPT[k] || [],
-    topico, tarefa, simFeito, abre, info, resposta, ativo, pendente, escolhe, finaliza };
+    topico, tarefa, simFeito, abre, info, resposta, ativo, pendente, escolhe, finaliza,
+    sorteia: (id, ns) => sorteia(id, ns, []).ks,
+    qn: (id, ns) => { try { return sorteia(id, ns, []).ks.length || (CF.nSort || 10); } catch (e) { return CF.nSort || 10; } } };
 })();
 
 /* ---------- Sincronização entre aparelhos (gist secreto na conta do GitHub do usuário) ---------- */
@@ -3305,7 +3323,7 @@ const CE = (() => {
         <div class="ce-p${rca ? ' done' : ''}"><span class="ce-l">1. Revisão do ciclo anterior · ${MIN_REV} min</span>${U
           ? `<span class="tx">Tópico ${U.n} · ${esc(titulo(U.t.t))}</span><button class="sbtn" data-cerca="${x.id}">${rca ? '✓ Feita' : 'Revisar'}</button>`
           : '<span class="tx muted">Primeira sessão desta matéria: use estes minutos para ler a introdução da disciplina e o Raio-X da banca.</span>'}</div>
-        ${P ? `<div class="ce-p"><span class="ce-l">2. Estudo do tópico · ${MIN_EST} min</span><button class="sbtn cyb" data-cecy="${P.id}|${P.n}">▶ Ciclo de 90 min</button><button class="sbtn" data-cetop="${P.id}|${P.n}">📖 Abrir o tópico</button><button class="sbtn" data-ceq="${P.id}|${P.n}">🎲 ${NS} questões</button></div>` : ''}${fim}</div>`;
+        ${P ? `<div class="ce-p"><span class="ce-l">2. Estudo do tópico · ${MIN_EST} min</span><button class="sbtn cyb" data-cecy="${P.id}|${P.n}">▶ Ciclo de 90 min</button><button class="sbtn" data-cetop="${P.id}|${P.n}">📖 Abrir o tópico</button><button class="sbtn" data-ceq="${P.id}|${P.n}">🎲 ${Prog.qn(P.id, [P.n])} questões</button></div>` : ''}${fim}</div>`;
     }
     const ks = revTops(E, x.id, 3);
     return `<div class="ce-s"><div class="ce-h"><span class="n">${nn}</span><div><div class="ar">${esc(nome(x.id))} · sessão de revisão${E.fase === 'final' && x.fraco ? ' · reforço' : ''}</div>
@@ -3419,6 +3437,7 @@ const CE = (() => {
   return { on: () => true, ativo, modo, seg, ligaSeg, plano, hojeHTML, ligaHoje, tile, heroTxt, marca, cicloFim, simFeito };
 })();
 window.CE = CE;
+window.__t = { findQ, QTOP, Prog, totalQ }; // usado pelos testes automáticos
 
 /* ---------- Confirmação dentro da página (o site dentro do Claude bloqueia as caixas de confirmação do navegador) ---------- */
 function pergunta(msg, sim, fn, perigo) {

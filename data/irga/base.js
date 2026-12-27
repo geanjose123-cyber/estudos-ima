@@ -99,6 +99,13 @@
           txt: 'Sorteia questões de todas as áreas na <b>mesma proporção da prova de 2013</b> (Português 10, Legislação 10, RLM 10, Informática 5 e Específicos 35), com tempo de referência de <b>4,3 min por questão</b> (70 questões em 5 h, como em 2013).',
           bts: [[25, 'Curto — 25 questões (1h47)'], [35, 'Médio — 35 questões (2h30)'], [70, 'Completo — 70 questões (5 h)']],
           real: [{ p: 'FUNDATEC – IRGA/RS – Técnico Superior Orizícola (2013)', t: '📄 Prova real de 2013 — 54 questões, na ordem da prova', txt: 'A prova do IRGA de 2013 (FUNDATEC) com as 54 questões aproveitáveis, na ordem original: ficaram de fora as 9 anuladas, as 4 que dependiam de figuras e as 3 que vieram ilegíveis.' }] },
+        nSort: 20, cicloQ: 15, notaLbl: 'Meu resumo',
+        notaPh: 'Meu resumo do tópico: de 5 a 10 linhas com conceitos, números, exceções e armadilhas. Acrescente o que aprender com os erros nas questões.',
+        cicloEst: {
+          ordem: ['esp', 'leg', 'port', 'rlm', 'inf'], alvo: 4, simMin: 70,
+          peso: { esp: 5, leg: 3, port: 3, rlm: 3, inf: 2 },
+          porque: 'Ordem sugerida: Agronomia (arroz e terras baixas) começa com 5 sessões por rodada porque vale metade da prova (35 de 70 questões em 2013); Legislação (Estatuto LC 10.098, lei do IRGA e direitos humanos), Português e RLM vêm junto, com 10 questões cada; Informática (5 questões) entra quando a primeira matéria terminar. Em 2013 era preciso pontuar em todas as matérias de Conhecimentos Gerais.'
+        },
         plano: plano,
         rotinaHTML: '<div class="rotina"><div><b>1h40</b><span>Agronomia (arroz e terras baixas): um ciclo de 90 min + revisões</span></div><div><b>30 min</b><span>Legislação: Estatuto (LC 10.098), lei do IRGA e as leis de direitos humanos</span></div><div><b>40 min</b><span>Português, RLM e Informática (alterne)</span></div><div><b>10 min</b><span>Revisão dos erros</span></div></div>' +
           '<p class="muted" style="font-size:.86rem;margin:.4em 0 0">Em 2013, metade da prova era de Conhecimentos Gerais (35 questões) e era preciso acertar ao menos uma questão de cada matéria. Por isso Português e Legislação (10 questões cada) merecem quase o mesmo cuidado que Agronomia. Prioridade em Agronomia: fenologia, adubação, sistemas de cultivo, irrigação, plantas daninhas, doenças e pragas.</p>',
@@ -171,7 +178,7 @@
       '<div class="card"><h2>Novo concurso</h2><div class="tw"><table>' +
       '<tr><td>Comissão do concurso</td><td>formada em 28/08/2026</td></tr><tr><td>Banca</td><td>a definir</td></tr><tr><td>Edital</td><td>não publicado</td></tr><tr><td>Data da prova</td><td>a definir — informe-a no Plano para ajustar as etapas</td></tr></table></div>' +
       '<p class="muted">Acompanhe em <a href="https://irga.rs.gov.br/concursos-publicos-processos-seletivos" target="_blank" rel="noopener">irga.rs.gov.br</a>. Quando o edital sair, confira o programa: ele pode trazer leis e conteúdos novos.</p></div>' +
-      '<div class="card"><h2>Como usar este material</h2><ol><li>Siga o <b>Plano de estudos</b> (8 etapas) e marque as tarefas.</li><li>Estude cada tópico no <b>▶ ciclo de 90 min</b>.</li><li>Faça as <b>revisões do dia</b> aqui no painel (mesmo dia, 1, 3, 7, 14 e 30 dias), respondendo sem consultar.</li><li>Use os <b>Quadros e fichas</b> para os prazos do Estatuto e os pares de conceitos do arroz.</li><li>Na reta final, faça <b>simulados de 70 questões</b>.</li></ol>' +
+      '<div class="card"><h2>Como usar este material</h2><ol><li>Siga o <b>Ciclo de estudos</b>: as sessões de cada dia aparecem aqui no painel (se preferir datas fixas, a mesma aba tem o plano em 8 etapas).</li><li>Estude cada tópico no <b>▶ ciclo de 90 min</b>.</li><li>Faça as <b>revisões do dia</b> aqui no painel (mesmo dia, 1, 3, 7, 14 e 30 dias), respondendo sem consultar.</li><li>Use os <b>Quadros e fichas</b> para os prazos do Estatuto e os pares de conceitos do arroz.</li><li>Na reta final, faça <b>simulados de 70 questões</b>.</li></ol>' +
       '<p class="muted">O progresso do IRGA é separado do IMA/SC: troque de concurso no menu lateral.</p></div></div>';
   }
 
