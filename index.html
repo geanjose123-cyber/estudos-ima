@@ -12,7 +12,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Plano de Estudos – Eng. Agrônomo IMA/SC 2026</title>
-<script>try{var c=new URLSearchParams(location.search).get('c')||localStorage.getItem('estudos_conc');if(['irga','sefaz','atre','assist','assess'].indexOf(c)>=0)document.documentElement.dataset.conc=c;}catch(e){}try{var a=localStorage.getItem('ima2_aparencia');a=a?JSON.parse(a):'auto';var d=a==='escuro'||(a!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var s=localStorage.getItem('ima2_side');s=s?JSON.parse(s):null;if(innerWidth>=760&&(s==='rail'||(s===null&&innerWidth<1000)))document.documentElement.classList.add('rail')}catch(e){}</script>
+<script>try{var c=new URLSearchParams(location.search).get('c')||localStorage.getItem('estudos_conc');if(['irga','sefaz','atre','assist','assess','bcb'].indexOf(c)>=0)document.documentElement.dataset.conc=c;}catch(e){}try{var a=localStorage.getItem('ima2_aparencia');a=a?JSON.parse(a):'auto';var d=a==='escuro'||(a!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';var s=localStorage.getItem('ima2_side');s=s?JSON.parse(s):null;if(innerWidth>=760&&(s==='rail'||(s===null&&innerWidth<1000)))document.documentElement.classList.add('rail')}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;
   --bg:#f6f7f3; --card:#ffffff; --ink:#1d2a1f; --muted:#5d6b5f; --line:#dfe5dc;
@@ -36,9 +36,13 @@
 :root[data-conc=assess]{--pri:#862d50;--pri-d:#6e2441;--pri2:#f5e6ec;--hd:#862d50;--hero:#752746}
 :root[data-conc=assess][data-theme=light]{--pri:#862d50;--pri-d:#6e2441;--pri2:#f5e6ec;--hd:#862d50;--hero:#752746}
 :root[data-conc=assess][data-theme=dark]{--pri:#e89ab8;--pri2:#36202a;--hd:#4a2233;--hero:#5a2a3f}
+:root[data-conc=bcb]{--pri:#7d5a12;--pri-d:#664a0f;--pri2:#f5eedd;--hd:#7d5a12;--hero:#6e500f}
+:root[data-conc=bcb][data-theme=light]{--pri:#7d5a12;--pri-d:#664a0f;--pri2:#f5eedd;--hd:#7d5a12;--hero:#6e500f}
+:root[data-conc=bcb][data-theme=dark]{--pri:#e3bf6a;--pri2:#33291a;--hd:#45361a;--hero:#54411c}
 #side .goal .conc{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:9px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
 #side .goal .conc button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.76rem;font-weight:700;border-radius:7px;padding:6px 2px;cursor:pointer;min-height:32px;white-space:nowrap}
 #side .goal .conc button.on{background:var(--pri);color:var(--card)}
+#side .goal .conc button:last-child:nth-child(odd){grid-column:1/-1}
 #side .goal .conc button:not(.on):hover{background:var(--pri2);color:var(--pri)}
 #crumb .cc{background:var(--pri2);color:var(--pri);font-weight:800;border-radius:999px;padding:2px 9px;font-size:.76rem;letter-spacing:.02em;flex:none}
 *{box-sizing:border-box;min-width:0}
@@ -709,10 +713,10 @@ details.card.cy-apoio summary{color:var(--ink)}
 
 <script>
 /* ---------- base de dados e utilitários ----------
-   O app guarda seis concursos separados: cada um tem a sua base (DBS.ima, DBS.irga, DBS.sefaz, DBS.atre, DBS.assist, DBS.assess), o seu progresso
+   O app guarda sete concursos separados: cada um tem a sua base (DBS.ima, DBS.irga, DBS.sefaz, DBS.atre, DBS.assist, DBS.assess, DBS.bcb), o seu progresso
    no aparelho (prefixo próprio no localStorage) e o seu plano. Os arquivos de data/ preenchem DB;
    o concurso escolhido fica em localStorage "estudos_conc" (ou ?c=irga na URL). */
-const CONCS = ['ima', 'irga', 'sefaz', 'atre', 'assist', 'assess'];
+const CONCS = ['ima', 'irga', 'sefaz', 'atre', 'assist', 'assess', 'bcb'];
 const CONC = (() => { try { const u = new URLSearchParams(location.search).get('c'); if (CONCS.includes(u)) { localStorage.setItem('estudos_conc', u); return u; }
   const s = localStorage.getItem('estudos_conc'); return CONCS.includes(s) ? s : 'ima'; } catch (e) { return 'ima'; } })();
 const DBS = {};
@@ -769,6 +773,16 @@ const G  = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 <script src="data/cmpa/assist.js"></script>
 <script>DB = DBS.assess = novoDB();</script>
 <script src="data/cmpa/assess.js"></script>
+<script src="data/bcb/base.js"></script>
+<script src="data/bcb/gerais.js"></script>
+<script src="data/bcb/dir.js"></script>
+<script src="data/bcb/gestao.js"></script>
+<script src="data/bcb/log.js"></script>
+<script src="data/bcb/afo.js"></script>
+<script src="data/bcb/seg.js"></script>
+<script src="data/bcb/red.js"></script>
+<script>DB = DBS.bcb = novoDB();</script>
+<script src="data/bcb/tecnico.js"></script>
 <script src="data/furb2.js"></script>
 <script>DB = DBS[CONC];</script>
 <script>
@@ -908,7 +922,7 @@ document.getElementById('countdown').textContent = diasProva()===null ? 'data da
   g.querySelector('.g2').textContent=CF.cargo; g.querySelector('.g3').textContent=CF.provaTxt;
   const bb=document.querySelector('#side .brand .bt b'); if(bb&&CONC!=='ima'&&CF.sigla){const [s1,s2]=CF.sigla.split('/'); bb.innerHTML=esc(s1)+(s2?'<i>/'+esc(s2)+'</i>':'');}
   const d=document.createElement('div'); d.className='conc'; d.setAttribute('role','group'); d.setAttribute('aria-label','Concurso');
-  d.innerHTML=[['ima','IMA/SC'],['irga','IRGA/RS'],['sefaz','AFRE/RS'],['atre','ATRE/RS'],['assist','Assist./CMPA'],['assess','Assess./CMPA']].map(([c,n])=>`<button data-conc="${c}" class="${c===CONC?'on':''}" aria-pressed="${c===CONC}" title="${c===CONC?'Concurso aberto':'Trocar para '+n+' (o progresso de cada concurso fica separado)'}">${n}</button>`).join('');
+  d.innerHTML=[['ima','IMA/SC'],['irga','IRGA/RS'],['sefaz','AFRE/RS'],['atre','ATRE/RS'],['assist','Assist./CMPA'],['assess','Assess./CMPA'],['bcb','Técnico/BCB']].map(([c,n])=>`<button data-conc="${c}" class="${c===CONC?'on':''}" aria-pressed="${c===CONC}" title="${c===CONC?'Concurso aberto':'Trocar para '+n+' (o progresso de cada concurso fica separado)'}">${n}</button>`).join('');
   g.appendChild(d);
   const pdf=document.querySelector('#side a[href="plano-estudos.pdf"]'); if(pdf&&CONC!=='ima'){ if(CF.pdf) pdf.href=CF.pdf; else pdf.remove(); }
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.conc; if(c===CONC) return;
@@ -964,12 +978,12 @@ function renderBanca(){
 
 /* ---------- Plano ---------- */
 /* Atalhos do plano: cada tarefa ganha botões que levam ao conteúdo correspondente */
-const SIG={Esp:'esp',Leg:'leg',Port:'port',RLM:'rlm',Adm:'adm',Inf:'inf',Cont:'cont',Aud:'aud',Priv:'priv','Ética':'etica',Const:'const',AFO:'afo',AG:'admg',AP:'adp',Trab:'trab',Red:'red'};
-const SEMPT=s=>['RLM','Ética','AFO','AG','AP'].includes(s);
+const SIG={Esp:'esp',Leg:'leg',Port:'port',RLM:'rlm',Adm:'adm',Inf:'inf',Cont:'cont',Aud:'aud',Priv:'priv','Ética':'etica',Const:'const',AFO:'afo',AG:'admg',AP:'adp',Trab:'trab',Red:'red',GP:'gp',Log:'log'};
+const SEMPT=s=>['RLM','Ética','AFO','AG','AP','GP','Log'].includes(s);
 const topIdx=(id,n)=>DB.areas[id]?DB.areas[id].topicos.findIndex(t=>t.t.startsWith(n+'.')):-1;
 function atalhos(txt){
   const out=[]; const top=(sig,n)=>{const id=SIG[sig];if(topIdx(id,n)>=0)out.push({l:`📖 Abrir ${sig}${SEMPT(sig)?'':'.'} ${n}`,tab:id,top:n})};
-  const m=txt.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const|AFO|AG|AP|Trab|Red)\.?\s+([\d ,e]+):/);
+  const m=txt.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const|AFO|AG|AP|Trab|Red|GP|Log)\.?\s+([\d ,e]+):/);
   if(m){const ns=m[2].split(/,|\se\s/).map(s=>+s.trim()).filter(n=>!isNaN(n)&&topIdx(SIG[m[1]],n)>=0);ns.forEach(n=>out.push({l:ns.length>1?`▶ Ciclo · ${m[1]}${SEMPT(m[1])?'':'.'} ${n}`:'▶ Ciclo de 90 min',tab:SIG[m[1]],ciclo:n}));}
   if(m) m[2].split(/,|\se\s/).map(s=>s.trim()).filter(Boolean).forEach(n=>top(m[1],+n));
   if(m){const ns=Prog.nums(m[2]),nq=Prog.qn(SIG[m[1]],ns);out.push({l:'🎲 '+nq+(nq===1?' questão':' questões'),nq,tab:SIG[m[1]],sort:ns,rot:txt});}
@@ -1909,7 +1923,7 @@ const Vis = (() => {
         <div class="acts"><button class="cta" data-ir="plano">${ic('play')}${modoCiclo() ? 'Ver o ciclo' : 'Continuar o plano'}</button><button class="lnk" data-ir="simulado">Fazer um simulado ${ic('seta')}</button></div>
         <svg class="deco ic" viewBox="0 0 24 24" aria-hidden="true">${P.alvo}</svg><div class="deco2">${CF.sigla} · ${CF.ano}</div></div>
       ${modoCiclo() ? CE.hojeHTML() : `      <div class="card"><div class="chd"><div><div class="kick">Próximos passos</div><h2>Por onde começar</h2></div><button class="lnkb" data-ir="plano">Ver plano ${ic('seta')}</button></div>
-        ${px.lista.length ? px.lista.map((x, n) => { const at = atalhos(x.t), m = x.t.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const|AFO|AG|AP|Trab|Red)\b/), wk = PLANO[x.i], ia = at.findIndex(z => !z.sort && z.ciclo === undefined), ic0 = at.findIndex(z => z.ciclo !== undefined);
+        ${px.lista.length ? px.lista.map((x, n) => { const at = atalhos(x.t), m = x.t.match(/^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const|AFO|AG|AP|Trab|Red|GP|Log)\b/), wk = PLANO[x.i], ia = at.findIndex(z => !z.sort && z.ciclo === undefined), ic0 = at.findIndex(z => z.ciclo !== undefined);
           return `<div class="passo"><span class="n">${String(n + 1).padStart(2, '0')}</span><div><div class="ar">${m ? SIGN[m[1]] + (Prog.num(x.i + '_' + x.j) ? ' · Tópico ' + Prog.num(x.i + '_' + x.j) : '') : 'Plano'}</div><div class="t">${x.t}</div><div class="m">Etapa ${x.i + 1} · ${fm(wk.ini)} a ${fm(wk.fim)}</div></div>
             <div class="bs">${ic0 >= 0 ? `<button class="sbtn cyb" data-at="${x.i}_${x.j}_${ic0}" title="Estudar no ciclo de 90 min">▶ Ciclo</button>` : ''}${ia >= 0 ? `<button class="sbtn" data-at="${x.i}_${x.j}_${ia}">Abrir ${ic('seta')}</button>` : ''}${at.some(z => z.sort) ? `<button class="sbtn" data-sq="${x.i}_${x.j}" title="Sortear questões deste assunto">🎲 ${(at.find(z => z.sort) || {}).nq || CF.nSort || 10} questões</button>` : ''}<button class="sbtn ok" data-feito="${x.i}_${x.j}" title="Marcar como feita" aria-label="Marcar como feita">${ic('check')}</button></div></div>`; }).join('')
           : `<div class="vazio"><div class="vi">${ic('check')}</div><b>Plano em dia!</b>Todas as tarefas até aqui estão marcadas.</div>`}
@@ -2076,7 +2090,7 @@ const QTOP = (() => {
 
 /* ---------- Plano ligado ao conteúdo: numeração, sorteio de 10 questões e progresso automático ---------- */
 const Prog = (() => {
-  const RX = /^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const|AFO|AG|AP|Trab|Red)\.?\s+([\d ,e]+):/;
+  const RX = /^(Esp|Leg|Port|RLM|Adm|Inf|Cont|Aud|Priv|Ética|Const|AFO|AG|AP|Trab|Red|GP|Log)\.?\s+([\d ,e]+):/;
   const nums = s => s.split(/,|\se\s/).map(x => +x.trim()).filter(x => !isNaN(x));
   const TT = {}, TOPT = {}, NUM = {};   /* tarefa → tópicos, tópico → tarefas, tarefa → nº na semana */
   PLANO.forEach((w, i) => { let n = 0; w.tarefas.forEach((t, j) => { const m = t.match(RX); if (!m) return; const ij = i + '_' + j; NUM[ij] = ++n;
@@ -2217,7 +2231,7 @@ const Sync = (() => {
   const OBJ = ['tasks', 'tasks2', 'ciclos', 'rev', 'anal', 'resp', 'sel', 'errs', 'notas', 'marc', 'hl', 'topok', 'fc', 'fcmeus', 'cic'];
   const ARQ = CF.arq, API = 'https://api.github.com';
   /* a mesma chave do GitHub serve aos dois concursos (cada um usa o seu arquivo no gist): aproveita a do outro, se houver */
-  if (!LS.get('sync', null)) { try { ['ima2_sync', 'irga1_sync', 'sefaz1_sync', 'atre1_sync', 'assist1_sync', 'assess1_sync'].filter(k => k !== lsk('sync')).some(k => { const o = JSON.parse(localStorage.getItem(k) || 'null');
+  if (!LS.get('sync', null)) { try { ['ima2_sync', 'irga1_sync', 'sefaz1_sync', 'atre1_sync', 'assist1_sync', 'assess1_sync', 'bcb1_sync'].filter(k => k !== lsk('sync')).some(k => { const o = JSON.parse(localStorage.getItem(k) || 'null');
     if (o && o.tok) { LS.set('sync', { tok: o.tok, auto: o.auto !== false, dev: o.dev, login: o.login }); return true; } return false; }); } catch (e) {} }
   let cfg = LS.get('sync', null), mesclando = false, rodando = null, timer = 0, sujo = false, estado = cfg ? 'ok' : 'off', msg = '';
   const salvaCfg = () => LS.set('sync', cfg);
