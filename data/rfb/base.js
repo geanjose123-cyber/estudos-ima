@@ -191,7 +191,7 @@
         var prop = { port: 10, ing: 8, rlm: 8, const: 8, adm: 8, admg: 8, inf: 10, cont: 16, leg: 20, esp: 22, adu: 22 };
         return {
           id: 'rfb', app: 'estudos-rfb', arq: 'estudos-rfb-progresso.json', idb: 'estudos-rfb', sigla: 'Analista/RFB', ano: '2027',
-          nomeApp: 'Estudos Analista/RFB', cargo: 'Analista-Tributário da Receita Federal do Brasil', banca: 'FGV',
+          nomeApp: 'Estudos Analista/RFB', cargo: 'Analista-Tributário da Receita Federal do Brasil', banca: 'FGV', pdf: 'plano-rfb.pdf',
           prova: new Date(pv + 'T08:00:00-03:00'),
           provaTxt: 'Prova em ' + fmtBR(pv) + ', 8h',
           sub: 'Analista-Tributário da Receita Federal do Brasil (nível superior, qualquer área) · Edital 1/2026-RFB, FGV · 116 vagas, R$ 12.735,99.',
