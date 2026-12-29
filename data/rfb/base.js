@@ -295,7 +295,8 @@
       '<tr><td>Específicos: Dir. Tributário e Previdenciário, Legislação Tributária, Aduaneira, Contabilidade</td><td>80 (peso 2)</td><td><b>2h</b>: um ciclo de 90 min + 30 min de questões</td></tr>' +
       '<tr><td>Português e Fluência em Dados</td><td>10 + 10</td><td rowspan="3"><b>1h</b>, alternando, com 15 min de Inglês ou Estatística</td></tr><tr><td>Constitucional, Administrativo, Administração e Finanças Públicas</td><td>8 + 8 + 8</td></tr><tr><td>RLM e Estatística, Inglês</td><td>8 + 8</td></tr>' +
       '<tr><td>Discursiva</td><td>1 (30 pontos)</td><td>uma por semana; duas na reta final</td></tr></table></div>' +
-      '<div class="box"><b>Mínimos:</b> 30 de 60 nos Básicos e 40 de 80 nos Específicos, sem zerar disciplina; discursiva ≥ 15 de 30. Para ter a discursiva corrigida (4 vezes as vagas), mire 75% dos pontos da objetiva.</div></div>' +
+      '<div class="box"><b>Mínimos:</b> 30 de 60 nos Básicos e 40 de 80 nos Específicos, sem zerar disciplina; discursiva ≥ 15 de 30. Para ter a discursiva corrigida (4 vezes as vagas), mire 75% dos pontos da objetiva.</div>' +
+      '<p class="so-app muted" style="font-size:.86rem;margin:.6em 0 0">🖨️ Para imprimir: <a href="plano-rfb.pdf" target="_blank" rel="noopener">plano completo (PDF, 212 páginas)</a> · <a href="plano-rfb-especificos.pdf" target="_blank" rel="noopener">só Específicos e discursiva (PDF, 98 páginas)</a></p></div>' +
       '<div class="card"><h2>Datas do concurso</h2><div class="tw"><table>' +
       '<tr><td>Pedido de isenção</td><td>21/12/2026 a 05/01/2027 (16h)</td></tr><tr><td>Inscrições</td><td>21/12/2026 a 04/02/2027 — taxa R$ 130</td></tr><tr><td>Pagamento da taxa</td><td>até 05/02/2027</td></tr>' +
       '<tr><td>Locais de prova</td><td>a partir de 15/03/2027</td></tr><tr><td>Provas objetiva e discursiva</td><td>21/03/2027: 8h às 12h e 15h às 19h (data provável)</td></tr>' +
