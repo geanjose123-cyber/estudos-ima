@@ -184,7 +184,7 @@
         var prop = { port: 10, rlm: 6, inf: 10, etica: 4, adm: 10, adp: 8, gp: 8, log: 8, afo: 8, esp: 8 };
         return {
           id: 'bcb', app: 'estudos-bcb', arq: 'estudos-bcb-progresso.json', idb: 'estudos-bcb', sigla: 'Técnico/BCB', ano: '2027',
-          nomeApp: 'Estudos Técnico/BCB', cargo: 'Técnico do Banco Central · Suporte Técnico Administrativo', banca: 'FGV',
+          nomeApp: 'Estudos Técnico/BCB', cargo: 'Técnico do Banco Central · Suporte Técnico Administrativo', banca: 'FGV', pdf: 'plano-bcb.pdf',
           prova: new Date(pv + 'T08:00:00-03:00'),
           provaTxt: 'Prova em ' + fmtBR(pv) + ', 8h',
           sub: 'Técnico do Banco Central do Brasil — Suporte Técnico Administrativo (nível médio) · Edital 02/2026, FGV · 50 vagas, R$ 8.300.',

@@ -103,7 +103,7 @@
       var plano = montaPlano(ini, pv);
       return {
         id: 'sefaz', app: 'estudos-sefaz', arq: 'estudos-sefaz-progresso.json', idb: 'estudos-sefaz', sigla: 'Sefaz/RS', ano: '2027',
-        nomeApp: 'Estudos Sefaz/RS', cargo: 'Auditor Fiscal · Receita Estadual/RS', banca: 'FCC',
+        nomeApp: 'Estudos Sefaz/RS', cargo: 'Auditor Fiscal · Receita Estadual/RS', banca: 'FCC', pdf: 'plano-afre.pdf',
         prova: pv ? new Date(pv + 'T08:00:00-03:00') : null,
         provaTxt: pv ? 'Prova em ' + fmtBR(pv) : 'Prova: data a definir',
         sub: 'Auditor Fiscal da Receita Estadual (AFRE) · Sefaz/RS — concurso previsto com a FCC; último concurso: Cebraspe, 2018.',

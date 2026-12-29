@@ -240,7 +240,7 @@
         var prop = ass ? { port: 12, esp: 8, inf: 5, rlm: 5, admg: 9, adp: 6, afo: 8, adm: 6, const: 6 } : { port: 12, esp: 8, inf: 5, rlm: 5, afo: 8, adm: 10, const: 9, trab: 8 };
         return {
           id: v, app: 'estudos-' + v, arq: 'estudos-' + v + '-progresso.json', idb: 'estudos-' + v, sigla: ass ? 'Assessor/CMPA' : 'Assistente/CMPA', ano: '2027',
-          nomeApp: 'Estudos ' + (ass ? 'Assessor' : 'Assistente') + '/CMPA', cargo: nome + ' · Câmara Municipal de Porto Alegre', banca: 'FCC',
+          nomeApp: 'Estudos ' + (ass ? 'Assessor' : 'Assistente') + '/CMPA', cargo: nome + ' · Câmara Municipal de Porto Alegre', banca: 'FCC', pdf: ass ? 'plano-assess.pdf' : 'plano-assist.pdf',
           prova: pv ? new Date(pv + 'T08:00:00-03:00') : null,
           provaTxt: pv ? 'Prova em ' + fmtBR(pv) : 'Prova: data a definir',
           sub: nome + ' (' + (ass ? 'nível superior, qualquer área' : 'nível médio') + ') · Câmara Municipal de Porto Alegre — concurso previsto com a FCC; último concurso: Legalle, 2022.',

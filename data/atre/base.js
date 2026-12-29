@@ -149,7 +149,7 @@
       var plano = montaPlano(ini, pv);
       return {
         id: 'atre', app: 'estudos-atre', arq: 'estudos-atre-progresso.json', idb: 'estudos-atre', sigla: 'ATRE/RS', ano: '2027',
-        nomeApp: 'Estudos ATRE/RS', cargo: 'Analista Tributário · Receita Estadual/RS', banca: 'FCC',
+        nomeApp: 'Estudos ATRE/RS', cargo: 'Analista Tributário · Receita Estadual/RS', banca: 'FCC', pdf: 'plano-atre.pdf',
         prova: pv ? new Date(pv + 'T08:00:00-03:00') : null,
         provaTxt: pv ? 'Prova em ' + fmtBR(pv) : 'Prova: data a definir',
         sub: 'Analista Tributário da Receita Estadual (ATRE, antigo Técnico Tributário) · Sefaz/RS — concurso previsto com a FCC; último concurso: Cebraspe, 2018.',

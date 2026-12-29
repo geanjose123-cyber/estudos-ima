@@ -87,7 +87,7 @@
       var plano = montaPlano(ini, pv);
       return {
         id: 'irga', app: 'estudos-irga', arq: 'estudos-irga-progresso.json', idb: 'estudos-irga', sigla: 'IRGA/RS', ano: '2027',
-        nomeApp: 'Estudos IRGA/RS', cargo: 'Eng. Agrônomo · IRGA/RS', banca: 'FUNDATEC',
+        nomeApp: 'Estudos IRGA/RS', cargo: 'Eng. Agrônomo · IRGA/RS', banca: 'FUNDATEC', pdf: 'plano-irga.pdf',
         prova: pv ? new Date(pv + 'T08:00:00-03:00') : null,
         provaTxt: pv ? 'Prova em ' + fmtBR(pv) : 'Prova: data a definir',
         sub: 'Técnico Superior Orizícola (Engenheiro Agrônomo) · IRGA/RS — concurso previsto; última prova: FUNDATEC, 2013.',
